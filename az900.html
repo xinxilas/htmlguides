@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Diagram Generator - AZ-900 Study</title>
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Estilos Gerais --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #0078d4;
+        }
+
+        .scene {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            background-color: #fafafa;
+        }
+
+        .scene .flex-group {
+            width: 100%;
+        }
+
+        .scene p {
+            margin-top: 15px;
+            font-style: italic;
+            color: #555;
+            text-align: center;
+        }
+
+        /* --- Language Switcher --- */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .language-switcher button {
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 1em;
+            color: #333;
+            border-radius: 3px;
+        }
+
+        .language-switcher button.active {
+            background-color: #0078d4;
+            color: white;
+        }
+
+        /* --- Componentes de Rede --- */
+        .vnet {
+            border: 2px dashed #0078d4;
+            padding: 20px;
+            border-radius: 8px;
+            position: relative;
+            background-color: #e6f3ff;
+        }
+
+        .vnet-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background-color: #0078d4;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .subnet {
+            border: 1px solid #80bdff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            background-color: #f8fbff;
+            position: relative;
+        }
+
+        .subnet-label {
+            font-size: 0.8em;
+            color: #0078d4;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .vm,
+        .server,
+        .client-pc {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 110px;
+            height: 110px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fff;
+            margin: 5px;
+            text-align: center;
+            font-size: 0.8em;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .vm i,
+        .server i,
+        .client-pc i {
+            font-size: 2em;
+            color: #0078d4;
+            margin-bottom: 5px;
+        }
+
+        .vm .ip-label {
+            font-size: 0.7em;
+            color: #333;
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            margin-top: 5px;
+            width: 90%;
+        }
+
+        .vm .ip-label .public {
+            color: #005a9e;
+            font-weight: bold;
+        }
+
+        .gateway {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 130px;
+            height: 90px;
+            border: 1px solid #0078d4;
+            border-radius: 4px;
+            background-color: #cce5ff;
+            margin: 5px;
+            text-align: center;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .gateway i {
+            font-size: 1.8em;
+            color: #0078d4;
+        }
+
+        .internet {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border: 1px solid #6c757d;
+            border-radius: 20px;
+            background-color: #e9ecef;
+            font-weight: bold;
+            color: #6c757d;
+        }
+
+        .internet i {
+            margin-right: 8px;
+        }
+
+        .nsg-icon {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+        }
+
+        .nsg-icon.deny {
+            background-color: #dc3545;
+        }
+
+        .nsg-icon.allow {
+            background-color: #28a745;
+        }
+
+        .nsg-icon.shield {
+            background-color: #e63946;
+        }
+
+        /* --- Layout e Conexões --- */
+        .flex-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow {
+            position: relative;
+            width: 80px;
+            height: 2px;
+            background-color: #28a745;
+            margin: 0 15px;
+            flex-shrink: 0;
+        }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid #28a745;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .arrow.blocked {
+            background-color: #dc3545;
+        }
+
+        .arrow.blocked::after {
+            border-left-color: #dc3545;
+        }
+
+        .arrow.dashed {
+            background: repeating-linear-gradient(to right, #ffc107, #ffc107 5px, transparent 5px, transparent 10px);
+        }
+
+        .arrow.dashed::after {
+            border-left-color: #ffc107;
+        }
+
+        .arrow-label {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0078d4;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* --- Destaque para Conceitos e Produtos --- */
+        .concept-tag {
+            display: inline-block;
+            background-color: #0078d4;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button id="lang-pt" class="active" onclick="switchLanguage('pt')">PT-BR</button>
+        <button id="lang-en" onclick="switchLanguage('en')">EN</button>
+    </div>
+
+    <div class="container">
+        <h1><i class="fas fa-cloud"></i> <span data-translate="title">Gerador de Diagramas Azure para Estudo
+                AZ-900</span></h1>
+        <p data-translate="subtitle">Visualizando conceitos de rede do Azure com endereçamento IP e exemplos.</p>
+
+        <!-- Exemplo 1: VMs na mesma VNet e Sub-rede -->
+        <div class="scene">
+            <h2><span data-translate="example1-title">Exemplo 1: VMs na mesma</span> <span
+                    class="concept-tag">VNet</span> <span data-translate="example1-title2">e</span> <span
+                    class="concept-tag">Sub-rede</span></h2>
+            <div class="flex-group">
+                <div class="vnet">
+                    <span class="vnet-label">VNet: 10.20.0.0/16</span>
+                    <div class="subnet">
+                        <div class="subnet-label">Sub-rede: 10.20.1.0/24</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-01</span>
+                                <div class="ip-label">Priv: 10.20.1.4</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-02</span>
+                                <div class="ip-label">Priv: 10.20.1.5</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-database"></i><span>VM-SQL-01</span>
+                                <div class="ip-label">Priv: 10.20.1.10</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="example1-desc">VMs na mesma sub-rede podem se comunicar usando seus IPs privados.</p>
+        </div>
+
+        <!-- Exemplo 2: Comunicação entre VNets (VNet Peering) -->
+        <div class="scene">
+            <h2><span data-translate="example2-title">Exemplo 2: Comunicação entre VNets</span> (<span
+                    class="concept-tag" data-translate="vnet-peering">Emparelhamento de VNet</span>)</h2>
+            <div class="flex-group">
+                <div class="vnet"><span class="vnet-label">VNet-A (10.0.0.0/16)</span>
+                    <div class="subnet">
+                        <div class="subnet-label">Sub-rede-A (10.0.1.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-A1</span>
+                                <div class="ip-label">Priv: 10.0.1.4</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-A2</span>
+                                <div class="ip-label">Priv: 10.0.1.5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow"><span class="arrow-label" data-translate="vnet-peering">Emparelhamento de VNet</span>
+                </div>
+                <div class="vnet"><span class="vnet-label">VNet-B (10.1.0.0/16)</span>
+                    <div class="subnet">
+                        <div class="subnet-label">Sub-rede-B (10.1.1.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-B1</span>
+                                <div class="ip-label">Priv: 10.1.1.4</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-B2</span>
+                                <div class="ip-label">Priv: 10.1.1.5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="example2-desc">A conexão é feita via <span class="concept-tag"
+                    data-translate="vnet-peering">Emparelhamento de VNet</span>, que é privada e usa o backbone da
+                Microsoft.</p>
+        </div>
+
+        <!-- Exemplo 3: Sub-redes Isoladas por NSG -->
+        <div class="scene">
+            <h2><span data-translate="example3-title">Exemplo 3: Sub-redes Isoladas por</span> <span class="concept-tag"
+                    data-translate="nsg-full">NSG (Grupo de Segurança de Rede)</span></h2>
+            <div class="vnet">
+                <span class="vnet-label">VNet: 10.70.0.0/16</span>
+                <div class="flex-group">
+                    <div class="subnet">
+                        <div class="nsg-icon deny" title="NSG Bloqueando"><i class="fas fa-ban"></i></div>
+                        <div class="subnet-label">Sub-rede Web (10.70.1.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-01</span>
+                                <div class="ip-label">Priv: 10.70.1.4</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-02</span>
+                                <div class="ip-label">Priv: 10.70.1.5</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="arrow blocked"><span class="arrow-label"
+                            style="background-color: #dc3545;">Bloqueado</span></div>
+                    <div class="subnet">
+                        <div class="nsg-icon deny" title="NSG Bloqueando"><i class="fas fa-ban"></i></div>
+                        <div class="subnet-label">Sub-rede BD (10.70.2.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-database"></i><span>VM-SQL-01</span>
+                                <div class="ip-label">Priv: 10.70.2.4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p><span data-translate="example3-desc">Por padrão, sub-redes na mesma VNet se comunicam. Aqui, um</span>
+                <span class="concept-tag">NSG</span> <span data-translate="example3-desc2">é aplicado em ambas para
+                    bloquear o tráfego entre elas, isolando-as.</span></p>
+        </div>
+
+        <!-- Exemplo 4: Comunicação entre Sub-redes Permitida por NSG -->
+        <div class="scene">
+            <h2><span data-translate="example4-title">Exemplo 4: Comunicação entre Sub-redes Permitida por</span> <span
+                    class="concept-tag">NSG</span></h2>
+            <div class="vnet">
+                <span class="vnet-label">VNet: 10.80.0.0/16</span>
+                <div class="flex-group">
+                    <div class="subnet">
+                        <div class="nsg-icon allow" title="NSG Permitindo"><i class="fas fa-check"></i></div>
+                        <div class="subnet-label">Sub-rede App (10.80.1.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-App-01</span>
+                                <div class="ip-label">Priv: 10.80.1.4</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="arrow"><span class="arrow-label" style="background-color: #28a745;">Permitido (porta
+                            1433)</span></div>
+                    <div class="subnet">
+                        <div class="nsg-icon allow" title="NSG Permitindo"><i class="fas fa-check"></i></div>
+                        <div class="subnet-label">Sub-rede BD (10.80.2.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-database"></i><span>VM-SQL-01</span>
+                                <div class="ip-label">Priv: 10.80.2.4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p><span data-translate="example4-desc">Um</span> <span class="concept-tag">NSG</span> <span
+                    data-translate="example4-desc2">na Sub-rede BD tem uma regra para permitir tráfego de entrada (porta
+                    1433) vindo da Sub-rede App, garantindo comunicação segura e controlada.</span></p>
+        </div>
+
+        <!-- Exemplo 5: VMs em uma VNet acessando a Internet -->
+        <div class="scene">
+            <h2><span data-translate="example5-title">Exemplo 5: VMs em uma</span> <span class="concept-tag">VNet</span>
+                <span data-translate="example5-title2">acessando a</span> <span class="concept-tag">Internet</span></h2>
+            <div class="flex-group">
+                <div class="vnet"><span class="vnet-label">VNet-A (10.2.0.0/16)</span>
+                    <div class="subnet">
+                        <div class="subnet-label">Sub-rede Pública (10.2.1.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-App-01</span>
+                                <div class="ip-label">Priv: 10.2.1.4</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-App-02</span>
+                                <div class="ip-label">Priv: 10.2.1.5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow"><span class="arrow-label">Saída</span></div>
+                <div class="internet"><i class="fas fa-globe"></i><span data-translate="internet">Internet</span></div>
+            </div>
+            <p data-translate="example5-desc">Por padrão, VMs em uma VNet têm acesso de saída à Internet. Um <span
+                    class="concept-tag">IP Público</span> é atribuído para a comunicação.</p>
+        </div>
+
+        <!-- Exemplo 6: Conexão VPN Site a Site -->
+        <div class="scene">
+            <h2><span data-translate="example6-title">Exemplo 6: Conexão</span> <span class="concept-tag">VPN Site a
+                    Site (S2S)</span></h2>
+            <div class="flex-group">
+                <div class="server"><i class="fas fa-building"></i><span data-translate="on-premises">Rede Local</span>
+                </div>
+                <div class="arrow"><span class="arrow-label">Túnel VPN</span></div>
+                <div class="gateway" style="background-color: #fff3cd; border-color: #ffc107;"><i
+                        class="fas fa-shield-alt" style="color: #856404;"></i><span
+                        data-translate="on-prem-vpn">Dispositivo VPN Local</span></div>
+                <div class="arrow"><span class="arrow-label">Túnel VPN</span></div>
+                <div class="vnet"><span class="vnet-label">VNet-Azure (10.3.0.0/16)</span>
+                    <div class="subnet">
+                        <div class="subnet-label">GatewaySubnet (10.3.0.0/24)</div>
+                        <div class="flex-group">
+                            <div class="gateway"><i class="fas fa-shield-alt"></i><span
+                                    data-translate="vpn-gateway">Gateway de VPN</span></div>
+                        </div>
+                    </div>
+                    <div class="subnet">
+                        <div class="subnet-label">Sub-rede-AzureVMs (10.3.1.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Azure-01</span>
+                                <div class="ip-label">Priv: 10.3.1.4</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-database"></i><span>VM-Azure-DB</span>
+                                <div class="ip-label">Priv: 10.3.1.5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="example6-desc">O <span class="concept-tag">Gateway de VPN</span> do Azure se conecta a um
+                dispositivo VPN na sua rede local, criando um túnel seguro sobre a Internet.</p>
+        </div>
+
+        <!-- Exemplo 7: Gateway de Aplicação -->
+        <div class="scene">
+            <h2><span data-translate="example7-title">Exemplo 7:</span> <span class="concept-tag"
+                    data-translate="app-gateway-full">Gateway de Aplicativo</span></h2>
+            <div class="flex-group">
+                <div class="internet"><i class="fas fa-globe"></i><span data-translate="internet">Internet</span></div>
+                <div class="arrow"><span class="arrow-label">HTTP/HTTPS</span></div>
+                <div class="gateway" style="background-color: #fff3cd; border-color: #ffc107;"><i
+                        class="fas fa-project-diagram" style="color: #856404;"></i><span
+                        data-translate="app-gateway">Gateway de App</span></div>
+                <div class="arrow"><span class="arrow-label">Balanceamento L7</span></div>
+                <div class="vnet"><span class="vnet-label">VNet-Backend (10.4.0.0/16)</span>
+                    <div class="subnet">
+                        <div class="subnet-label">Pool de Back-end (10.4.1.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-01</span>
+                                <div class="ip-label">Priv: 10.4.1.4</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-02</span>
+                                <div class="ip-label">Priv: 10.4.1.5</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-03</span>
+                                <div class="ip-label">Priv: 10.4.1.6</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="example7-desc">O <span class="concept-tag">Gateway de Aplicativo</span> distribui o
+                tráfego web (HTTP/S) para várias VMs e pode oferecer <span class="concept-tag"
+                    data-translate="ssl-termination">Terminação SSL</span>.</p>
+        </div>
+
+        <!-- Exemplo 8: Sub-rede protegida por NSG -->
+        <div class="scene">
+            <h2><span data-translate="example8-title">Exemplo 8: Protegendo uma Sub-rede com um</span> <span
+                    class="concept-tag">NSG</span></h2>
+            <div class="flex-group">
+                <div class="vnet"><span class="vnet-label">VNet: 10.30.0.0/16</span>
+                    <div class="subnet">
+                        <div class="nsg-icon shield" title="NSG Aplicado"><i class="fas fa-shield-alt"></i></div>
+                        <div class="subnet-label">Sub-rede Segura: 10.30.1.0/24</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-App-01</span>
+                                <div class="ip-label">Priv: 10.30.1.4</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-App-02</span>
+                                <div class="ip-label">Priv: 10.30.1.5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow"><span class="arrow-label" data-translate="vnet-peering">Emparelhamento de VNet</span>
+                </div>
+                <div class="vnet"><span class="vnet-label">VNet: 10.40.0.0/16</span>
+                    <div class="subnet">
+                        <div class="subnet-label">Sub-rede-Cliente: 10.40.1.0/24</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-laptop"></i><span>VM-Cliente</span>
+                                <div class="ip-label">Priv: 10.40.1.4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="example8-desc">Um <span class="concept-tag">NSG</span> contém regras de segurança
+                (permitir/negar) que filtram o tráfego de rede. Aqui, ele é aplicado a uma sub-rede, protegendo todas as
+                VMs dentro dela.</p>
+        </div>
+
+        <!-- Exemplo 9: VPN Ponto a Site -->
+        <div class="scene">
+            <h2><span data-translate="example9-title">Exemplo 9:</span> <span class="concept-tag">VPN Ponto a Site
+                    (P2S)</span></h2>
+            <div class="flex-group">
+                <div class="client-pc"><i class="fas fa-laptop-code"></i><span data-translate="your-laptop">Seu
+                        Laptop</span>
+                    <div class="ip-label">IP Público</div>
+                </div>
+                <div class="arrow dashed"><span class="arrow-label"
+                        style="background-color: #ffc107; color: #333;">Túnel VPN P2S</span></div>
+                <div class="vnet"><span class="vnet-label">VNet: 10.50.0.0/16</span>
+                    <div class="subnet">
+                        <div class="subnet-label">GatewaySubnet: 10.50.0.0/24</div>
+                        <div class="flex-group">
+                            <div class="gateway"><i class="fas fa-shield-alt"></i><span
+                                    data-translate="vpn-gateway">Gateway de VPN</span></div>
+                        </div>
+                    </div>
+                    <div class="subnet">
+                        <div class="subnet-label">AzureVMs: 10.50.1.0/24</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Alvo</span>
+                                <div class="ip-label">Priv: 10.50.1.4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="example9-desc">Uma VPN Ponto a Site permite que um único computador cliente se conecte
+                com segurança a uma VNet pela Internet, como se estivesse na rede privada.</p>
+        </div>
+
+        <!-- Exemplo 10: Azure Load Balancer -->
+        <div class="scene">
+            <h2><span data-translate="example10-title">Exemplo 10:</span> <span class="concept-tag"
+                    data-translate="load-balancer">Balanceador de Carga do Azure</span></h2>
+            <div class="flex-group">
+                <div class="internet"><i class="fas fa-globe"></i><span data-translate="internet">Internet</span></div>
+                <div class="arrow"><span class="arrow-label">Entrada</span></div>
+                <div class="gateway" style="background-color: #d4edda; border-color: #28a725;"><i
+                        class="fas fa-network-wired" style="color: #155724;"></i><span
+                        data-translate="load-balancer-short">Balanceador de Carga</span></div>
+                <div class="arrow"><span class="arrow-label">Balanceamento L4</span></div>
+                <div class="vnet"><span class="vnet-label">VNet: 10.60.0.0/16</span>
+                    <div class="subnet">
+                        <div class="subnet-label">Pool de Back-end: 10.60.1.0/24</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-01</span>
+                                <div class="ip-label">Priv: 10.60.1.4</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-02</span>
+                                <div class="ip-label">Priv: 10.60.1.5</div>
+                            </div>
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-Web-03</span>
+                                <div class="ip-label">Priv: 10.60.1.6</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="example10-desc">O <span class="concept-tag" data-translate="load-balancer">Balanceador de
+                    Carga do Azure</span> opera na Camada 4 (TCP/UDP). Ele distribui o tráfego de entrada para VMs
+                íntegras em seu pool de back-end.</p>
+        </div>
+
+        <!-- Exemplo 11: VNet-to-VNet VPN -->
+        <div class="scene">
+            <h2><span data-translate="example11-title">Exemplo 11:</span> <span class="concept-tag"
+                    data-translate="vnet-to-vnet">VPN VNet-to-VNet</span></h2>
+            <div class="flex-group">
+                <div class="vnet">
+                    <span class="vnet-label">VNet-A (Brasil Sul) 10.90.0.0/16</span>
+                    <div class="subnet">
+                        <div class="subnet-label">GatewaySubnet (10.90.0.0/24)</div>
+                        <div class="flex-group">
+                            <div class="gateway"><i class="fas fa-shield-alt"></i><span
+                                    data-translate="vpn-gateway">Gateway de VPN</span></div>
+                        </div>
+                    </div>
+                    <div class="subnet">
+                        <div class="subnet-label">Sub-rede-VMs (10.90.1.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-BR-01</span>
+                                <div class="ip-label">Priv: 10.90.1.4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow dashed"><span class="arrow-label" style="background-color: #6f42c1;">Túnel VPN
+                        VNet-to-VNet</span></div>
+                <div class="vnet">
+                    <span class="vnet-label">VNet-B (EUA Leste) 10.91.0.0/16</span>
+                    <div class="subnet">
+                        <div class="subnet-label">GatewaySubnet (10.91.0.0/24)</div>
+                        <div class="flex-group">
+                            <div class="gateway"><i class="fas fa-shield-alt"></i><span
+                                    data-translate="vpn-gateway">Gateway de VPN</span></div>
+                        </div>
+                    </div>
+                    <div class="subnet">
+                        <div class="subnet-label">Sub-rede-VMs (10.91.1.0/24)</div>
+                        <div class="flex-group">
+                            <div class="vm"><i class="fas fa-server"></i><span>VM-US-01</span>
+                                <div class="ip-label">Priv: 10.91.1.4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="example11-desc">A <span class="concept-tag" data-translate="vnet-to-vnet">VPN
+                    VNet-to-VNet</span> conecta duas VNets em regiões diferentes via gateways VPN. Usa criptografia
+                IPsec/IKE. Alternativa ao Peering quando necessário roteamento via gateway.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const translations = {
+            pt: {
+                title: "Gerador de Diagramas Azure para Estudo AZ-900",
+                subtitle: "Visualizando conceitos de rede do Azure com endereçamento IP e exemplos.",
+                "vnet-peering": "Emparelhamento de VNet",
+                "nsg-full": "NSG (Grupo de Segurança de Rede)",
+                "ssl-termination": "Terminação SSL",
+                "load-balancer": "Balanceador de Carga do Azure",
+                "load-balancer-short": "Balanceador de Carga",
+                "app-gateway-full": "Gateway de Aplicativo",
+                "example1-title": "Exemplo 1: VMs na mesma", "example1-title2": "e", "example1-desc": "VMs na mesma sub-rede podem se comunicar usando seus IPs privados.",
+                "example2-title": "Exemplo 2: Comunicação entre VNets", "example2-desc": "A conexão é feita via <span class=\"concept-tag\">Emparelhamento de VNet</span>, que é privada e usa o backbone da Microsoft.",
+                "example3-title": "Exemplo 3: Sub-redes Isoladas por", "example3-desc": "Por padrão, sub-redes na mesma VNet se comunicam. Aqui, um", "example3-desc2": "é aplicado em ambas para bloquear o tráfego entre elas, isolando-as.",
+                "example4-title": "Exemplo 4: Comunicação entre Sub-redes Permitida por", "example4-desc": "Um", "example4-desc2": "na Sub-rede BD tem uma regra para permitir tráfego de entrada (porta 1433) vindo da Sub-rede App, garantindo comunicação segura e controlada.",
+                "example5-title": "Exemplo 5: VMs em uma", "example5-title2": "acessando a", "example5-desc": "Por padrão, VMs em uma VNet têm acesso de saída à Internet. Um <span class=\"concept-tag\">IP Público</span> é atribuído para a comunicação.",
+                "example6-title": "Exemplo 6: Conexão", "example6-desc": "O <span class=\"concept-tag\">Gateway de VPN</span> do Azure se conecta a um dispositivo VPN na sua rede local, criando um túnel seguro sobre a Internet.",
+                "example7-title": "Exemplo 7:", "example7-desc": "O <span class=\"concept-tag\">Gateway de Aplicativo</span> distribui o tráfego web (HTTP/S) para várias VMs e pode oferecer <span class=\"concept-tag\">Terminação SSL</span>.",
+                "example8-title": "Exemplo 8: Protegendo uma Sub-rede com um", "example8-desc": "Um <span class=\"concept-tag\">NSG</span> contém regras de segurança (permitir/negar) que filtram o tráfego de rede. Aqui, ele é aplicado a uma sub-rede, protegendo todas as VMs dentro dela.",
+                "example9-title": "Exemplo 9:", "example9-desc": "Uma VPN Ponto a Site permite que um único computador cliente se conecte com segurança a uma VNet pela Internet, como se estivesse na rede privada.",
+                "example10-title": "Exemplo 10:", "example10-desc": "O <span class=\"concept-tag\">Balanceador de Carga do Azure</span> opera na Camada 4 (TCP/UDP). Ele distribui o tráfego de entrada para VMs íntegras em seu pool de back-end.",
+                "example11-title": "Exemplo 11:", "example11-desc": "A <span class=\"concept-tag\">VPN VNet-to-VNet</span> conecta duas VNets em regiões diferentes via gateways VPN. Usa criptografia IPsec/IKE. Alternativa ao Peering quando necessário roteamento via gateway.",
+                "vnet-to-vnet": "VPN VNet-to-VNet",
+                internet: "Internet", "on-premises": "Rede Local", "on-prem-vpn": "Dispositivo VPN Local", "vpn-gateway": "Gateway de VPN", "app-gateway": "Gateway de App", "your-laptop": "Seu Laptop"
+            },
+            en: {
+                title: "Azure Diagram Generator for AZ-900 Study",
+                subtitle: "Visualizing Azure networking concepts with IP addressing and examples.",
+                "vnet-peering": "VNet Peering",
+                "nsg-full": "NSG (Network Security Group)",
+                "ssl-termination": "SSL Termination",
+                "load-balancer": "Azure Load Balancer",
+                "load-balancer-short": "Load Balancer",
+                "app-gateway-full": "Application Gateway",
+                "example1-title": "Example 1: VMs in the same", "example1-title2": "and", "example1-desc": "VMs in the same subnet can communicate with each other using their private IPs.",
+                "example2-title": "Example 2: Communication between VNets", "example2-desc": "The connection is made via <span class=\"concept-tag\">VNet Peering</span>, which is private and uses the Microsoft backbone.",
+                "example3-title": "Example 3: Subnets Isolated by", "example3-desc": "By default, subnets in the same VNet can communicate. Here, an", "example3-desc2": "is applied to both to block traffic between them, isolating them.",
+                "example4-title": "Example 4: Subnet Communication Allowed by", "example4-desc": "An", "example4-desc2": "on the Database Subnet has a rule to allow inbound traffic (port 1433) from the App Subnet, ensuring secure and controlled communication.",
+                "example5-title": "Example 5: VMs in a", "example5-title2": "accessing the", "example5-desc": "By default, VMs in a VNet have outbound internet access. A <span class=\"concept-tag\">Public IP</span> is assigned for the communication.",
+                "example6-title": "Example 6: Connection", "example6-desc": "The Azure <span class=\"concept-tag\">VPN Gateway</span> connects to a VPN device in your on-premises network, creating a secure tunnel over the Internet.",
+                "example7-title": "Example 7:", "example7-desc": "The <span class=\"concept-tag\">Application Gateway</span> distributes web traffic (HTTP/S) to multiple VMs and can also provide <span class=\"concept-tag\">SSL Termination</span>.",
+                "example8-title": "Example 8: Securing a Subnet with an", "example8-desc": "An <span class=\"concept-tag\">NSG</span> contains security rules (allow/deny) that filter network traffic. Here, it's applied to a subnet, protecting all VMs within it.",
+                "example9-title": "Example 9:", "example9-desc": "A Point-to-Site VPN lets a single client computer connect securely to a VNet over the Internet, as if it were on the private network.",
+                "example10-title": "Example 10:", "example10-desc": "The <span class=\"concept-tag\">Azure Load Balancer</span> operates at Layer 4 (TCP/UDP). It distributes incoming traffic to healthy VMs in its backend pool.",
+                "example11-title": "Example 11:", "example11-desc": "<span class=\"concept-tag\">VNet-to-VNet VPN</span> connects two VNets in different regions via VPN gateways. Uses IPsec/IKE encryption. Alternative to Peering when gateway routing is needed.",
+                "vnet-to-vnet": "VNet-to-VNet VPN",
+                internet: "Internet", "on-premises": "On-Premises Network", "on-prem-vpn": "On-Prem VPN Device", "vpn-gateway": "VPN Gateway", "app-gateway": "App Gateway", "your-laptop": "Your Laptop"
+            }
+        };
+
+        function switchLanguage(lang) {
+            document.getElementById('lang-pt').classList.toggle('active', lang === 'pt');
+            document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

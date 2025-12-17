@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure ARM & Arc - AZ-900 Study</title>
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Estilos Gerais --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #0078d4;
+        }
+
+        .scene {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            background-color: #fafafa;
+        }
+
+        .scene .flex-group {
+            width: 100%;
+        }
+
+        .scene p {
+            margin-top: 15px;
+            font-style: italic;
+            color: #555;
+            text-align: center;
+        }
+
+        /* --- Language Switcher --- */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .language-switcher button {
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 1em;
+            color: #333;
+            border-radius: 3px;
+        }
+
+        .language-switcher button.active {
+            background-color: #0078d4;
+            color: white;
+        }
+
+        /* --- ARM Components --- */
+        .arm-layer {
+            border: 3px solid #0078d4;
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+            background: linear-gradient(135deg, #e6f3ff 0%, #cce5ff 100%);
+            margin: 15px 0;
+            min-width: 200px;
+        }
+
+        .arm-layer-label {
+            position: absolute;
+            top: -14px;
+            left: 20px;
+            background-color: #0078d4;
+            color: white;
+            padding: 4px 15px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: bold;
+        }
+
+        .resource-group {
+            border: 2px dashed #5c2d91;
+            padding: 20px;
+            border-radius: 8px;
+            position: relative;
+            background-color: rgba(92, 45, 145, 0.08);
+            margin: 10px;
+            min-width: 180px;
+        }
+
+        .resource-group-label {
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background-color: #5c2d91;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .resource {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #fff;
+            margin: 8px;
+            text-align: center;
+            font-size: 0.75em;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            position: relative;
+        }
+
+        .resource i {
+            font-size: 2em;
+            color: #0078d4;
+            margin-bottom: 5px;
+        }
+
+        .resource.storage i {
+            color: #107c10;
+        }
+
+        .resource.vm i {
+            color: #0078d4;
+        }
+
+        .resource.database i {
+            color: #5c2d91;
+        }
+
+        .resource.network i {
+            color: #ff8c00;
+        }
+
+        .resource.webapp i {
+            color: #00bcf2;
+        }
+
+        .resource.keyvault i {
+            color: #e74c3c;
+        }
+
+        /* --- Tags/Labels --- */
+        .tag-container {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .tag {
+            font-size: 0.6em;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .tag.env-prod {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .tag.env-dev {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .tag.env-test {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .tag.cost-center {
+            background-color: #6f42c1;
+            color: white;
+        }
+
+        .tag.owner {
+            background-color: #fd7e14;
+            color: white;
+        }
+
+        /* --- Subscription & Management Group --- */
+        .management-group {
+            border: 3px solid #50e6ff;
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+            background-color: rgba(80, 230, 255, 0.08);
+            margin: 15px 0;
+        }
+
+        .management-group-label {
+            position: absolute;
+            top: -14px;
+            left: 20px;
+            background-color: #50e6ff;
+            color: #333;
+            padding: 4px 15px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: bold;
+        }
+
+        .subscription {
+            border: 2px solid #ff8c00;
+            padding: 20px;
+            border-radius: 8px;
+            position: relative;
+            background-color: rgba(255, 140, 0, 0.08);
+            margin: 10px;
+        }
+
+        .subscription-label {
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background-color: #ff8c00;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        /* --- Azure Arc --- */
+        .arc-cloud {
+            border: 3px solid #0078d4;
+            padding: 20px;
+            border-radius: 50%;
+            position: relative;
+            background: radial-gradient(circle, #e6f3ff 0%, #cce5ff 100%);
+            width: 180px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arc-cloud i {
+            font-size: 3em;
+            color: #0078d4;
+        }
+
+        .on-prem-server {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 110px;
+            border: 2px solid #6c757d;
+            border-radius: 6px;
+            background-color: #f8f9fa;
+            margin: 8px;
+            text-align: center;
+            font-size: 0.8em;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .on-prem-server i {
+            font-size: 2em;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .on-prem-server.arc-enabled {
+            border-color: #0078d4;
+            background: linear-gradient(135deg, #fff 0%, #e6f3ff 100%);
+        }
+
+        .on-prem-server.arc-enabled i {
+            color: #0078d4;
+        }
+
+        .arc-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #50e6ff;
+            color: #333;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* --- Layout e Conexões --- */
+        .flex-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flex-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .arrow {
+            position: relative;
+            width: 80px;
+            height: 2px;
+            background-color: #0078d4;
+            margin: 0 15px;
+            flex-shrink: 0;
+        }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid #0078d4;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .arrow.bidirectional::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-right: 10px solid #0078d4;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .arrow.arc {
+            background-color: #50e6ff;
+        }
+
+        .arrow.arc::after {
+            border-left-color: #50e6ff;
+        }
+
+        .arrow.dashed {
+            background: repeating-linear-gradient(to right, #0078d4, #0078d4 5px, transparent 5px, transparent 10px);
+        }
+
+        .arrow-label {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0078d4;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .arrow.arc .arrow-label {
+            background-color: #50e6ff;
+            color: #333;
+        }
+
+        /* --- Client/Portal --- */
+        .client-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 25px;
+            border: 2px solid #0078d4;
+            border-radius: 8px;
+            background-color: #fff;
+            text-align: center;
+            font-size: 0.85em;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .client-box i {
+            font-size: 2.5em;
+            color: #0078d4;
+            margin-bottom: 8px;
+        }
+
+        /* --- Destaque para Conceitos --- */
+        .concept-tag {
+            display: inline-block;
+            background-color: #0078d4;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .concept-tag.arm {
+            background-color: #0078d4;
+        }
+
+        .concept-tag.arc {
+            background-color: #50e6ff;
+            color: #333;
+        }
+
+        .concept-tag.template {
+            background-color: #5c2d91;
+        }
+
+        .concept-tag.policy {
+            background-color: #e74c3c;
+        }
+
+        .concept-tag.rbac {
+            background-color: #28a745;
+        }
+
+        /* --- Info Box --- */
+        .info-box {
+            background-color: #fff;
+            border-left: 4px solid #0078d4;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .info-box li {
+            margin: 8px 0;
+        }
+
+        /* --- Template Code Block --- */
+        .template-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.8em;
+            overflow-x: auto;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .template-block .key {
+            color: #9cdcfe;
+        }
+
+        .template-block .string {
+            color: #ce9178;
+        }
+
+        .template-block .comment {
+            color: #6a9955;
+        }
+
+        /* --- Section Divider --- */
+        .section-divider {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #0078d4, transparent);
+            margin: 40px 0;
+            border-radius: 2px;
+        }
+
+        .section-title {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0078d4 0%, #5c2d91 100%);
+            color: white;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .section-title i {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .section-title.arc {
+            background: linear-gradient(135deg, #0078d4 0%, #50e6ff 100%);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button id="lang-pt" class="active" onclick="switchLanguage('pt')">PT-BR</button>
+        <button id="lang-en" onclick="switchLanguage('en')">EN</button>
+    </div>
+
+    <div class="container">
+        <h1><i class="fas fa-layer-group"></i> <span data-translate="title">Azure Resource Manager & Azure Arc - Estudo
+                AZ-900</span></h1>
+        <p data-translate="subtitle">Visualizando conceitos de gerenciamento de recursos e nuvem híbrida no Azure.</p>
+
+        <!-- ==================== SEÇÃO ARM ==================== -->
+        <div class="section-title">
+            <i class="fas fa-layer-group"></i>
+            <h2 data-translate="arm-section-title">Azure Resource Manager (ARM)</h2>
+            <p data-translate="arm-section-subtitle">A camada de gerenciamento do Azure</p>
+        </div>
+
+        <!-- O que é ARM -->
+        <div class="info-box">
+            <h3><i class="fas fa-info-circle"></i> <span data-translate="what-is-arm-title">O que é o Azure Resource
+                    Manager?</span></h3>
+            <p data-translate="what-is-arm-desc">O <span class="concept-tag arm">Azure Resource Manager (ARM)</span> é a
+                camada de gerenciamento e implantação de serviços do Azure. Ele fornece uma interface unificada para
+                criar, atualizar e excluir recursos na sua assinatura do Azure.</p>
+            <ul>
+                <li data-translate="arm-benefit-1"><strong>Gerenciamento consistente:</strong> Todas as ferramentas
+                    (Portal, CLI, PowerShell, APIs) passam pelo ARM</li>
+                <li data-translate="arm-benefit-2"><strong>Implantação declarativa:</strong> Use templates JSON/Bicep
+                    para descrever a infraestrutura desejada</li>
+                <li data-translate="arm-benefit-3"><strong>Controle de acesso (RBAC):</strong> Aplique permissões
+                    granulares em qualquer escopo</li>
+                <li data-translate="arm-benefit-4"><strong>Marcação (Tags):</strong> Organize e gerencie custos com tags
+                    personalizadas</li>
+                <li data-translate="arm-benefit-5"><strong>Dependências:</strong> O ARM orquestra a implantação na ordem
+                    correta</li>
+            </ul>
+        </div>
+
+        <!-- NOVO: Visualização do Portal Azure - Front-end do ARM -->
+        <div class="scene">
+            <h2><i class="fas fa-desktop"></i> <span data-translate="portal-view-title">Visualização: Portal do Azure (Front-end do ARM)</span></h2>
+            <p style="margin-bottom: 20px; color: #555;" data-translate="portal-view-intro">O Portal do Azure é a interface gráfica que você usa para interagir com o ARM. Veja abaixo uma representação de como os recursos aparecem:</p>
+            
+            <!-- Simulação do Portal Azure -->
+            <div style="width: 100%; max-width: 900px; border: 2px solid #0078d4; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+                <!-- Barra superior do Portal -->
+                <div style="background: linear-gradient(90deg, #0078d4 0%, #005a9e 100%); padding: 10px 15px; display: flex; align-items: center; gap: 15px;">
+                    <i class="fab fa-microsoft" style="color: white; font-size: 1.5em;"></i>
+                    <span style="color: white; font-weight: bold;">Microsoft Azure</span>
+                    <div style="flex-grow: 1;"></div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 4px; color: white; font-size: 0.85em;">
+                        <i class="fas fa-search"></i> <span data-translate="search-resources">Pesquisar recursos, serviços...</span>
+                    </div>
+                    <i class="fas fa-bell" style="color: white;"></i>
+                    <i class="fas fa-cog" style="color: white;"></i>
+                    <i class="fas fa-user-circle" style="color: white; font-size: 1.3em;"></i>
+                </div>
+                
+                <div style="display: flex; min-height: 350px;">
+                    <!-- Menu lateral -->
+                    <div style="width: 200px; background: #f3f2f1; padding: 10px 0; border-right: 1px solid #ddd;">
+                        <div style="padding: 10px 15px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 0.9em;">
+                            <i class="fas fa-home" style="color: #0078d4;"></i> <span data-translate="portal-home">Página Inicial</span>
+                        </div>
+                        <div style="padding: 10px 15px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 0.9em; background: #e1dfdd;">
+                            <i class="fas fa-cube" style="color: #0078d4;"></i> <span data-translate="all-resources">Todos os recursos</span>
+                        </div>
+                        <div style="padding: 10px 15px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 0.9em;">
+                            <i class="fas fa-layer-group" style="color: #5c2d91;"></i> <span data-translate="resource-groups">Grupos de recursos</span>
+                        </div>
+                        <div style="padding: 10px 15px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 0.9em;">
+                            <i class="fas fa-key" style="color: #ff8c00;"></i> <span data-translate="subscriptions">Assinaturas</span>
+                        </div>
+                        <div style="padding: 10px 15px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 0.9em;">
+                            <i class="fas fa-chart-line" style="color: #107c10;"></i> <span data-translate="cost-management">Gerenciamento de custos</span>
+                        </div>
+                        <div style="padding: 10px 15px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 0.9em;">
+                            <i class="fas fa-shield-alt" style="color: #e74c3c;"></i> <span data-translate="security-center">Central de Segurança</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Área principal - Lista de recursos -->
+                    <div style="flex: 1; background: #faf9f8; padding: 20px;">
+                        <h3 style="margin: 0 0 5px 0; color: #323130;" data-translate="all-resources">Todos os recursos</h3>
+                        <p style="margin: 0 0 15px 0; color: #605e5c; font-size: 0.85em;" data-translate="portal-showing">Mostrando 4 recursos na assinatura "Produção"</p>
+                        
+                        <!-- Barra de filtros -->
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+                            <div style="background: white; border: 1px solid #8a8886; padding: 5px 12px; border-radius: 4px; font-size: 0.85em;">
+                                <i class="fas fa-filter"></i> <span data-translate="add-filter">Adicionar filtro</span>
+                            </div>
+                            <div style="background: #e1dfdd; padding: 5px 12px; border-radius: 4px; font-size: 0.85em;">
+                                <span data-translate="type">Tipo</span>: <strong data-translate="all">Todos</strong> ▼
+                            </div>
+                            <div style="background: #e1dfdd; padding: 5px 12px; border-radius: 4px; font-size: 0.85em;">
+                                <span data-translate="tag-filter">Tag</span>: <strong>env:prod</strong> ✕
+                            </div>
+                        </div>
+                        
+                        <!-- Tabela de recursos -->
+                        <div style="background: white; border: 1px solid #edebe9; border-radius: 4px; overflow: hidden;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.85em;">
+                                <thead>
+                                    <tr style="background: #f3f2f1; border-bottom: 1px solid #edebe9;">
+                                        <th style="padding: 10px; text-align: left;"><input type="checkbox"></th>
+                                        <th style="padding: 10px; text-align: left;" data-translate="name">Nome</th>
+                                        <th style="padding: 10px; text-align: left;" data-translate="type">Tipo</th>
+                                        <th style="padding: 10px; text-align: left;" data-translate="resource-group">Grupo de recursos</th>
+                                        <th style="padding: 10px; text-align: left;" data-translate="location">Localização</th>
+                                        <th style="padding: 10px; text-align: left;">Tags</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid #edebe9;">
+                                        <td style="padding: 10px;"><input type="checkbox"></td>
+                                        <td style="padding: 10px; color: #0078d4;"><i class="fas fa-globe" style="margin-right: 5px;"></i>webapp-ecommerce-prod</td>
+                                        <td style="padding: 10px;">App Service</td>
+                                        <td style="padding: 10px;">rg-ecommerce-prod</td>
+                                        <td style="padding: 10px;">Brazil South</td>
+                                        <td style="padding: 10px;"><span style="background: #28a745; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8em;">env:prod</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #edebe9; background: #faf9f8;">
+                                        <td style="padding: 10px;"><input type="checkbox"></td>
+                                        <td style="padding: 10px; color: #0078d4;"><i class="fas fa-database" style="margin-right: 5px; color: #5c2d91;"></i>sqldb-ecommerce-prod</td>
+                                        <td style="padding: 10px;">SQL Database</td>
+                                        <td style="padding: 10px;">rg-ecommerce-prod</td>
+                                        <td style="padding: 10px;">Brazil South</td>
+                                        <td style="padding: 10px;"><span style="background: #28a745; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8em;">env:prod</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #edebe9;">
+                                        <td style="padding: 10px;"><input type="checkbox"></td>
+                                        <td style="padding: 10px; color: #0078d4;"><i class="fas fa-hdd" style="margin-right: 5px; color: #107c10;"></i>stlogsprodbrazil</td>
+                                        <td style="padding: 10px;">Storage Account</td>
+                                        <td style="padding: 10px;">rg-infra-prod</td>
+                                        <td style="padding: 10px;">Brazil South</td>
+                                        <td style="padding: 10px;"><span style="background: #28a745; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8em;">env:prod</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px;"><input type="checkbox"></td>
+                                        <td style="padding: 10px; color: #0078d4;"><i class="fas fa-network-wired" style="margin-right: 5px; color: #ff8c00;"></i>vnet-hub-prod</td>
+                                        <td style="padding: 10px;">Virtual Network</td>
+                                        <td style="padding: 10px;">rg-network-prod</td>
+                                        <td style="padding: 10px;">Brazil South</td>
+                                        <td style="padding: 10px;"><span style="background: #28a745; color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.8em;">env:prod</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 15px;" data-translate="portal-view-desc">Esta é a visão do Portal do Azure - a interface gráfica que se comunica com o ARM nos bastidores. Qualquer ação aqui (criar, editar, excluir) é traduzida em chamadas para a API do ARM.</p>
+        </div>
+
+        <!-- NOVO: Anatomia de um Recurso Azure -->
+        <div class="scene">
+            <h2><i class="fas fa-microscope"></i> <span data-translate="anatomy-title">Anatomia de um Recurso Azure (Resource)</span></h2>
+            <p style="margin-bottom: 20px; color: #555;" data-translate="anatomy-intro">Todo recurso no Azure possui uma estrutura padronizada gerenciada pelo ARM. Veja os componentes:</p>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; width: 100%;">
+                <!-- Card do Recurso Completo -->
+                <div style="background: white; border: 2px solid #0078d4; border-radius: 12px; padding: 20px; max-width: 500px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #e6f3ff;">
+                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #0078d4 0%, #50e6ff 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-server" style="font-size: 1.8em; color: white;"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; color: #0078d4;">vm-webserver-prod-01</h3>
+                            <span style="color: #605e5c; font-size: 0.9em;">Virtual Machine</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Propriedades do Recurso -->
+                    <div style="font-size: 0.9em;">
+                        <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
+                            <div style="min-width: 120px; font-weight: bold; color: #323130;"><i class="fas fa-fingerprint" style="color: #0078d4; margin-right: 8px;"></i>Resource ID:</div>
+                            <div style="color: #605e5c; font-family: 'Consolas', monospace; font-size: 0.85em; word-break: break-all;">/subscriptions/xxxx-xxxx/resourceGroups/rg-webapp-prod/providers/Microsoft.Compute/virtualMachines/vm-webserver-prod-01</div>
+                        </div>
+                        <div style="display: flex; margin-bottom: 12px;">
+                            <div style="min-width: 120px; font-weight: bold; color: #323130;"><i class="fas fa-cube" style="color: #5c2d91; margin-right: 8px;"></i>Tipo:</div>
+                            <div style="color: #605e5c;">Microsoft.Compute/virtualMachines</div>
+                        </div>
+                        <div style="display: flex; margin-bottom: 12px;">
+                            <div style="min-width: 120px; font-weight: bold; color: #323130;"><i class="fas fa-map-marker-alt" style="color: #e74c3c; margin-right: 8px;"></i>Localização:</div>
+                            <div style="color: #605e5c;">brazilsouth</div>
+                        </div>
+                        <div style="display: flex; margin-bottom: 12px;">
+                            <div style="min-width: 120px; font-weight: bold; color: #323130;"><i class="fas fa-layer-group" style="color: #5c2d91; margin-right: 8px;"></i>Resource Group:</div>
+                            <div style="color: #605e5c;">rg-webapp-prod</div>
+                        </div>
+                        <div style="display: flex; margin-bottom: 12px;">
+                            <div style="min-width: 120px; font-weight: bold; color: #323130;"><i class="fas fa-key" style="color: #ff8c00; margin-right: 8px;"></i>Assinatura:</div>
+                            <div style="color: #605e5c;">Produção (ID: xxxx-xxxx)</div>
+                        </div>
+                        
+                        <!-- Tags -->
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #edebe9;">
+                            <div style="font-weight: bold; color: #323130; margin-bottom: 10px;"><i class="fas fa-tags" style="color: #6f42c1; margin-right: 8px;"></i>Tags:</div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                <span style="background: #28a745; color: white; padding: 4px 10px; border-radius: 15px; font-size: 0.85em;"><strong>env</strong>: prod</span>
+                                <span style="background: #6f42c1; color: white; padding: 4px 10px; border-radius: 15px; font-size: 0.85em;"><strong>cost-center</strong>: 1001</span>
+                                <span style="background: #fd7e14; color: white; padding: 4px 10px; border-radius: 15px; font-size: 0.85em;"><strong>owner</strong>: time-infra</span>
+                                <span style="background: #17a2b8; color: white; padding: 4px 10px; border-radius: 15px; font-size: 0.85em;"><strong>project</strong>: ecommerce</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Propriedades Específicas -->
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #edebe9;">
+                            <div style="font-weight: bold; color: #323130; margin-bottom: 10px;"><i class="fas fa-cog" style="color: #0078d4; margin-right: 8px;"></i>Propriedades (específicas do tipo):</div>
+                            <div style="background: #f3f2f1; padding: 10px; border-radius: 6px; font-size: 0.85em;">
+                                <div>• <strong>vmSize:</strong> Standard_D4s_v3</div>
+                                <div>• <strong>osType:</strong> Linux</div>
+                                <div>• <strong>provisioningState:</strong> <span style="color: #28a745;">Succeeded</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Explicação das partes -->
+                <div style="max-width: 350px;">
+                    <div class="info-box" style="margin: 0 0 15px 0; border-left-color: #0078d4;">
+                        <h4 style="margin: 0 0 10px 0;"><i class="fas fa-fingerprint" style="color: #0078d4;"></i> Resource ID</h4>
+                        <p style="margin: 0; font-size: 0.9em;" data-translate="resource-id-desc">Identificador único e global do recurso. Inclui assinatura, grupo de recursos, provedor e nome. É a "identidade" do recurso no ARM.</p>
+                    </div>
+                    <div class="info-box" style="margin: 0 0 15px 0; border-left-color: #5c2d91;">
+                        <h4 style="margin: 0 0 10px 0;"><i class="fas fa-cube" style="color: #5c2d91;"></i> Tipo (Type)</h4>
+                        <p style="margin: 0; font-size: 0.9em;" data-translate="resource-type-desc">Define qual provedor de recursos gerencia este recurso. Formato: Provider/ResourceType (ex: Microsoft.Compute/virtualMachines).</p>
+                    </div>
+                    <div class="info-box" style="margin: 0 0 15px 0; border-left-color: #6f42c1;">
+                        <h4 style="margin: 0 0 10px 0;"><i class="fas fa-tags" style="color: #6f42c1;"></i> Tags</h4>
+                        <p style="margin: 0; font-size: 0.9em;" data-translate="tags-desc">Metadados chave-valor para organização. Úteis para: billing, automação, governança, e filtragem no portal.</p>
+                    </div>
+                    <div class="info-box" style="margin: 0 0 15px 0; border-left-color: #e74c3c;">
+                        <h4 style="margin: 0 0 10px 0;"><i class="fas fa-map-marker-alt" style="color: #e74c3c;"></i> Localização</h4>
+                        <p style="margin: 0; font-size: 0.9em;" data-translate="location-desc">Região do Azure onde o recurso está implantado. Importante para latência, compliance e custos.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px;" data-translate="anatomy-desc">Cada recurso no Azure é uma entidade gerenciada pelo ARM com propriedades padronizadas (ID, nome, tipo, localização, tags) + propriedades específicas do tipo de recurso.</p>
+        </div>
+
+        <!-- Diagrama 1: ARM como camada central -->
+        <div class="scene">
+            <h2><span data-translate="diagram1-title">Diagrama 1: ARM como Camada Central de Gerenciamento</span></h2>
+            <div class="flex-group">
+                <div class="flex-column">
+                    <div class="client-box">
+                        <i class="fas fa-globe"></i>
+                        <span data-translate="azure-portal">Portal do Azure</span>
+                    </div>
+                    <div class="client-box">
+                        <i class="fas fa-terminal"></i>
+                        <span>Azure CLI</span>
+                    </div>
+                    <div class="client-box">
+                        <i class="fas fa-code"></i>
+                        <span>PowerShell</span>
+                    </div>
+                    <div class="client-box">
+                        <i class="fas fa-plug"></i>
+                        <span>REST APIs</span>
+                    </div>
+                </div>
+                <div class="arrow bidirectional"><span class="arrow-label" data-translate="requests">Requisições</span>
+                </div>
+                <div class="arm-layer">
+                    <span class="arm-layer-label">Azure Resource Manager</span>
+                    <div class="flex-column" style="padding-top: 15px;">
+                        <div class="flex-group">
+                            <span class="concept-tag rbac">RBAC</span>
+                            <span class="concept-tag policy">Políticas</span>
+                            <span class="concept-tag template">Templates</span>
+                        </div>
+                        <p style="margin: 10px 0; font-size: 0.9em;" data-translate="arm-processes">Autenticação •
+                            Autorização • Validação</p>
+                    </div>
+                </div>
+                <div class="arrow"><span class="arrow-label" data-translate="provision">Provisiona</span></div>
+                <div class="flex-column">
+                    <div class="resource vm"><i class="fas fa-server"></i><span>VMs</span></div>
+                    <div class="resource storage"><i class="fas fa-database"></i><span>Storage</span></div>
+                    <div class="resource network"><i class="fas fa-network-wired"></i><span>VNets</span></div>
+                </div>
+            </div>
+            <p data-translate="diagram1-desc">Todas as requisições passam pelo ARM, que processa autenticação,
+                autorização e valida as operações antes de executá-las nos provedores de recursos.</p>
+        </div>
+
+        <!-- Diagrama 2: Hierarquia de Gerenciamento -->
+        <div class="scene">
+            <h2><span data-translate="diagram2-title">Diagrama 2: Hierarquia de Gerenciamento do Azure</span></h2>
+            <div class="flex-column" style="width: 100%;">
+                <div class="management-group" style="width: 90%;">
+                    <span class="management-group-label" data-translate="mgmt-group">Grupo de Gerenciamento (Management
+                        Group)</span>
+                    <div class="flex-group" style="padding-top: 15px;">
+                        <div class="subscription" style="flex: 1;">
+                            <span class="subscription-label" data-translate="subscription-prod">Assinatura:
+                                Produção</span>
+                            <div class="flex-group" style="padding-top: 15px;">
+                                <div class="resource-group">
+                                    <span class="resource-group-label">RG: rg-webapp-prod</span>
+                                    <div class="flex-group" style="padding-top: 15px;">
+                                        <div class="resource webapp"><i class="fas fa-globe"></i><span>App
+                                                Service</span></div>
+                                        <div class="resource database"><i class="fas fa-database"></i><span>SQL
+                                                DB</span></div>
+                                    </div>
+                                </div>
+                                <div class="resource-group">
+                                    <span class="resource-group-label">RG: rg-network-prod</span>
+                                    <div class="flex-group" style="padding-top: 15px;">
+                                        <div class="resource network"><i
+                                                class="fas fa-network-wired"></i><span>VNet</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="subscription" style="flex: 1;">
+                            <span class="subscription-label" data-translate="subscription-dev">Assinatura:
+                                Desenvolvimento</span>
+                            <div class="flex-group" style="padding-top: 15px;">
+                                <div class="resource-group">
+                                    <span class="resource-group-label">RG: rg-lab-dev</span>
+                                    <div class="flex-group" style="padding-top: 15px;">
+                                        <div class="resource vm"><i class="fas fa-server"></i><span>VM-Dev</span></div>
+                                        <div class="resource storage"><i class="fas fa-hdd"></i><span>Storage</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="diagram2-desc">A hierarquia do Azure: Grupo de Gerenciamento → Assinatura → Grupo de
+                Recursos → Recursos. Políticas e RBAC podem ser aplicados em qualquer nível e são herdados pelos níveis
+                inferiores.</p>
+        </div>
+
+        <!-- Diagrama 3: Resource Groups e Tags -->
+        <div class="scene">
+            <h2><span data-translate="diagram3-title">Diagrama 3: Grupos de Recursos (Resource Groups) e Marcações
+                    (Tags)</span></h2>
+            <div class="flex-group" style="width: 100%;">
+                <div class="resource-group" style="flex: 1;">
+                    <span class="resource-group-label">RG: rg-ecommerce-prod</span>
+                    <div class="flex-group" style="padding-top: 15px;">
+                        <div class="resource webapp" style="position: relative;">
+                            <div class="tag-container">
+                                <span class="tag env-prod">env:prod</span>
+                                <span class="tag cost-center">CC:1001</span>
+                            </div>
+                            <i class="fas fa-globe"></i>
+                            <span>Web App</span>
+                        </div>
+                        <div class="resource database" style="position: relative;">
+                            <div class="tag-container">
+                                <span class="tag env-prod">env:prod</span>
+                                <span class="tag owner">João</span>
+                            </div>
+                            <i class="fas fa-database"></i>
+                            <span>SQL Server</span>
+                        </div>
+                        <div class="resource keyvault" style="position: relative;">
+                            <div class="tag-container">
+                                <span class="tag env-prod">env:prod</span>
+                            </div>
+                            <i class="fas fa-key"></i>
+                            <span>Key Vault</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="resource-group" style="flex: 1;">
+                    <span class="resource-group-label">RG: rg-ecommerce-dev</span>
+                    <div class="flex-group" style="padding-top: 15px;">
+                        <div class="resource webapp" style="position: relative;">
+                            <div class="tag-container">
+                                <span class="tag env-dev">env:dev</span>
+                                <span class="tag cost-center">CC:2000</span>
+                            </div>
+                            <i class="fas fa-globe"></i>
+                            <span>Web App</span>
+                        </div>
+                        <div class="resource database" style="position: relative;">
+                            <div class="tag-container">
+                                <span class="tag env-dev">env:dev</span>
+                            </div>
+                            <i class="fas fa-database"></i>
+                            <span>SQL Server</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="diagram3-desc">Tags (marcações) permitem organizar recursos logicamente, independente do
+                grupo de recursos. Use para gerenciar custos, ambientes, proprietários e políticas de automação.</p>
+        </div>
+
+        <!-- NOVO: Seção detalhada sobre Tags -->
+        <div class="info-box" style="border-left-color: #6f42c1;">
+            <h3><i class="fas fa-tags" style="color: #6f42c1;"></i> <span data-translate="tags-detail-title">Entendendo Tags (Marcações) em Profundidade</span></h3>
+            <p data-translate="tags-detail-desc">Tags são metadados no formato <strong>chave:valor</strong> que você anexa aos recursos. Elas <strong>não afetam o funcionamento</strong> do recurso, mas são essenciais para organização e governança.</p>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 15px;">
+                <div style="flex: 1; min-width: 250px;">
+                    <h4 style="margin: 0 0 10px 0;"><i class="fas fa-lightbulb" style="color: #ffc107;"></i> <span data-translate="common-tags">Tags Comuns:</span></h4>
+                    <ul style="margin: 0; padding-left: 20px;">
+                        <li><strong>Environment:</strong> prod, dev, test, staging</li>
+                        <li><strong>CostCenter:</strong> 1001, 2000, marketing-dept</li>
+                        <li><strong>Owner:</strong> joao@empresa.com, time-infra</li>
+                        <li><strong>Project:</strong> ecommerce, website, api-backend</li>
+                        <li><strong>CreatedBy:</strong> terraform, manual, pipeline</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; min-width: 250px;">
+                    <h4 style="margin: 0 0 10px 0;"><i class="fas fa-check-circle" style="color: #28a745;"></i> <span data-translate="tags-use-cases">Casos de Uso:</span></h4>
+                    <ul style="margin: 0; padding-left: 20px;">
+                        <li data-translate="tag-use-1"><strong>Billing:</strong> Agrupar custos por departamento/projeto</li>
+                        <li data-translate="tag-use-2"><strong>Automação:</strong> Scripts que agem em recursos com tags específicas</li>
+                        <li data-translate="tag-use-3"><strong>Compliance:</strong> Políticas que exigem certas tags</li>
+                        <li data-translate="tag-use-4"><strong>Filtragem:</strong> Encontrar recursos no portal rapidamente</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOVO: Seção detalhada sobre Azure Policy -->
+        <div class="scene">
+            <h2><i class="fas fa-shield-alt" style="color: #e74c3c;"></i> <span data-translate="policy-section-title">Azure Policy - Governança e Conformidade</span></h2>
+            
+            <div class="info-box" style="border-left-color: #e74c3c; margin-bottom: 25px;">
+                <h3><i class="fas fa-info-circle" style="color: #e74c3c;"></i> <span data-translate="what-is-policy-title">O que é Azure Policy?</span></h3>
+                <p data-translate="what-is-policy-desc">O <span class="concept-tag policy">Azure Policy</span> é um serviço que permite criar, atribuir e gerenciar políticas que impõem regras sobre os recursos. Políticas garantem que recursos estejam em conformidade com os padrões da organização.</p>
+                <ul>
+                    <li data-translate="policy-benefit-1"><strong>Enforce (Impor):</strong> Bloqueia criação de recursos que violam a política</li>
+                    <li data-translate="policy-benefit-2"><strong>Audit (Auditar):</strong> Permite o recurso mas registra como não-conforme</li>
+                    <li data-translate="policy-benefit-3"><strong>Modify (Modificar):</strong> Adiciona/altera configurações automaticamente</li>
+                    <li data-translate="policy-benefit-4"><strong>DeployIfNotExists:</strong> Implanta recursos complementares se não existirem</li>
+                </ul>
+            </div>
+
+            <!-- Diagrama de Policy em ação -->
+            <h3 style="text-align: center;" data-translate="policy-action-title">Como Azure Policy funciona na prática:</h3>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin: 20px 0;">
+                
+                <!-- Exemplo 1: Policy bloqueando -->
+                <div style="background: white; border: 2px solid #e74c3c; border-radius: 12px; padding: 20px; max-width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <span class="concept-tag policy" style="font-size: 1em; padding: 8px 15px;">
+                            <i class="fas fa-ban"></i> Efeito: Deny (Negar)
+                        </span>
+                    </div>
+                    <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 15px; margin-bottom: 15px;">
+                        <h4 style="margin: 0 0 10px 0; color: #856404;"><i class="fas fa-scroll"></i> <span data-translate="policy-example-1">Política: "Allowed Locations"</span></h4>
+                        <p style="margin: 0; font-size: 0.9em; color: #856404;" data-translate="policy-example-1-desc">Recursos só podem ser criados em Brazil South e East US</p>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <div class="client-box" style="padding: 10px; font-size: 0.8em;">
+                            <i class="fas fa-user"></i>
+                            <span>Admin</span>
+                        </div>
+                        <div style="flex: 1; text-align: center;">
+                            <i class="fas fa-arrow-right" style="color: #6c757d;"></i>
+                            <div style="font-size: 0.75em; color: #6c757d;" data-translate="tries-create">Tenta criar VM</div>
+                        </div>
+                        <div class="resource vm" style="width: 80px; height: 70px; opacity: 0.5;">
+                            <i class="fas fa-server"></i>
+                            <span style="font-size: 0.8em;">West Europe</span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; padding: 15px; text-align: center;">
+                        <i class="fas fa-times-circle" style="font-size: 2em; color: #dc3545;"></i>
+                        <p style="margin: 10px 0 0 0; color: #721c24; font-weight: bold;" data-translate="policy-denied">❌ NEGADO pela política!</p>
+                        <p style="margin: 5px 0 0 0; font-size: 0.85em; color: #721c24;" data-translate="policy-denied-reason">"West Europe não está na lista de locais permitidos"</p>
+                    </div>
+                </div>
+
+                <!-- Exemplo 2: Policy permitindo -->
+                <div style="background: white; border: 2px solid #28a745; border-radius: 12px; padding: 20px; max-width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <span class="concept-tag rbac" style="font-size: 1em; padding: 8px 15px;">
+                            <i class="fas fa-check"></i> Efeito: Allow (Permitir)
+                        </span>
+                    </div>
+                    <div style="background: #d4edda; border: 1px solid #c3e6cb; border-radius: 8px; padding: 15px; margin-bottom: 15px;">
+                        <h4 style="margin: 0 0 10px 0; color: #155724;"><i class="fas fa-scroll"></i> <span data-translate="policy-example-2">Política: "Allowed Locations"</span></h4>
+                        <p style="margin: 0; font-size: 0.9em; color: #155724;" data-translate="policy-example-2-desc">Recursos só podem ser criados em Brazil South e East US</p>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <div class="client-box" style="padding: 10px; font-size: 0.8em;">
+                            <i class="fas fa-user"></i>
+                            <span>Admin</span>
+                        </div>
+                        <div style="flex: 1; text-align: center;">
+                            <i class="fas fa-arrow-right" style="color: #6c757d;"></i>
+                            <div style="font-size: 0.75em; color: #6c757d;" data-translate="tries-create">Tenta criar VM</div>
+                        </div>
+                        <div class="resource vm" style="width: 80px; height: 70px;">
+                            <i class="fas fa-server"></i>
+                            <span style="font-size: 0.8em;">Brazil South</span>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #d4edda; border: 1px solid #c3e6cb; border-radius: 8px; padding: 15px; text-align: center;">
+                        <i class="fas fa-check-circle" style="font-size: 2em; color: #28a745;"></i>
+                        <p style="margin: 10px 0 0 0; color: #155724; font-weight: bold;" data-translate="policy-allowed">✅ PERMITIDO!</p>
+                        <p style="margin: 5px 0 0 0; font-size: 0.85em; color: #155724;" data-translate="policy-allowed-reason">"Brazil South está na lista de locais permitidos"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exemplos de Políticas Comuns -->
+            <div style="background: #f8f9fa; border-radius: 12px; padding: 20px; margin-top: 20px;">
+                <h3 style="margin: 0 0 15px 0;"><i class="fas fa-list-check" style="color: #e74c3c;"></i> <span data-translate="common-policies">Exemplos de Políticas Comuns no AZ-900:</span></h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+                    <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                        <h4 style="margin: 0 0 8px 0; color: #e74c3c;"><i class="fas fa-map-marker-alt"></i> Allowed Locations</h4>
+                        <p style="margin: 0; font-size: 0.85em;" data-translate="policy-locations-desc">Restringe em quais regiões recursos podem ser criados (ex: apenas Brazil South para compliance de dados)</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #ff8c00;">
+                        <h4 style="margin: 0 0 8px 0; color: #ff8c00;"><i class="fas fa-server"></i> Allowed VM SKUs</h4>
+                        <p style="margin: 0; font-size: 0.85em;" data-translate="policy-sku-desc">Limita quais tamanhos de VM podem ser usados (evita VMs caras acidentalmente)</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #6f42c1;">
+                        <h4 style="margin: 0 0 8px 0; color: #6f42c1;"><i class="fas fa-tags"></i> Require Tag</h4>
+                        <p style="margin: 0; font-size: 0.85em;" data-translate="policy-tag-desc">Exige que recursos tenham uma tag específica (ex: CostCenter obrigatório)</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #17a2b8;">
+                        <h4 style="margin: 0 0 8px 0; color: #17a2b8;"><i class="fas fa-lock"></i> Inherit Tag from RG</h4>
+                        <p style="margin: 0; font-size: 0.85em;" data-translate="policy-inherit-desc">Recursos herdam automaticamente tags do Resource Group pai</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #28a745;">
+                        <h4 style="margin: 0 0 8px 0; color: #28a745;"><i class="fas fa-shield-alt"></i> Audit VMs without Backup</h4>
+                        <p style="margin: 0; font-size: 0.85em;" data-translate="policy-backup-desc">Audita VMs que não têm backup configurado (efeito: Audit)</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #dc3545;">
+                        <h4 style="margin: 0 0 8px 0; color: #dc3545;"><i class="fas fa-globe"></i> Deny Public IP</h4>
+                        <p style="margin: 0; font-size: 0.85em;" data-translate="policy-ip-desc">Bloqueia criação de IPs públicos (segurança de rede)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Herança de Políticas -->
+            <div style="margin-top: 25px;">
+                <h3 style="text-align: center;"><i class="fas fa-sitemap" style="color: #0078d4;"></i> <span data-translate="policy-inheritance-title">Herança de Políticas (Policy Inheritance)</span></h3>
+                <div style="display: flex; justify-content: center; margin-top: 15px;">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+                        <div class="management-group" style="padding: 15px 30px; margin: 5px;">
+                            <span class="management-group-label" style="font-size: 0.8em;">Management Group</span>
+                            <div style="padding-top: 20px; text-align: center;">
+                                <span class="concept-tag policy" style="font-size: 0.8em;">Policy: Allowed Locations</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-down" style="color: #0078d4; font-size: 1.5em;"></i>
+                        <div style="font-size: 0.8em; color: #0078d4; font-weight: bold;" data-translate="inherits">Herda ↓</div>
+                        <div class="subscription" style="padding: 15px 30px; margin: 5px;">
+                            <span class="subscription-label" style="font-size: 0.8em;">Subscription</span>
+                            <div style="padding-top: 20px; text-align: center;">
+                                <span class="concept-tag policy" style="font-size: 0.8em; opacity: 0.7;">+ Herdada</span>
+                                <span class="concept-tag policy" style="font-size: 0.8em;">Policy: Require Tag</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-down" style="color: #0078d4; font-size: 1.5em;"></i>
+                        <div style="font-size: 0.8em; color: #0078d4; font-weight: bold;" data-translate="inherits">Herda ↓</div>
+                        <div class="resource-group" style="padding: 15px 30px; margin: 5px;">
+                            <span class="resource-group-label" style="font-size: 0.8em;">Resource Group</span>
+                            <div style="padding-top: 20px; text-align: center; font-size: 0.85em;">
+                                <span class="concept-tag policy" style="font-size: 0.75em; opacity: 0.7;">+ 2 Herdadas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 15px;" data-translate="policy-inheritance-desc">Políticas são herdadas de níveis superiores. Uma política no Management Group afeta todas as assinaturas, grupos de recursos e recursos abaixo.</p>
+            </div>
+        </div>
+
+        <!-- Diagrama 4: ARM Templates -->
+        <div class="scene">
+            <h2><span data-translate="diagram4-title">Diagrama 4: Templates ARM (Infraestrutura como Código)</span></h2>
+            <div class="flex-group">
+                <div class="client-box" style="max-width: 350px;">
+                    <i class="fas fa-file-code" style="color: #5c2d91;"></i>
+                    <span data-translate="arm-template">Template ARM (JSON/Bicep)</span>
+                    <div class="template-block">
+                        <span class="comment">// Exemplo simplificado</span><br>
+                        {<br>
+                        &nbsp;&nbsp;<span class="key">"resources"</span>: [{<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"type"</span>: <span
+                            class="string">"Microsoft.Storage/..."</span>,<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"name"</span>: <span
+                            class="string">"mystorageacct"</span>,<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"location"</span>: <span
+                            class="string">"eastus"</span><br>
+                        &nbsp;&nbsp;}]<br>
+                        }
+                    </div>
+                </div>
+                <div class="arrow"><span class="arrow-label" data-translate="deploy">Implanta</span></div>
+                <div class="arm-layer" style="min-width: 150px;">
+                    <span class="arm-layer-label">ARM</span>
+                    <div style="padding: 20px 0; text-align: center;">
+                        <i class="fas fa-cogs" style="font-size: 2em; color: #0078d4;"></i>
+                        <p style="margin: 10px 0; font-size: 0.85em;" data-translate="validates-deploys">Valida e
+                            Implanta</p>
+                    </div>
+                </div>
+                <div class="arrow"><span class="arrow-label" data-translate="creates">Cria</span></div>
+                <div class="resource-group">
+                    <span class="resource-group-label">RG: rg-deployed</span>
+                    <div class="flex-group" style="padding-top: 15px;">
+                        <div class="resource storage"><i class="fas fa-hdd"></i><span>Storage</span></div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="diagram4-desc">Templates ARM permitem descrever a infraestrutura de forma declarativa. O
+                ARM garante que o estado final corresponda ao template, criando, atualizando ou excluindo recursos
+                conforme necessário.</p>
+        </div>
+
+        <!-- Diagrama 5: RBAC -->
+        <div class="scene">
+            <h2><span data-translate="diagram5-title">Diagrama 5: Controle de Acesso Baseado em Função (RBAC)</span>
+            </h2>
+            <div class="flex-group">
+                <div class="flex-column">
+                    <div class="client-box">
+                        <i class="fas fa-user"></i>
+                        <span data-translate="user">Usuário</span>
+                    </div>
+                    <div class="client-box">
+                        <i class="fas fa-users"></i>
+                        <span data-translate="group">Grupo</span>
+                    </div>
+                    <div class="client-box">
+                        <i class="fas fa-robot"></i>
+                        <span data-translate="service-principal">Entidade de Serviço</span>
+                    </div>
+                </div>
+                <div class="arrow"><span class="arrow-label" data-translate="assigned">Atribuído a</span></div>
+                <div class="flex-column">
+                    <span class="concept-tag rbac" style="padding: 10px 20px; font-size: 1em;">
+                        <i class="fas fa-user-shield"></i> <span data-translate="role">Função (Role)</span>
+                    </span>
+                    <div style="margin-top: 10px; font-size: 0.85em; text-align: center;">
+                        <div>• Owner (Proprietário)</div>
+                        <div>• Contributor (Colaborador)</div>
+                        <div>• Reader (Leitor)</div>
+                        <div>• <span data-translate="custom">Personalizada...</span></div>
+                    </div>
+                </div>
+                <div class="arrow"><span class="arrow-label" data-translate="scope">Escopo</span></div>
+                <div class="flex-column">
+                    <div class="management-group" style="padding: 15px; margin: 5px;">
+                        <span class="management-group-label" style="font-size: 0.75em;"
+                            data-translate="mgmt-group-short">Grupo Gerenc.</span>
+                        <p style="padding-top: 15px; font-size: 0.8em;">Nível mais alto</p>
+                    </div>
+                    <div class="subscription" style="padding: 15px; margin: 5px;">
+                        <span class="subscription-label" style="font-size: 0.75em;"
+                            data-translate="subscription">Assinatura</span>
+                        <p style="padding-top: 15px; font-size: 0.8em;">Herda ↓</p>
+                    </div>
+                    <div class="resource-group" style="padding: 15px; margin: 5px;">
+                        <span class="resource-group-label" style="font-size: 0.75em;">Resource Group</span>
+                        <p style="padding-top: 15px; font-size: 0.8em;">Herda ↓</p>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="diagram5-desc">RBAC atribui permissões a uma identidade em um escopo específico.
+                Permissões são herdadas de níveis superiores para inferiores. Use o princípio do menor privilégio.</p>
+        </div>
+
+        <!-- ==================== SEÇÃO AZURE ARC ==================== -->
+        <div class="section-divider"></div>
+
+        <div class="section-title arc">
+            <i class="fas fa-project-diagram"></i>
+            <h2 data-translate="arc-section-title">Azure Arc</h2>
+            <p data-translate="arc-section-subtitle">Estenda o gerenciamento do Azure para ambientes híbridos e
+                multicloud</p>
+        </div>
+
+        <!-- O que é Azure Arc -->
+        <div class="info-box" style="border-left-color: #50e6ff;">
+            <h3><i class="fas fa-info-circle" style="color: #50e6ff;"></i> <span data-translate="what-is-arc-title">O
+                    que é o Azure Arc?</span></h3>
+            <p data-translate="what-is-arc-desc">O <span class="concept-tag arc">Azure Arc</span> estende o
+                gerenciamento e serviços do Azure para servidores, clusters Kubernetes e bancos de dados que estão fora
+                do Azure — seja em datacenters locais, outras nuvens (AWS, GCP) ou na borda.</p>
+            <ul>
+                <li data-translate="arc-benefit-1"><strong>Gerenciamento unificado:</strong> Veja todos os recursos
+                    (Azure e não-Azure) no Portal do Azure</li>
+                <li data-translate="arc-benefit-2"><strong>Políticas e RBAC:</strong> Aplique Azure Policy e controle de
+                    acesso em servidores externos</li>
+                <li data-translate="arc-benefit-3"><strong>Serviços de dados:</strong> Execute Azure SQL e PostgreSQL em
+                    qualquer lugar</li>
+                <li data-translate="arc-benefit-4"><strong>GitOps para Kubernetes:</strong> Gerencie configurações de
+                    clusters com Git</li>
+            </ul>
+        </div>
+
+        <!-- Diagrama 6: Azure Arc - Visão Geral -->
+        <div class="scene">
+            <h2><span data-translate="diagram6-title">Diagrama 6: Azure Arc - Gerenciamento Híbrido e Multicloud</span>
+            </h2>
+            <div class="flex-group" style="width: 100%;">
+                <!-- On-premises -->
+                <div style="border: 2px solid #6c757d; padding: 20px; border-radius: 8px; background: #f8f9fa;">
+                    <div style="text-align: center; margin-bottom: 15px; font-weight: bold;"
+                        data-translate="on-premises">Datacenter Local</div>
+                    <div class="flex-group">
+                        <div class="on-prem-server arc-enabled" style="position: relative;">
+                            <span class="arc-badge">Arc</span>
+                            <i class="fas fa-server"></i>
+                            <span>Linux Server</span>
+                        </div>
+                        <div class="on-prem-server arc-enabled" style="position: relative;">
+                            <span class="arc-badge">Arc</span>
+                            <i class="fab fa-windows"></i>
+                            <span>Windows Server</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow arc dashed"><span class="arrow-label" data-translate="arc-agent">Agente Arc</span>
+                </div>
+
+                <!-- Azure Cloud -->
+                <div class="arc-cloud">
+                    <i class="fas fa-cloud"></i>
+                    <span style="font-weight: bold; margin-top: 10px;">Azure</span>
+                    <span style="font-size: 0.8em;" data-translate="arc-management">Gerenciamento Arc</span>
+                </div>
+
+                <div class="arrow arc dashed"><span class="arrow-label" data-translate="arc-agent">Agente Arc</span>
+                </div>
+
+                <!-- Other Cloud -->
+                <div style="border: 2px solid #ff9900; padding: 20px; border-radius: 8px; background: #fff8f0;">
+                    <div style="text-align: center; margin-bottom: 15px; font-weight: bold;"
+                        data-translate="other-cloud">Outra Nuvem (AWS)</div>
+                    <div class="flex-group">
+                        <div class="on-prem-server arc-enabled" style="position: relative;">
+                            <span class="arc-badge">Arc</span>
+                            <i class="fab fa-aws" style="color: #ff9900;"></i>
+                            <span>EC2 Instance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="diagram6-desc">Com Azure Arc, você instala um agente nos servidores externos. Isso
+                projeta esses recursos no Azure, permitindo gerenciá-los como se fossem recursos nativos do Azure.</p>
+        </div>
+
+        <!-- Diagrama 7: Arc-enabled Servers -->
+        <div class="scene">
+            <h2><span data-translate="diagram7-title">Diagrama 7: Servidores Habilitados para Arc (Arc-enabled
+                    Servers)</span></h2>
+            <div class="flex-group">
+                <div class="on-prem-server arc-enabled" style="position: relative; width: 140px; height: 130px;">
+                    <span class="arc-badge">Arc-enabled</span>
+                    <i class="fas fa-server"></i>
+                    <span>srv-db-prod01</span>
+                    <span style="font-size: 0.7em; color: #666;">On-premises</span>
+                </div>
+                <div class="arrow arc"><span class="arrow-label" data-translate="registered">Registrado</span></div>
+                <div class="resource-group" style="border-color: #50e6ff; background: rgba(80, 230, 255, 0.08);">
+                    <span class="resource-group-label" style="background: #50e6ff; color: #333;">RG:
+                        rg-arc-servers</span>
+                    <div class="flex-column" style="padding-top: 20px;">
+                        <div class="resource" style="border-color: #50e6ff; position: relative;">
+                            <div class="tag-container">
+                                <span class="tag env-prod">env:prod</span>
+                                <span class="tag owner">TI-Infra</span>
+                            </div>
+                            <i class="fas fa-server" style="color: #50e6ff;"></i>
+                            <span>srv-db-prod01</span>
+                            <span style="font-size: 0.65em; color: #0078d4;">Arc Resource</span>
+                        </div>
+                        <div style="margin-top: 15px; text-align: center;">
+                            <span class="concept-tag rbac" style="font-size: 0.75em;">RBAC</span>
+                            <span class="concept-tag policy" style="font-size: 0.75em;">Policy</span>
+                            <span
+                                style="font-size: 0.75em; background: #6f42c1; color: white; padding: 3px 8px; border-radius: 12px;">Extensions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="diagram7-desc">Servidores habilitados para Arc aparecem como recursos no Azure. Você pode
+                aplicar tags, políticas, RBAC, instalar extensões (como Log Analytics, Azure Monitor) e gerenciá-los
+                centralmente.</p>
+        </div>
+
+        <!-- Diagrama 8: Arc Kubernetes -->
+        <div class="scene">
+            <h2><span data-translate="diagram8-title">Diagrama 8: Kubernetes Habilitado para Arc (Arc-enabled
+                    Kubernetes)</span></h2>
+            <div class="flex-group">
+                <div
+                    style="border: 2px solid #326ce5; padding: 20px; border-radius: 8px; background: rgba(50, 108, 229, 0.05);">
+                    <div style="text-align: center; margin-bottom: 10px;">
+                        <i class="fab fa-docker" style="font-size: 2.5em; color: #326ce5;"></i>
+                    </div>
+                    <div style="font-weight: bold; text-align: center;" data-translate="k8s-cluster">Cluster Kubernetes
+                    </div>
+                    <div style="font-size: 0.8em; text-align: center; color: #666;" data-translate="k8s-anywhere">
+                        (Qualquer lugar)</div>
+                </div>
+                <div class="arrow arc"><span class="arrow-label">Arc Agent</span></div>
+                <div class="arm-layer" style="background: rgba(80, 230, 255, 0.15); border-color: #50e6ff;">
+                    <span class="arm-layer-label" style="background: #50e6ff; color: #333;">Azure Arc</span>
+                    <div class="flex-column" style="padding-top: 20px;">
+                        <div style="font-weight: bold;" data-translate="arc-k8s-features">Recursos Disponíveis:</div>
+                        <ul style="text-align: left; font-size: 0.85em; margin: 10px 0;">
+                            <li data-translate="gitops">GitOps (Flux)</li>
+                            <li data-translate="azure-policy-k8s">Azure Policy for K8s</li>
+                            <li data-translate="azure-monitor-containers">Azure Monitor for Containers</li>
+                            <li data-translate="defender-cloud">Microsoft Defender for Cloud</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="diagram8-desc">Arc-enabled Kubernetes permite conectar clusters Kubernetes (EKS, GKE,
+                on-prem, etc.) ao Azure para gerenciamento centralizado, GitOps e aplicação de políticas de segurança.
+            </p>
+        </div>
+
+        <!-- Resumo Comparativo -->
+        <div class="scene">
+            <h2><span data-translate="comparison-title">Resumo: ARM vs Azure Arc</span></h2>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
+                <thead>
+                    <tr style="background: linear-gradient(135deg, #0078d4 0%, #5c2d91 100%); color: white;">
+                        <th style="padding: 12px; text-align: left;" data-translate="aspect">Aspecto</th>
+                        <th style="padding: 12px; text-align: center;"><span class="concept-tag arm">ARM</span></th>
+                        <th style="padding: 12px; text-align: center;"><span class="concept-tag arc">Azure Arc</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #f8f9fa;">
+                        <td style="padding: 10px; border: 1px solid #ddd;" data-translate="purpose">Propósito</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;"
+                            data-translate="arm-purpose">Gerenciar recursos DENTRO do Azure</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;"
+                            data-translate="arc-purpose">Gerenciar recursos FORA do Azure</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd;" data-translate="scope-row">Escopo</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;"
+                            data-translate="arm-scope">Nuvem Azure nativa</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;"
+                            data-translate="arc-scope">Híbrido e Multicloud</td>
+                    </tr>
+                    <tr style="background: #f8f9fa;">
+                        <td style="padding: 10px; border: 1px solid #ddd;" data-translate="resources">Recursos</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;"
+                            data-translate="arm-resources">VMs, Storage, VNets, etc. do Azure</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;"
+                            data-translate="arc-resources">Servidores, K8s, SQL externos</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ddd;" data-translate="how-it-works">Como funciona
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;" data-translate="arm-how">
+                            Camada de API do Azure</td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;" data-translate="arc-how">
+                            Agente instalado nos recursos</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p data-translate="comparison-desc">ARM é a fundação do gerenciamento no Azure. Azure Arc estende essa
+                experiência para recursos que estão fora do Azure, projetando-os como recursos gerenciáveis pelo ARM.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        const translations = {
+            pt: {
+                title: "Azure Resource Manager & Azure Arc - Estudo AZ-900",
+                subtitle: "Visualizando conceitos de gerenciamento de recursos e nuvem híbrida no Azure.",
+                "arm-section-title": "Azure Resource Manager (ARM)",
+                "arm-section-subtitle": "A camada de gerenciamento do Azure",
+                "what-is-arm-title": "O que é o Azure Resource Manager?",
+                "what-is-arm-desc": "O <span class=\"concept-tag arm\">Azure Resource Manager (ARM)</span> é a camada de gerenciamento e implantação de serviços do Azure. Ele fornece uma interface unificada para criar, atualizar e excluir recursos na sua assinatura do Azure.",
+                "arm-benefit-1": "<strong>Gerenciamento consistente:</strong> Todas as ferramentas (Portal, CLI, PowerShell, APIs) passam pelo ARM",
+                "arm-benefit-2": "<strong>Implantação declarativa:</strong> Use templates JSON/Bicep para descrever a infraestrutura desejada",
+                "arm-benefit-3": "<strong>Controle de acesso (RBAC):</strong> Aplique permissões granulares em qualquer escopo",
+                "arm-benefit-4": "<strong>Marcação (Tags):</strong> Organize e gerencie custos com tags personalizadas",
+                "arm-benefit-5": "<strong>Dependências:</strong> O ARM orquestra a implantação na ordem correta",
+                "portal-view-title": "Visualização: Portal do Azure (Front-end do ARM)",
+                "portal-view-intro": "O Portal do Azure é a interface gráfica que você usa para interagir com o ARM. Veja abaixo uma representação de como os recursos aparecem:",
+                "search-resources": "Pesquisar recursos, serviços...",
+                "portal-home": "Página Inicial",
+                "all-resources": "Todos os recursos",
+                "resource-groups": "Grupos de recursos",
+                "subscriptions": "Assinaturas",
+                "cost-management": "Gerenciamento de custos",
+                "security-center": "Central de Segurança",
+                "portal-showing": "Mostrando 4 recursos na assinatura \"Produção\"",
+                "add-filter": "Adicionar filtro",
+                "type": "Tipo",
+                "all": "Todos",
+                "tag-filter": "Tag",
+                "name": "Nome",
+                "resource-group": "Grupo de recursos",
+                "location": "Localização",
+                "portal-view-desc": "Esta é a visão do Portal do Azure - a interface gráfica que se comunica com o ARM nos bastidores. Qualquer ação aqui (criar, editar, excluir) é traduzida em chamadas para a API do ARM.",
+                "anatomy-title": "Anatomia de um Recurso Azure (Resource)",
+                "anatomy-intro": "Todo recurso no Azure possui uma estrutura padronizada gerenciada pelo ARM. Veja os componentes:",
+                "resource-id-desc": "Identificador único e global do recurso. Inclui assinatura, grupo de recursos, provedor e nome. É a \"identidade\" do recurso no ARM.",
+                "resource-type-desc": "Define qual provedor de recursos gerencia este recurso. Formato: Provider/ResourceType (ex: Microsoft.Compute/virtualMachines).",
+                "tags-desc": "Metadados chave-valor para organização. Úteis para: billing, automação, governança, e filtragem no portal.",
+                "location-desc": "Região do Azure onde o recurso está implantado. Importante para latência, compliance e custos.",
+                "anatomy-desc": "Cada recurso no Azure é uma entidade gerenciada pelo ARM com propriedades padronizadas (ID, nome, tipo, localização, tags) + propriedades específicas do tipo de recurso.",
+                "diagram1-title": "Diagrama 1: ARM como Camada Central de Gerenciamento",
+                "azure-portal": "Portal do Azure",
+                "requests": "Requisições",
+                "arm-processes": "Autenticação • Autorização • Validação",
+                "provision": "Provisiona",
+                "diagram1-desc": "Todas as requisições passam pelo ARM, que processa autenticação, autorização e valida as operações antes de executá-las nos provedores de recursos.",
+                "diagram2-title": "Diagrama 2: Hierarquia de Gerenciamento do Azure",
+                "mgmt-group": "Grupo de Gerenciamento (Management Group)",
+                "subscription-prod": "Assinatura: Produção",
+                "subscription-dev": "Assinatura: Desenvolvimento",
+                "diagram2-desc": "A hierarquia do Azure: Grupo de Gerenciamento → Assinatura → Grupo de Recursos → Recursos. Políticas e RBAC podem ser aplicados em qualquer nível e são herdados pelos níveis inferiores.",
+                "diagram3-title": "Diagrama 3: Grupos de Recursos (Resource Groups) e Marcações (Tags)",
+                "diagram3-desc": "Tags (marcações) permitem organizar recursos logicamente, independente do grupo de recursos. Use para gerenciar custos, ambientes, proprietários e políticas de automação.",
+                "tags-detail-title": "Entendendo Tags (Marcações) em Profundidade",
+                "tags-detail-desc": "Tags são metadados no formato <strong>chave:valor</strong> que você anexa aos recursos. Elas <strong>não afetam o funcionamento</strong> do recurso, mas são essenciais para organização e governança.",
+                "common-tags": "Tags Comuns:",
+                "tags-use-cases": "Casos de Uso:",
+                "tag-use-1": "<strong>Billing:</strong> Agrupar custos por departamento/projeto",
+                "tag-use-2": "<strong>Automação:</strong> Scripts que agem em recursos com tags específicas",
+                "tag-use-3": "<strong>Compliance:</strong> Políticas que exigem certas tags",
+                "tag-use-4": "<strong>Filtragem:</strong> Encontrar recursos no portal rapidamente",
+                "policy-section-title": "Azure Policy - Governança e Conformidade",
+                "what-is-policy-title": "O que é Azure Policy?",
+                "what-is-policy-desc": "O <span class=\"concept-tag policy\">Azure Policy</span> é um serviço que permite criar, atribuir e gerenciar políticas que impõem regras sobre os recursos. Políticas garantem que recursos estejam em conformidade com os padrões da organização.",
+                "policy-benefit-1": "<strong>Enforce (Impor):</strong> Bloqueia criação de recursos que violam a política",
+                "policy-benefit-2": "<strong>Audit (Auditar):</strong> Permite o recurso mas registra como não-conforme",
+                "policy-benefit-3": "<strong>Modify (Modificar):</strong> Adiciona/altera configurações automaticamente",
+                "policy-benefit-4": "<strong>DeployIfNotExists:</strong> Implanta recursos complementares se não existirem",
+                "policy-action-title": "Como Azure Policy funciona na prática:",
+                "policy-example-1": "Política: \"Allowed Locations\"",
+                "policy-example-1-desc": "Recursos só podem ser criados em Brazil South e East US",
+                "policy-example-2": "Política: \"Allowed Locations\"",
+                "policy-example-2-desc": "Recursos só podem ser criados em Brazil South e East US",
+                "tries-create": "Tenta criar VM",
+                "policy-denied": "❌ NEGADO pela política!",
+                "policy-denied-reason": "\"West Europe não está na lista de locais permitidos\"",
+                "policy-allowed": "✅ PERMITIDO!",
+                "policy-allowed-reason": "\"Brazil South está na lista de locais permitidos\"",
+                "common-policies": "Exemplos de Políticas Comuns no AZ-900:",
+                "policy-locations-desc": "Restringe em quais regiões recursos podem ser criados (ex: apenas Brazil South para compliance de dados)",
+                "policy-sku-desc": "Limita quais tamanhos de VM podem ser usados (evita VMs caras acidentalmente)",
+                "policy-tag-desc": "Exige que recursos tenham uma tag específica (ex: CostCenter obrigatório)",
+                "policy-inherit-desc": "Recursos herdam automaticamente tags do Resource Group pai",
+                "policy-backup-desc": "Audita VMs que não têm backup configurado (efeito: Audit)",
+                "policy-ip-desc": "Bloqueia criação de IPs públicos (segurança de rede)",
+                "policy-inheritance-title": "Herança de Políticas (Policy Inheritance)",
+                "inherits": "Herda ↓",
+                "policy-inheritance-desc": "Políticas são herdadas de níveis superiores. Uma política no Management Group afeta todas as assinaturas, grupos de recursos e recursos abaixo.",
+                "diagram4-title": "Diagrama 4: Templates ARM (Infraestrutura como Código)",
+                "arm-template": "Template ARM (JSON/Bicep)",
+                "deploy": "Implanta",
+                "validates-deploys": "Valida e Implanta",
+                "creates": "Cria",
+                "diagram4-desc": "Templates ARM permitem descrever a infraestrutura de forma declarativa. O ARM garante que o estado final corresponda ao template, criando, atualizando ou excluindo recursos conforme necessário.",
+                "diagram5-title": "Diagrama 5: Controle de Acesso Baseado em Função (RBAC)",
+                "user": "Usuário",
+                "group": "Grupo",
+                "service-principal": "Entidade de Serviço",
+                "assigned": "Atribuído a",
+                "role": "Função (Role)",
+                "custom": "Personalizada...",
+                "scope": "Escopo",
+                "mgmt-group-short": "Grupo Gerenc.",
+                "subscription": "Assinatura",
+                "diagram5-desc": "RBAC atribui permissões a uma identidade em um escopo específico. Permissões são herdadas de níveis superiores para inferiores. Use o princípio do menor privilégio.",
+                "arc-section-title": "Azure Arc",
+                "arc-section-subtitle": "Estenda o gerenciamento do Azure para ambientes híbridos e multicloud",
+                "what-is-arc-title": "O que é o Azure Arc?",
+                "what-is-arc-desc": "O <span class=\"concept-tag arc\">Azure Arc</span> estende o gerenciamento e serviços do Azure para servidores, clusters Kubernetes e bancos de dados que estão fora do Azure — seja em datacenters locais, outras nuvens (AWS, GCP) ou na borda.",
+                "arc-benefit-1": "<strong>Gerenciamento unificado:</strong> Veja todos os recursos (Azure e não-Azure) no Portal do Azure",
+                "arc-benefit-2": "<strong>Políticas e RBAC:</strong> Aplique Azure Policy e controle de acesso em servidores externos",
+                "arc-benefit-3": "<strong>Serviços de dados:</strong> Execute Azure SQL e PostgreSQL em qualquer lugar",
+                "arc-benefit-4": "<strong>GitOps para Kubernetes:</strong> Gerencie configurações de clusters com Git",
+                "diagram6-title": "Diagrama 6: Azure Arc - Gerenciamento Híbrido e Multicloud",
+                "on-premises": "Datacenter Local",
+                "arc-agent": "Agente Arc",
+                "arc-management": "Gerenciamento Arc",
+                "other-cloud": "Outra Nuvem (AWS)",
+                "diagram6-desc": "Com Azure Arc, você instala um agente nos servidores externos. Isso projeta esses recursos no Azure, permitindo gerenciá-los como se fossem recursos nativos do Azure.",
+                "diagram7-title": "Diagrama 7: Servidores Habilitados para Arc (Arc-enabled Servers)",
+                "registered": "Registrado",
+                "diagram7-desc": "Servidores habilitados para Arc aparecem como recursos no Azure. Você pode aplicar tags, políticas, RBAC, instalar extensões (como Log Analytics, Azure Monitor) e gerenciá-los centralmente.",
+                "diagram8-title": "Diagrama 8: Kubernetes Habilitado para Arc (Arc-enabled Kubernetes)",
+                "k8s-cluster": "Cluster Kubernetes",
+                "k8s-anywhere": "(Qualquer lugar)",
+                "arc-k8s-features": "Recursos Disponíveis:",
+                "gitops": "GitOps (Flux)",
+                "azure-policy-k8s": "Azure Policy for K8s",
+                "azure-monitor-containers": "Azure Monitor for Containers",
+                "defender-cloud": "Microsoft Defender for Cloud",
+                "diagram8-desc": "Arc-enabled Kubernetes permite conectar clusters Kubernetes (EKS, GKE, on-prem, etc.) ao Azure para gerenciamento centralizado, GitOps e aplicação de políticas de segurança.",
+                "comparison-title": "Resumo: ARM vs Azure Arc",
+                "aspect": "Aspecto",
+                "purpose": "Propósito",
+                "arm-purpose": "Gerenciar recursos DENTRO do Azure",
+                "arc-purpose": "Gerenciar recursos FORA do Azure",
+                "scope-row": "Escopo",
+                "arm-scope": "Nuvem Azure nativa",
+                "arc-scope": "Híbrido e Multicloud",
+                "resources": "Recursos",
+                "arm-resources": "VMs, Storage, VNets, etc. do Azure",
+                "arc-resources": "Servidores, K8s, SQL externos",
+                "how-it-works": "Como funciona",
+                "arm-how": "Camada de API do Azure",
+                "arc-how": "Agente instalado nos recursos",
+                "comparison-desc": "ARM é a fundação do gerenciamento no Azure. Azure Arc estende essa experiência para recursos que estão fora do Azure, projetando-os como recursos gerenciáveis pelo ARM."
+            },
+            en: {
+                title: "Azure Resource Manager & Azure Arc - AZ-900 Study",
+                subtitle: "Visualizing Azure resource management and hybrid cloud concepts.",
+                "arm-section-title": "Azure Resource Manager (ARM)",
+                "arm-section-subtitle": "The management layer of Azure",
+                "what-is-arm-title": "What is Azure Resource Manager?",
+                "what-is-arm-desc": "<span class=\"concept-tag arm\">Azure Resource Manager (ARM)</span> is the deployment and management service for Azure. It provides a unified interface to create, update, and delete resources in your Azure subscription.",
+                "arm-benefit-1": "<strong>Consistent management:</strong> All tools (Portal, CLI, PowerShell, APIs) go through ARM",
+                "arm-benefit-2": "<strong>Declarative deployment:</strong> Use JSON/Bicep templates to describe desired infrastructure",
+                "arm-benefit-3": "<strong>Access control (RBAC):</strong> Apply granular permissions at any scope",
+                "arm-benefit-4": "<strong>Tagging:</strong> Organize and manage costs with custom tags",
+                "arm-benefit-5": "<strong>Dependencies:</strong> ARM orchestrates deployment in the correct order",
+                "portal-view-title": "Visualization: Azure Portal (ARM Front-end)",
+                "portal-view-intro": "The Azure Portal is the graphical interface you use to interact with ARM. See below a representation of how resources appear:",
+                "search-resources": "Search resources, services...",
+                "portal-home": "Home",
+                "all-resources": "All resources",
+                "resource-groups": "Resource groups",
+                "subscriptions": "Subscriptions",
+                "cost-management": "Cost Management",
+                "security-center": "Security Center",
+                "portal-showing": "Showing 4 resources in subscription \"Production\"",
+                "add-filter": "Add filter",
+                "type": "Type",
+                "all": "All",
+                "tag-filter": "Tag",
+                "name": "Name",
+                "resource-group": "Resource group",
+                "location": "Location",
+                "portal-view-desc": "This is the Azure Portal view - the graphical interface that communicates with ARM behind the scenes. Any action here (create, edit, delete) is translated into calls to the ARM API.",
+                "anatomy-title": "Anatomy of an Azure Resource",
+                "anatomy-intro": "Every resource in Azure has a standardized structure managed by ARM. See the components:",
+                "resource-id-desc": "Unique and global resource identifier. Includes subscription, resource group, provider, and name. It's the resource's \"identity\" in ARM.",
+                "resource-type-desc": "Defines which resource provider manages this resource. Format: Provider/ResourceType (e.g., Microsoft.Compute/virtualMachines).",
+                "tags-desc": "Key-value metadata for organization. Useful for: billing, automation, governance, and portal filtering.",
+                "location-desc": "Azure region where the resource is deployed. Important for latency, compliance, and costs.",
+                "anatomy-desc": "Each resource in Azure is an entity managed by ARM with standardized properties (ID, name, type, location, tags) + type-specific properties.",
+                "diagram1-title": "Diagram 1: ARM as the Central Management Layer",
+                "azure-portal": "Azure Portal",
+                "requests": "Requests",
+                "arm-processes": "Authentication • Authorization • Validation",
+                "provision": "Provisions",
+                "diagram1-desc": "All requests go through ARM, which processes authentication, authorization, and validates operations before executing them on resource providers.",
+                "diagram2-title": "Diagram 2: Azure Management Hierarchy",
+                "mgmt-group": "Management Group",
+                "subscription-prod": "Subscription: Production",
+                "subscription-dev": "Subscription: Development",
+                "diagram2-desc": "Azure hierarchy: Management Group → Subscription → Resource Group → Resources. Policies and RBAC can be applied at any level and are inherited by lower levels.",
+                "diagram3-title": "Diagram 3: Resource Groups and Tags",
+                "diagram3-desc": "Tags allow you to organize resources logically, regardless of resource group. Use them to manage costs, environments, owners, and automation policies.",
+                "tags-detail-title": "Understanding Tags in Depth",
+                "tags-detail-desc": "Tags are metadata in <strong>key:value</strong> format that you attach to resources. They <strong>don't affect functionality</strong> of the resource, but are essential for organization and governance.",
+                "common-tags": "Common Tags:",
+                "tags-use-cases": "Use Cases:",
+                "tag-use-1": "<strong>Billing:</strong> Group costs by department/project",
+                "tag-use-2": "<strong>Automation:</strong> Scripts that act on resources with specific tags",
+                "tag-use-3": "<strong>Compliance:</strong> Policies that require certain tags",
+                "tag-use-4": "<strong>Filtering:</strong> Find resources in portal quickly",
+                "policy-section-title": "Azure Policy - Governance and Compliance",
+                "what-is-policy-title": "What is Azure Policy?",
+                "what-is-policy-desc": "<span class=\"concept-tag policy\">Azure Policy</span> is a service that allows you to create, assign, and manage policies that enforce rules on resources. Policies ensure resources comply with organizational standards.",
+                "policy-benefit-1": "<strong>Enforce (Deny):</strong> Blocks creation of resources that violate the policy",
+                "policy-benefit-2": "<strong>Audit:</strong> Allows the resource but logs as non-compliant",
+                "policy-benefit-3": "<strong>Modify:</strong> Adds/changes configurations automatically",
+                "policy-benefit-4": "<strong>DeployIfNotExists:</strong> Deploys complementary resources if they don't exist",
+                "policy-action-title": "How Azure Policy works in practice:",
+                "policy-example-1": "Policy: \"Allowed Locations\"",
+                "policy-example-1-desc": "Resources can only be created in Brazil South and East US",
+                "policy-example-2": "Policy: \"Allowed Locations\"",
+                "policy-example-2-desc": "Resources can only be created in Brazil South and East US",
+                "tries-create": "Tries to create VM",
+                "policy-denied": "❌ DENIED by policy!",
+                "policy-denied-reason": "\"West Europe is not in the allowed locations list\"",
+                "policy-allowed": "✅ ALLOWED!",
+                "policy-allowed-reason": "\"Brazil South is in the allowed locations list\"",
+                "common-policies": "Common Policy Examples for AZ-900:",
+                "policy-locations-desc": "Restricts which regions resources can be created in (e.g., Brazil South only for data compliance)",
+                "policy-sku-desc": "Limits which VM sizes can be used (prevents expensive VMs accidentally)",
+                "policy-tag-desc": "Requires resources to have a specific tag (e.g., CostCenter mandatory)",
+                "policy-inherit-desc": "Resources automatically inherit tags from parent Resource Group",
+                "policy-backup-desc": "Audits VMs that don't have backup configured (effect: Audit)",
+                "policy-ip-desc": "Blocks creation of public IPs (network security)",
+                "policy-inheritance-title": "Policy Inheritance",
+                "inherits": "Inherits ↓",
+                "policy-inheritance-desc": "Policies are inherited from higher levels. A policy on Management Group affects all subscriptions, resource groups, and resources below.",
+                "diagram4-title": "Diagram 4: ARM Templates (Infrastructure as Code)",
+                "arm-template": "ARM Template (JSON/Bicep)",
+                "deploy": "Deploys",
+                "validates-deploys": "Validates and Deploys",
+                "creates": "Creates",
+                "diagram4-desc": "ARM templates describe infrastructure declaratively. ARM ensures the final state matches the template, creating, updating, or deleting resources as needed.",
+                "diagram5-title": "Diagram 5: Role-Based Access Control (RBAC)",
+                "user": "User",
+                "group": "Group",
+                "service-principal": "Service Principal",
+                "assigned": "Assigned to",
+                "role": "Role",
+                "custom": "Custom...",
+                "scope": "Scope",
+                "mgmt-group-short": "Mgmt Group",
+                "subscription": "Subscription",
+                "diagram5-desc": "RBAC assigns permissions to an identity at a specific scope. Permissions are inherited from higher to lower levels. Use the principle of least privilege.",
+                "arc-section-title": "Azure Arc",
+                "arc-section-subtitle": "Extend Azure management to hybrid and multicloud environments",
+                "what-is-arc-title": "What is Azure Arc?",
+                "what-is-arc-desc": "<span class=\"concept-tag arc\">Azure Arc</span> extends Azure management and services to servers, Kubernetes clusters, and databases outside of Azure — whether in on-premises datacenters, other clouds (AWS, GCP), or at the edge.",
+                "arc-benefit-1": "<strong>Unified management:</strong> View all resources (Azure and non-Azure) in the Azure Portal",
+                "arc-benefit-2": "<strong>Policies and RBAC:</strong> Apply Azure Policy and access control to external servers",
+                "arc-benefit-3": "<strong>Data services:</strong> Run Azure SQL and PostgreSQL anywhere",
+                "arc-benefit-4": "<strong>GitOps for Kubernetes:</strong> Manage cluster configurations with Git",
+                "diagram6-title": "Diagram 6: Azure Arc - Hybrid and Multicloud Management",
+                "on-premises": "On-Premises Datacenter",
+                "arc-agent": "Arc Agent",
+                "arc-management": "Arc Management",
+                "other-cloud": "Other Cloud (AWS)",
+                "diagram6-desc": "With Azure Arc, you install an agent on external servers. This projects those resources into Azure, allowing you to manage them as if they were native Azure resources.",
+                "diagram7-title": "Diagram 7: Arc-enabled Servers",
+                "registered": "Registered",
+                "diagram7-desc": "Arc-enabled servers appear as resources in Azure. You can apply tags, policies, RBAC, install extensions (like Log Analytics, Azure Monitor), and manage them centrally.",
+                "diagram8-title": "Diagram 8: Arc-enabled Kubernetes",
+                "k8s-cluster": "Kubernetes Cluster",
+                "k8s-anywhere": "(Anywhere)",
+                "arc-k8s-features": "Available Features:",
+                "gitops": "GitOps (Flux)",
+                "azure-policy-k8s": "Azure Policy for K8s",
+                "azure-monitor-containers": "Azure Monitor for Containers",
+                "defender-cloud": "Microsoft Defender for Cloud",
+                "diagram8-desc": "Arc-enabled Kubernetes allows you to connect Kubernetes clusters (EKS, GKE, on-prem, etc.) to Azure for centralized management, GitOps, and security policy enforcement.",
+                "comparison-title": "Summary: ARM vs Azure Arc",
+                "aspect": "Aspect",
+                "purpose": "Purpose",
+                "arm-purpose": "Manage resources INSIDE Azure",
+                "arc-purpose": "Manage resources OUTSIDE Azure",
+                "scope-row": "Scope",
+                "arm-scope": "Native Azure cloud",
+                "arc-scope": "Hybrid and Multicloud",
+                "resources": "Resources",
+                "arm-resources": "Azure VMs, Storage, VNets, etc.",
+                "arc-resources": "External servers, K8s, SQL",
+                "how-it-works": "How it works",
+                "arm-how": "Azure API layer",
+                "arc-how": "Agent installed on resources",
+                "comparison-desc": "ARM is the foundation of Azure management. Azure Arc extends this experience to resources outside Azure, projecting them as resources manageable by ARM."
+            }
+        };
+
+        function switchLanguage(lang) {
+            document.getElementById('lang-pt').classList.toggle('active', lang === 'pt');
+            document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

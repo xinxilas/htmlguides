@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Coleção de guias de estudo interativos em HTML - AZ-900, Miro e mais">
+    <title>HTML Guides - Guias de Estudo Interativos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --azure-gradient: linear-gradient(135deg, #0078d4 0%, #00bcf2 100%);
+            --miro-gradient: linear-gradient(135deg, #ffd02f 0%, #ff6f3c 100%);
+            --bg-dark: #0f0f23;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0c0;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --hover-shadow: 0 12px 48px rgba(102, 126, 234, 0.4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 2rem;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .guide-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .guide-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .guide-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .guide-card.azure {
+            border-color: rgba(0, 120, 212, 0.3);
+        }
+
+        .guide-card.azure::before {
+            background: var(--azure-gradient);
+        }
+
+        .guide-card.azure:hover {
+            box-shadow: 0 12px 48px rgba(0, 120, 212, 0.4);
+        }
+
+        .guide-card.miro {
+            border-color: rgba(255, 208, 47, 0.3);
+        }
+
+        .guide-card.miro::before {
+            background: var(--miro-gradient);
+        }
+
+        .guide-card.miro:hover {
+            box-shadow: 0 12px 48px rgba(255, 208, 47, 0.4);
+        }
+
+        .guide-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .guide-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .guide-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .guide-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: gap 0.3s ease;
+        }
+
+        .guide-link:hover {
+            gap: 1rem;
+        }
+
+        .guide-link::after {
+            content: '→';
+            font-size: 1.25rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #667eea;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .guides-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 HTML Guides</h1>
+            <p class="subtitle">Guias de estudo interativos e visuais para aprendizado eficiente</p>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">Microsoft Azure AZ-900</h2>
+            <div class="guides-grid">
+                <div class="guide-card azure">
+                    <div class="guide-icon">☁️</div>
+                    <h3 class="guide-title">AZ-900 Fundamentals</h3>
+                    <p class="guide-description">Guia geral com conceitos fundamentais do Microsoft Azure para
+                        certificação AZ-900.</p>
+                    <a href="az900.html" class="guide-link">Acessar guia</a>
+                </div>
+
+                <div class="guide-card azure">
+                    <div class="guide-icon">🌍</div>
+                    <h3 class="guide-title">Regiões e Zonas</h3>
+                    <p class="guide-description">Entenda Regiões do Azure, Zonas de Disponibilidade, Pares de Regiões e
+                        Conjuntos de Disponibilidade.</p>
+                    <a href="az900-regions-zones.html" class="guide-link">Acessar guia</a>
+                </div>
+
+                <div class="guide-card azure">
+                    <div class="guide-icon">🔧</div>
+                    <h3 class="guide-title">ARM & Azure Arc</h3>
+                    <p class="guide-description">Explore o Azure Resource Manager (ARM) e Azure Arc para gerenciamento
+                        híbrido e multicloud.</p>
+                    <a href="az900-arm-arc.html" class="guide-link">Acessar guia</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Miro Platform</h2>
+            <div class="guides-grid">
+                <div class="guide-card miro">
+                    <div class="guide-icon">🎨</div>
+                    <h3 class="guide-title">Miro Diagramming Guide</h3>
+                    <p class="guide-description">Hub completo de recursos para aprender e aprimorar suas habilidades de
+                        diagramação técnica no Miro.</p>
+                    <a href="miro-diagramming-guide.html" class="guide-link">Acessar guia</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Desenvolvido por <strong>renatodll</strong></p>
+            <div class="footer-links">
+                <a href="https://github.com/xinxilas/htmlguides" target="_blank">GitHub</a>
+                <a href="README.md">Documentação</a>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.875rem;">
+                Todos os guias são arquivos HTML independentes - sem dependências externas
+            </p>
+        </footer>
+    </div>
+</body>
+
+</html>

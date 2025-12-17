@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Regions & Availability Zones - AZ-900 Study</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #0078d4;
+        }
+
+        .scene {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            background-color: #fafafa;
+        }
+
+        .scene .flex-group {
+            width: 100%;
+        }
+
+        .scene p {
+            margin-top: 15px;
+            font-style: italic;
+            color: #555;
+            text-align: center;
+        }
+
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .language-switcher button {
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 1em;
+            color: #333;
+            border-radius: 3px;
+        }
+
+        .language-switcher button.active {
+            background-color: #0078d4;
+            color: white;
+        }
+
+        /* Geography */
+        .geography {
+            border: 3px solid #5c2d91;
+            padding: 25px;
+            border-radius: 16px;
+            position: relative;
+            background: linear-gradient(135deg, #f3e8ff 0%, #e8d5ff 100%);
+            margin: 15px 0;
+        }
+
+        .geography-label {
+            position: absolute;
+            top: -14px;
+            left: 20px;
+            background-color: #5c2d91;
+            color: white;
+            padding: 4px 15px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: bold;
+        }
+
+        /* Region */
+        .region {
+            border: 3px solid #0078d4;
+            padding: 20px;
+            border-radius: 12px;
+            position: relative;
+            background: linear-gradient(135deg, #e6f3ff 0%, #cce5ff 100%);
+            margin: 10px;
+            min-width: 280px;
+        }
+
+        .region-label {
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background-color: #0078d4;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        /* Availability Zone */
+        .az-zone {
+            border: 2px solid #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+            background-color: rgba(40, 167, 69, 0.08);
+            margin: 8px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .az-zone-label {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #28a745;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        /* Datacenter */
+        .datacenter {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border: 1px solid #6c757d;
+            border-radius: 6px;
+            background-color: #fff;
+            margin: 5px;
+            text-align: center;
+            font-size: 0.7em;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .datacenter i {
+            font-size: 1.8em;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        /* Resource */
+        .resource {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #fff;
+            margin: 6px;
+            text-align: center;
+            font-size: 0.75em;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .resource i {
+            font-size: 2em;
+            color: #0078d4;
+            margin-bottom: 5px;
+        }
+
+        .resource.vm i {
+            color: #0078d4;
+        }
+
+        .resource.storage i {
+            color: #107c10;
+        }
+
+        .resource.database i {
+            color: #5c2d91;
+        }
+
+        /* Availability Set */
+        .availability-set {
+            border: 2px dashed #ff8c00;
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+            background-color: rgba(255, 140, 0, 0.08);
+            margin: 10px;
+        }
+
+        .availability-set-label {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background-color: #ff8c00;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        /* Fault/Update Domain */
+        .domain {
+            border: 1px solid #17a2b8;
+            padding: 10px;
+            border-radius: 6px;
+            background-color: rgba(23, 162, 184, 0.08);
+            margin: 5px;
+            text-align: center;
+        }
+
+        .domain-label {
+            font-size: 0.7em;
+            color: #17a2b8;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .domain.update {
+            border-color: #6f42c1;
+            background-color: rgba(111, 66, 193, 0.08);
+        }
+
+        .domain.update .domain-label {
+            color: #6f42c1;
+        }
+
+        /* Region Pair */
+        .region-pair-line {
+            width: 100px;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #dc3545, #dc3545 5px, transparent 5px, transparent 10px);
+            position: relative;
+        }
+
+        .region-pair-label {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #dc3545;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.7em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* Layout */
+        .flex-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flex-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .arrow {
+            position: relative;
+            width: 80px;
+            height: 2px;
+            background-color: #0078d4;
+            margin: 0 15px;
+            flex-shrink: 0;
+        }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid #0078d4;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .arrow.bidirectional::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-right: 10px solid #0078d4;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .arrow-label {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0078d4;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* Concept Tag */
+        .concept-tag {
+            display: inline-block;
+            background-color: #0078d4;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .concept-tag.region {
+            background-color: #0078d4;
+        }
+
+        .concept-tag.zone {
+            background-color: #28a745;
+        }
+
+        .concept-tag.geography {
+            background-color: #5c2d91;
+        }
+
+        .concept-tag.pair {
+            background-color: #dc3545;
+        }
+
+        .concept-tag.set {
+            background-color: #ff8c00;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: #fff;
+            border-left: 4px solid #0078d4;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .info-box li {
+            margin: 8px 0;
+        }
+
+        /* Section */
+        .section-title {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0078d4 0%, #5c2d91 100%);
+            color: white;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .section-title i {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .section-divider {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #0078d4, transparent);
+            margin: 40px 0;
+            border-radius: 2px;
+        }
+
+        /* SLA Badge */
+        .sla-badge {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #0078d4 0%, #5c2d91 100%);
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .comparison-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* World Map Indicator */
+        .world-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: #e9ecef;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .world-indicator i {
+            color: #0078d4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="language-switcher">
+        <button id="lang-pt" class="active" onclick="switchLanguage('pt')">PT-BR</button>
+        <button id="lang-en" onclick="switchLanguage('en')">EN</button>
+    </div>
+
+    <div class="container">
+        <h1><i class="fas fa-globe-americas"></i> <span data-translate="title">Azure Regions & Availability Zones -
+                Estudo AZ-900</span></h1>
+        <p data-translate="subtitle">Entendendo a infraestrutura global do Azure e opções de alta disponibilidade.</p>
+
+        <!-- Seção: Conceitos Básicos -->
+        <div class="section-title">
+            <i class="fas fa-map-marked-alt"></i>
+            <h2 data-translate="section1-title">Infraestrutura Global do Azure</h2>
+            <p data-translate="section1-subtitle">Regiões, Geografias e Zonas de Disponibilidade</p>
+        </div>
+
+        <!-- Info Box: Hierarquia -->
+        <div class="info-box">
+            <h3><i class="fas fa-sitemap"></i> <span data-translate="hierarchy-title">Hierarquia da Infraestrutura
+                    Azure</span></h3>
+            <p data-translate="hierarchy-desc">A infraestrutura do Azure é organizada em uma hierarquia de 4 níveis:</p>
+            <ul>
+                <li data-translate="hierarchy-1"><strong>Geografia (Geography):</strong> Mercado discreto que contém
+                    duas ou mais regiões. Ex: Brasil, Estados Unidos, Europa</li>
+                <li data-translate="hierarchy-2"><strong>Região (Region):</strong> Área geográfica com um ou mais
+                    datacenters. Ex: Brazil South, East US</li>
+                <li data-translate="hierarchy-3"><strong>Zona de Disponibilidade (Availability Zone):</strong>
+                    Datacenters fisicamente separados dentro de uma região</li>
+                <li data-translate="hierarchy-4"><strong>Datacenter:</strong> Instalação física com energia,
+                    refrigeração e rede independentes</li>
+            </ul>
+        </div>
+
+        <!-- Diagrama 1: Hierarquia Geografia > Região > Zona -->
+        <div class="scene">
+            <h2><span data-translate="diagram1-title">Diagrama 1: Hierarquia - Geografia, Região e Zonas</span></h2>
+            <div class="geography" style="width: 95%;">
+                <span class="geography-label" data-translate="geo-brazil">Geografia: Brasil</span>
+                <div class="flex-group" style="padding-top: 20px;">
+                    <div class="region">
+                        <span class="region-label">Brazil South</span>
+                        <div class="flex-group" style="padding-top: 15px;">
+                            <div class="az-zone">
+                                <span class="az-zone-label">Zone 1</span>
+                                <div class="datacenter"><i class="fas fa-building"></i><span>DC-1</span></div>
+                            </div>
+                            <div class="az-zone">
+                                <span class="az-zone-label">Zone 2</span>
+                                <div class="datacenter"><i class="fas fa-building"></i><span>DC-2</span></div>
+                            </div>
+                            <div class="az-zone">
+                                <span class="az-zone-label">Zone 3</span>
+                                <div class="datacenter"><i class="fas fa-building"></i><span>DC-3</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="region" style="opacity: 0.7;">
+                        <span class="region-label">Brazil Southeast</span>
+                        <div class="flex-column" style="padding-top: 15px; min-height: 80px;">
+                            <div class="datacenter"><i class="fas fa-building"></i><span>DC</span></div>
+                            <span style="font-size: 0.75em; color: #666;" data-translate="no-zones">(Sem Zonas)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="diagram1-desc">Uma Geografia contém múltiplas Regiões. Cada Região pode ter Zonas de
+                Disponibilidade (datacenters independentes). Nem todas as regiões têm zonas.</p>
+        </div>
+
+        <!-- Diagrama 2: Region Pairs -->
+        <div class="scene">
+            <h2><span data-translate="diagram2-title">Diagrama 2: Pares de Regiões (Region Pairs)</span></h2>
+            <div class="flex-group" style="width: 100%;">
+                <div class="region">
+                    <span class="region-label">East US</span>
+                    <div class="flex-column" style="padding-top: 15px;">
+                        <div class="resource vm"><i class="fas fa-server"></i><span
+                                data-translate="primary">Primário</span></div>
+                        <div class="world-indicator"><i class="fas fa-map-marker-alt"></i> Virginia</div>
+                    </div>
+                </div>
+                <div class="flex-column">
+                    <div class="region-pair-line">
+                        <span class="region-pair-label" data-translate="region-pair">Par de Regiões</span>
+                    </div>
+                    <span style="font-size: 0.8em; color: #dc3545; margin-top: 25px;">~500+ km</span>
+                </div>
+                <div class="region">
+                    <span class="region-label">West US</span>
+                    <div class="flex-column" style="padding-top: 15px;">
+                        <div class="resource vm" style="opacity: 0.7;"><i class="fas fa-server"></i><span
+                                data-translate="secondary">Secundário</span></div>
+                        <div class="world-indicator"><i class="fas fa-map-marker-alt"></i> California</div>
+                    </div>
+                </div>
+            </div>
+            <p data-translate="diagram2-desc">Cada região Azure tem um par dentro da mesma geografia. Usados para
+                replicação e recuperação de desastres. Distância mínima de ~500km entre pares.</p>
+        </div>
+
+        <!-- Info Box: Por que Region Pairs -->
+        <div class="info-box" style="border-left-color: #dc3545;">
+            <h3><i class="fas fa-shield-alt" style="color: #dc3545;"></i> <span data-translate="why-pairs-title">Por que
+                    Pares de Regiões?</span></h3>
+            <ul>
+                <li data-translate="pairs-benefit-1"><strong>Recuperação de Desastres:</strong> Se uma região falhar, a
+                    outra assume</li>
+                <li data-translate="pairs-benefit-2"><strong>Atualizações Sequenciais:</strong> Azure atualiza uma
+                    região por vez no par</li>
+                <li data-translate="pairs-benefit-3"><strong>Replicação de Dados:</strong> Alguns serviços replicam
+                    automaticamente para o par</li>
+                <li data-translate="pairs-benefit-4"><strong>Conformidade:</strong> Dados permanecem na mesma geografia
+                </li>
+            </ul>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Seção: Availability Zones -->
+        <div class="section-title" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+            <i class="fas fa-layer-group"></i>
+            <h2 data-translate="section2-title">Zonas de Disponibilidade (Availability Zones)</h2>
+            <p data-translate="section2-subtitle">Proteção contra falhas de datacenter</p>
+        </div>
+
+        <!-- Info Box: O que são AZs -->
+        <div class="info-box" style="border-left-color: #28a745;">
+            <h3><i class="fas fa-info-circle" style="color: #28a745;"></i> <span data-translate="what-are-azs-title">O
+                    que são Zonas de Disponibilidade?</span></h3>
+            <p data-translate="what-are-azs-desc"><span class="concept-tag zone">Availability Zones</span> são locais
+                físicos exclusivos dentro de uma região Azure. Cada zona tem energia, refrigeração e rede independentes.
+            </p>
+            <ul>
+                <li data-translate="az-feature-1"><strong>Mínimo de 3 zonas</strong> em regiões habilitadas</li>
+                <li data-translate="az-feature-2"><strong>Conectadas por rede de baixa latência</strong> (&lt; 2ms)</li>
+                <li data-translate="az-feature-3"><strong>SLA de 99.99%</strong> para VMs distribuídas em zonas</li>
+            </ul>
+        </div>
+
+        <!-- Diagrama 3: AZs em ação -->
+        <div class="scene">
+            <h2><span data-translate="diagram3-title">Diagrama 3: VMs Distribuídas em Zonas de Disponibilidade</span>
+            </h2>
+            <div class="region" style="width: 90%;">
+                <span class="region-label">East US 2</span>
+                <div class="flex-group" style="padding-top: 20px;">
+                    <div class="az-zone">
+                        <span class="az-zone-label">Zone 1</span>
+                        <div class="resource vm"><i class="fas fa-server"></i><span>VM-Web-01</span></div>
+                    </div>
+                    <div class="az-zone">
+                        <span class="az-zone-label">Zone 2</span>
+                        <div class="resource vm"><i class="fas fa-server"></i><span>VM-Web-02</span></div>
+                    </div>
+                    <div class="az-zone">
+                        <span class="az-zone-label">Zone 3</span>
+                        <div class="resource vm"><i class="fas fa-server"></i><span>VM-Web-03</span></div>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; text-align: center;">
+                    <span class="sla-badge">SLA: 99.99%</span>
+                </div>
+            </div>
+            <p data-translate="diagram3-desc">Distribuindo VMs em múltiplas zonas, sua aplicação continua funcionando
+                mesmo se um datacenter inteiro falhar.</p>
+        </div>
+
+        <!-- Diagrama 4: Serviços Zonais vs Zone-Redundant -->
+        <div class="scene">
+            <h2><span data-translate="diagram4-title">Diagrama 4: Serviços Zonais vs Redundantes por Zona</span></h2>
+            <div class="flex-group" style="width: 100%;">
+                <!-- Zonal -->
+                <div style="flex: 1; text-align: center;">
+                    <h3 style="color: #0078d4;" data-translate="zonal-services">Serviços Zonais</h3>
+                    <div class="region" style="margin: auto;">
+                        <span class="region-label">Region</span>
+                        <div class="flex-group" style="padding-top: 15px;">
+                            <div class="az-zone">
+                                <span class="az-zone-label">Zone 1</span>
+                                <div class="resource vm"><i class="fas fa-server"></i><span>VM</span></div>
+                            </div>
+                            <div class="az-zone" style="opacity: 0.4;">
+                                <span class="az-zone-label">Zone 2</span>
+                            </div>
+                            <div class="az-zone" style="opacity: 0.4;">
+                                <span class="az-zone-label">Zone 3</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.85em; margin-top: 10px;" data-translate="zonal-desc">Você escolhe a zona
+                        específica<br>(VMs, Discos Gerenciados)</p>
+                </div>
+                <!-- Zone-Redundant -->
+                <div style="flex: 1; text-align: center;">
+                    <h3 style="color: #28a745;" data-translate="zone-redundant">Redundantes por Zona</h3>
+                    <div class="region" style="margin: auto;">
+                        <span class="region-label">Region</span>
+                        <div class="flex-group" style="padding-top: 15px;">
+                            <div class="az-zone">
+                                <span class="az-zone-label">Zone 1</span>
+                                <div class="resource storage"><i class="fas fa-database"></i><span>Réplica</span></div>
+                            </div>
+                            <div class="az-zone">
+                                <span class="az-zone-label">Zone 2</span>
+                                <div class="resource storage"><i class="fas fa-database"></i><span>Réplica</span></div>
+                            </div>
+                            <div class="az-zone">
+                                <span class="az-zone-label">Zone 3</span>
+                                <div class="resource storage"><i class="fas fa-database"></i><span>Réplica</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.85em; margin-top: 10px;" data-translate="zone-redundant-desc">Azure replica
+                        automaticamente<br>(ZRS Storage, SQL DB)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Seção: Availability Sets -->
+        <div class="section-title" style="background: linear-gradient(135deg, #ff8c00 0%, #ffc107 100%);">
+            <i class="fas fa-clone"></i>
+            <h2 data-translate="section3-title">Conjuntos de Disponibilidade (Availability Sets)</h2>
+            <p data-translate="section3-subtitle">Proteção contra falhas de hardware e manutenção</p>
+        </div>
+
+        <!-- Info Box: Availability Sets -->
+        <div class="info-box" style="border-left-color: #ff8c00;">
+            <h3><i class="fas fa-info-circle" style="color: #ff8c00;"></i> <span data-translate="what-are-sets-title">O
+                    que são Conjuntos de Disponibilidade?</span></h3>
+            <p data-translate="what-are-sets-desc"><span class="concept-tag set">Availability Sets</span> agrupam VMs
+                para garantir que não fiquem no mesmo rack físico (Fault Domain) e não sejam reiniciadas juntas durante
+                manutenção (Update Domain).</p>
+        </div>
+
+        <!-- Diagrama 5: Fault Domains e Update Domains -->
+        <div class="scene">
+            <h2><span data-translate="diagram5-title">Diagrama 5: Fault Domains e Update Domains</span></h2>
+            <div class="availability-set" style="width: 90%;">
+                <span class="availability-set-label" data-translate="avail-set-label">Availability Set:
+                    AS-WebServers</span>
+                <div class="flex-group" style="padding-top: 20px;">
+                    <!-- Fault Domains -->
+                    <div style="flex: 1;">
+                        <h4 style="text-align: center; color: #17a2b8;" data-translate="fault-domains">Domínios de Falha
+                            (Fault Domains)</h4>
+                        <p style="text-align: center; font-size: 0.8em; color: #666;" data-translate="fd-desc">Racks
+                            físicos separados</p>
+                        <div class="flex-group">
+                            <div class="domain">
+                                <div class="domain-label">FD 0</div>
+                                <div class="resource vm"><i class="fas fa-server"></i><span>VM-1</span></div>
+                                <div class="resource vm"><i class="fas fa-server"></i><span>VM-3</span></div>
+                            </div>
+                            <div class="domain">
+                                <div class="domain-label">FD 1</div>
+                                <div class="resource vm"><i class="fas fa-server"></i><span>VM-2</span></div>
+                                <div class="resource vm"><i class="fas fa-server"></i><span>VM-4</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Update Domains -->
+                    <div style="flex: 1;">
+                        <h4 style="text-align: center; color: #6f42c1;" data-translate="update-domains">Domínios de
+                            Atualização (Update Domains)</h4>
+                        <p style="text-align: center; font-size: 0.8em; color: #666;" data-translate="ud-desc">Grupos de
+                            reinicialização</p>
+                        <div class="flex-group">
+                            <div class="domain update">
+                                <div class="domain-label">UD 0</div>
+                                <div class="resource vm"><i class="fas fa-server"></i><span>VM-1</span></div>
+                            </div>
+                            <div class="domain update">
+                                <div class="domain-label">UD 1</div>
+                                <div class="resource vm"><i class="fas fa-server"></i><span>VM-2</span></div>
+                            </div>
+                            <div class="domain update">
+                                <div class="domain-label">UD 2</div>
+                                <div class="resource vm"><i class="fas fa-server"></i><span>VM-3</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; text-align: center;">
+                    <span class="sla-badge">SLA: 99.95%</span>
+                </div>
+            </div>
+            <p data-translate="diagram5-desc">FDs protegem contra falha de rack (energia, rede). UDs garantem que
+                manutenções não afetam todas as VMs ao mesmo tempo. Padrão: 2-3 FDs, até 20 UDs.</p>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Tabela Comparativa -->
+        <div class="scene">
+            <h2><span data-translate="comparison-title">Comparação: Zones vs Sets vs Region Pairs</span></h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th data-translate="aspect">Aspecto</th>
+                        <th><span class="concept-tag zone">Availability Zones</span></th>
+                        <th><span class="concept-tag set">Availability Sets</span></th>
+                        <th><span class="concept-tag pair">Region Pairs</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-translate="protection">Proteção contra</td>
+                        <td data-translate="az-protection">Falha de Datacenter</td>
+                        <td data-translate="as-protection">Falha de Rack/Manutenção</td>
+                        <td data-translate="rp-protection">Falha de Região</td>
+                    </tr>
+                    <tr>
+                        <td>SLA (VMs)</td>
+                        <td><strong>99.99%</strong></td>
+                        <td><strong>99.95%</strong></td>
+                        <td data-translate="depends">Depende do serviço</td>
+                    </tr>
+                    <tr>
+                        <td data-translate="scope-row">Escopo</td>
+                        <td data-translate="within-region">Dentro da Região</td>
+                        <td data-translate="within-dc">Dentro do Datacenter</td>
+                        <td data-translate="cross-region">Entre Regiões</td>
+                    </tr>
+                    <tr>
+                        <td data-translate="use-case">Caso de Uso</td>
+                        <td data-translate="az-use-case">Apps críticos, alta disponibilidade</td>
+                        <td data-translate="as-use-case">Apps sem suporte a zonas</td>
+                        <td data-translate="rp-use-case">Disaster Recovery (DR)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Resumo Visual -->
+        <div class="scene">
+            <h2><span data-translate="summary-title">Resumo: Quando Usar Cada Opção</span></h2>
+            <div class="flex-group" style="width: 100%;">
+                <div
+                    style="flex: 1; text-align: center; padding: 15px; background: rgba(40, 167, 69, 0.1); border-radius: 8px; margin: 5px;">
+                    <i class="fas fa-layer-group" style="font-size: 2em; color: #28a745;"></i>
+                    <h3 style="color: #28a745;">Availability Zones</h3>
+                    <p style="font-size: 0.85em;" data-translate="use-zones">Use quando: Região suporta zonas e você
+                        precisa de <strong>99.99% SLA</strong></p>
+                </div>
+                <div
+                    style="flex: 1; text-align: center; padding: 15px; background: rgba(255, 140, 0, 0.1); border-radius: 8px; margin: 5px;">
+                    <i class="fas fa-clone" style="font-size: 2em; color: #ff8c00;"></i>
+                    <h3 style="color: #ff8c00;">Availability Sets</h3>
+                    <p style="font-size: 0.85em;" data-translate="use-sets">Use quando: Região não suporta zonas ou para
+                        apps legados</p>
+                </div>
+                <div
+                    style="flex: 1; text-align: center; padding: 15px; background: rgba(220, 53, 69, 0.1); border-radius: 8px; margin: 5px;">
+                    <i class="fas fa-exchange-alt" style="font-size: 2em; color: #dc3545;"></i>
+                    <h3 style="color: #dc3545;">Region Pairs</h3>
+                    <p style="font-size: 0.85em;" data-translate="use-pairs">Use quando: Precisa de <strong>Disaster
+                            Recovery</strong> para desastres regionais</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const translations = {
+            pt: {
+                title: "Azure Regions & Availability Zones - Estudo AZ-900",
+                subtitle: "Entendendo a infraestrutura global do Azure e opções de alta disponibilidade.",
+                "section1-title": "Infraestrutura Global do Azure",
+                "section1-subtitle": "Regiões, Geografias e Zonas de Disponibilidade",
+                "hierarchy-title": "Hierarquia da Infraestrutura Azure",
+                "hierarchy-desc": "A infraestrutura do Azure é organizada em uma hierarquia de 4 níveis:",
+                "hierarchy-1": "<strong>Geografia (Geography):</strong> Mercado discreto que contém duas ou mais regiões. Ex: Brasil, Estados Unidos, Europa",
+                "hierarchy-2": "<strong>Região (Region):</strong> Área geográfica com um ou mais datacenters. Ex: Brazil South, East US",
+                "hierarchy-3": "<strong>Zona de Disponibilidade (Availability Zone):</strong> Datacenters fisicamente separados dentro de uma região",
+                "hierarchy-4": "<strong>Datacenter:</strong> Instalação física com energia, refrigeração e rede independentes",
+                "diagram1-title": "Diagrama 1: Hierarquia - Geografia, Região e Zonas",
+                "geo-brazil": "Geografia: Brasil",
+                "no-zones": "(Sem Zonas)",
+                "diagram1-desc": "Uma Geografia contém múltiplas Regiões. Cada Região pode ter Zonas de Disponibilidade (datacenters independentes). Nem todas as regiões têm zonas.",
+                "diagram2-title": "Diagrama 2: Pares de Regiões (Region Pairs)",
+                "primary": "Primário",
+                "secondary": "Secundário",
+                "region-pair": "Par de Regiões",
+                "diagram2-desc": "Cada região Azure tem um par dentro da mesma geografia. Usados para replicação e recuperação de desastres. Distância mínima de ~500km entre pares.",
+                "why-pairs-title": "Por que Pares de Regiões?",
+                "pairs-benefit-1": "<strong>Recuperação de Desastres:</strong> Se uma região falhar, a outra assume",
+                "pairs-benefit-2": "<strong>Atualizações Sequenciais:</strong> Azure atualiza uma região por vez no par",
+                "pairs-benefit-3": "<strong>Replicação de Dados:</strong> Alguns serviços replicam automaticamente para o par",
+                "pairs-benefit-4": "<strong>Conformidade:</strong> Dados permanecem na mesma geografia",
+                "section2-title": "Zonas de Disponibilidade (Availability Zones)",
+                "section2-subtitle": "Proteção contra falhas de datacenter",
+                "what-are-azs-title": "O que são Zonas de Disponibilidade?",
+                "what-are-azs-desc": "<span class=\"concept-tag zone\">Availability Zones</span> são locais físicos exclusivos dentro de uma região Azure. Cada zona tem energia, refrigeração e rede independentes.",
+                "az-feature-1": "<strong>Mínimo de 3 zonas</strong> em regiões habilitadas",
+                "az-feature-2": "<strong>Conectadas por rede de baixa latência</strong> (<2ms)",
+                "az-feature-3": "<strong>SLA de 99.99%</strong> para VMs distribuídas em zonas",
+                "diagram3-title": "Diagrama 3: VMs Distribuídas em Zonas de Disponibilidade",
+                "diagram3-desc": "Distribuindo VMs em múltiplas zonas, sua aplicação continua funcionando mesmo se um datacenter inteiro falhar.",
+                "diagram4-title": "Diagrama 4: Serviços Zonais vs Redundantes por Zona",
+                "zonal-services": "Serviços Zonais",
+                "zone-redundant": "Redundantes por Zona",
+                "zonal-desc": "Você escolhe a zona específica<br>(VMs, Discos Gerenciados)",
+                "zone-redundant-desc": "Azure replica automaticamente<br>(ZRS Storage, SQL DB)",
+                "section3-title": "Conjuntos de Disponibilidade (Availability Sets)",
+                "section3-subtitle": "Proteção contra falhas de hardware e manutenção",
+                "what-are-sets-title": "O que são Conjuntos de Disponibilidade?",
+                "what-are-sets-desc": "<span class=\"concept-tag set\">Availability Sets</span> agrupam VMs para garantir que não fiquem no mesmo rack físico (Fault Domain) e não sejam reiniciadas juntas durante manutenção (Update Domain).",
+                "diagram5-title": "Diagrama 5: Fault Domains e Update Domains",
+                "avail-set-label": "Availability Set: AS-WebServers",
+                "fault-domains": "Domínios de Falha (Fault Domains)",
+                "fd-desc": "Racks físicos separados",
+                "update-domains": "Domínios de Atualização (Update Domains)",
+                "ud-desc": "Grupos de reinicialização",
+                "diagram5-desc": "FDs protegem contra falha de rack (energia, rede). UDs garantem que manutenções não afetam todas as VMs ao mesmo tempo. Padrão: 2-3 FDs, até 20 UDs.",
+                "comparison-title": "Comparação: Zones vs Sets vs Region Pairs",
+                "aspect": "Aspecto",
+                "protection": "Proteção contra",
+                "az-protection": "Falha de Datacenter",
+                "as-protection": "Falha de Rack/Manutenção",
+                "rp-protection": "Falha de Região",
+                "depends": "Depende do serviço",
+                "scope-row": "Escopo",
+                "within-region": "Dentro da Região",
+                "within-dc": "Dentro do Datacenter",
+                "cross-region": "Entre Regiões",
+                "use-case": "Caso de Uso",
+                "az-use-case": "Apps críticos, alta disponibilidade",
+                "as-use-case": "Apps sem suporte a zonas",
+                "rp-use-case": "Disaster Recovery (DR)",
+                "summary-title": "Resumo: Quando Usar Cada Opção",
+                "use-zones": "Use quando: Região suporta zonas e você precisa de <strong>99.99% SLA</strong>",
+                "use-sets": "Use quando: Região não suporta zonas ou para apps legados",
+                "use-pairs": "Use quando: Precisa de <strong>Disaster Recovery</strong> para desastres regionais"
+            },
+            en: {
+                title: "Azure Regions & Availability Zones - AZ-900 Study",
+                subtitle: "Understanding Azure global infrastructure and high availability options.",
+                "section1-title": "Azure Global Infrastructure",
+                "section1-subtitle": "Regions, Geographies, and Availability Zones",
+                "hierarchy-title": "Azure Infrastructure Hierarchy",
+                "hierarchy-desc": "Azure infrastructure is organized in a 4-level hierarchy:",
+                "hierarchy-1": "<strong>Geography:</strong> Discrete market containing two or more regions. Ex: Brazil, United States, Europe",
+                "hierarchy-2": "<strong>Region:</strong> Geographic area with one or more datacenters. Ex: Brazil South, East US",
+                "hierarchy-3": "<strong>Availability Zone:</strong> Physically separate datacenters within a region",
+                "hierarchy-4": "<strong>Datacenter:</strong> Physical facility with independent power, cooling, and networking",
+                "diagram1-title": "Diagram 1: Hierarchy - Geography, Region, and Zones",
+                "geo-brazil": "Geography: Brazil",
+                "no-zones": "(No Zones)",
+                "diagram1-desc": "A Geography contains multiple Regions. Each Region may have Availability Zones (independent datacenters). Not all regions have zones.",
+                "diagram2-title": "Diagram 2: Region Pairs",
+                "primary": "Primary",
+                "secondary": "Secondary",
+                "region-pair": "Region Pair",
+                "diagram2-desc": "Each Azure region has a pair within the same geography. Used for replication and disaster recovery. Minimum distance of ~500km between pairs.",
+                "why-pairs-title": "Why Region Pairs?",
+                "pairs-benefit-1": "<strong>Disaster Recovery:</strong> If one region fails, the other takes over",
+                "pairs-benefit-2": "<strong>Sequential Updates:</strong> Azure updates one region at a time in the pair",
+                "pairs-benefit-3": "<strong>Data Replication:</strong> Some services automatically replicate to the pair",
+                "pairs-benefit-4": "<strong>Compliance:</strong> Data stays within the same geography",
+                "section2-title": "Availability Zones",
+                "section2-subtitle": "Protection against datacenter failures",
+                "what-are-azs-title": "What are Availability Zones?",
+                "what-are-azs-desc": "<span class=\"concept-tag zone\">Availability Zones</span> are unique physical locations within an Azure region. Each zone has independent power, cooling, and networking.",
+                "az-feature-1": "<strong>Minimum of 3 zones</strong> in enabled regions",
+                "az-feature-2": "<strong>Connected by low-latency network</strong> (<2ms)",
+                "az-feature-3": "<strong>99.99% SLA</strong> for VMs distributed across zones",
+                "diagram3-title": "Diagram 3: VMs Distributed Across Availability Zones",
+                "diagram3-desc": "By distributing VMs across multiple zones, your application continues running even if an entire datacenter fails.",
+                "diagram4-title": "Diagram 4: Zonal vs Zone-Redundant Services",
+                "zonal-services": "Zonal Services",
+                "zone-redundant": "Zone-Redundant",
+                "zonal-desc": "You choose the specific zone<br>(VMs, Managed Disks)",
+                "zone-redundant-desc": "Azure replicates automatically<br>(ZRS Storage, SQL DB)",
+                "section3-title": "Availability Sets",
+                "section3-subtitle": "Protection against hardware and maintenance failures",
+                "what-are-sets-title": "What are Availability Sets?",
+                "what-are-sets-desc": "<span class=\"concept-tag set\">Availability Sets</span> group VMs to ensure they don't share the same physical rack (Fault Domain) and aren't rebooted together during maintenance (Update Domain).",
+                "diagram5-title": "Diagram 5: Fault Domains and Update Domains",
+                "avail-set-label": "Availability Set: AS-WebServers",
+                "fault-domains": "Fault Domains",
+                "fd-desc": "Separate physical racks",
+                "update-domains": "Update Domains",
+                "ud-desc": "Reboot groups",
+                "diagram5-desc": "FDs protect against rack failure (power, network). UDs ensure maintenance doesn't affect all VMs at once. Default: 2-3 FDs, up to 20 UDs.",
+                "comparison-title": "Comparison: Zones vs Sets vs Region Pairs",
+                "aspect": "Aspect",
+                "protection": "Protection against",
+                "az-protection": "Datacenter Failure",
+                "as-protection": "Rack Failure/Maintenance",
+                "rp-protection": "Region Failure",
+                "depends": "Service dependent",
+                "scope-row": "Scope",
+                "within-region": "Within Region",
+                "within-dc": "Within Datacenter",
+                "cross-region": "Cross-Region",
+                "use-case": "Use Case",
+                "az-use-case": "Critical apps, high availability",
+                "as-use-case": "Apps without zone support",
+                "rp-use-case": "Disaster Recovery (DR)",
+                "summary-title": "Summary: When to Use Each Option",
+                "use-zones": "Use when: Region supports zones and you need <strong>99.99% SLA</strong>",
+                "use-sets": "Use when: Region doesn't support zones or for legacy apps",
+                "use-pairs": "Use when: You need <strong>Disaster Recovery</strong> for regional disasters"
+            }
+        };
+
+        function switchLanguage(lang) {
+            document.getElementById('lang-pt').classList.toggle('active', lang === 'pt');
+            document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
