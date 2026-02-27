@@ -1,0 +1,681 @@
+{
+    "categories": {
+        "youtube": {
+            "name": "YouTube",
+            "icon": "fab fa-youtube",
+            "color": "#DC2626"
+        },
+        "academy": {
+            "name": "Academy",
+            "icon": "fas fa-graduation-cap",
+            "color": "#1E40AF"
+        },
+        "blog": {
+            "name": "Blog",
+            "icon": "fas fa-rss",
+            "color": "#0369A1"
+        },
+        "docs": {
+            "name": "Docs",
+            "icon": "fas fa-book",
+            "color": "#5B21B6"
+        },
+        "official": {
+            "name": "MIRO.COM",
+            "icon": "fas fa-globe",
+            "color": "#92400E"
+        },
+        "templates": {
+            "name": "Templates",
+            "icon": "fas fa-layer-group",
+            "color": "#92400E"
+        }
+    },
+    "subjects": {
+        "starter": {
+            "name": "Starter",
+            "color": "#059669"
+        },
+        "diagram_design": {
+            "name": "Diagramming",
+            "color": "#1860F0"
+        },
+        "system": {
+            "name": "System Design",
+            "color": "#065F46"
+        },
+        "aws": {
+            "name": "AWS",
+            "color": "#9A3412"
+        },
+        "uml": {
+            "name": "UML",
+            "color": "#5B21B6"
+        },
+        "erd": {
+            "name": "ERD / Data Modeling",
+            "color": "#9D174D"
+        },
+        "ai": {
+            "name": "AI Content",
+            "color": "#7C3AED"
+        }
+    },
+    "items": [
+        {
+            "id": "ac-001",
+            "title": "Miro Academy: Miro for Engineers (Path)",
+            "description": "A curated learning path for engineers. Includes videos and articles on technical diagramming, collaboration, and workflows.",
+            "url": "https://academy.miro.com/path/miro-for-engineers",
+            "category": "academy",
+            "subjects": [
+                "starter",
+                "system",
+                "diagram_design"
+            ],
+            "type": "academy",
+            "glow": true
+        },
+        {
+            "id": "ac-002",
+            "title": "Technical Diagramming in Miro (Training Hub)",
+            "description": "Training hub for technical diagramming: Miro Diagrams, Focus Mode, custom shapes, AWS Cloud View, and AI-assisted diagram creation.",
+            "url": "https://academy.miro.com/technical-diagramming-in-miro",
+            "category": "academy",
+            "subjects": [
+                "diagram_design",
+                "aws",
+                "ai"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-003",
+            "title": "Miro Academy: Miro Essentials (Path)",
+            "description": "Foundational Academy course that covers core Miro features and best practices for getting started.",
+            "url": "https://academy.miro.com/path/miro-essentials",
+            "category": "academy",
+            "subjects": [
+                "starter"
+            ],
+            "type": "academy",
+            "glow": true
+        },
+        {
+            "id": "ac-004",
+            "title": "Agile Integrations: Jira",
+            "description": "Use Miro's Jira integration to keep context and work connected in one visual hub.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/agile-integrations-jira",
+            "category": "academy",
+            "subjects": [
+                "system",
+                "starter"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-005",
+            "title": "Agile Integrations: Azure",
+            "description": "Use Miro's Azure integration to connect planning context with day-to-day work.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/agile-integrations-azure",
+            "category": "academy",
+            "subjects": [
+                "system",
+                "starter"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-006",
+            "title": "Unlock your Diagramming Workflow",
+            "description": "Six key features to build technical diagrams faster and keep them consistent.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/unlock-your-diagramming-workflow",
+            "category": "academy",
+            "subjects": [
+                "diagram_design",
+                "starter"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-007",
+            "title": "Collaborating on Diagrams",
+            "description": "Create, review, and iterate on diagrams collaboratively in one place.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/collaborating-on-diagrams",
+            "category": "academy",
+            "subjects": [
+                "diagram_design",
+                "system"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-008",
+            "title": "PI Planning",
+            "description": "Streamline SAFe PI Planning in Miro: dependencies, alignment, and execution.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/pi-planning",
+            "category": "academy",
+            "subjects": [
+                "system",
+                "starter"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-009",
+            "title": "Retrospectives in Miro",
+            "description": "Tips to run effective retrospectives and turn insights into actions.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/how-i-do-it-retrospectives",
+            "category": "academy",
+            "subjects": [
+                "starter"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-010",
+            "title": "Smart Engineering Workflows (Recording)",
+            "description": "Watch how developers and power users use Miro for engineering workflows.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/smart-engineering-workflows-recording",
+            "category": "academy",
+            "subjects": [
+                "system",
+                "starter"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-011",
+            "title": "Create with AI: Backlog Refinement",
+            "description": "Turn scattered insights into a prioritized product backlog using Miro AI.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/create-with-ai-backlog-refinement",
+            "category": "academy",
+            "subjects": [
+                "ai",
+                "system"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-012",
+            "title": "Create with AI: Technical Diagrams",
+            "description": "Use Miro AI to help transform and generate technical diagrams.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/create-with-ai-technical-diagramming",
+            "category": "academy",
+            "subjects": [
+                "ai",
+                "diagram_design",
+                "system"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-013",
+            "title": "Create with AI: Retrospectives",
+            "description": "Transform retro boards into actionable opportunities for improvement with Miro AI.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/create-with-ai-retrospectives",
+            "category": "academy",
+            "subjects": [
+                "ai",
+                "starter"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-015",
+            "title": "Miro Diagrams (Diagramming Format)",
+            "description": "Learn how to use the Diagramming Format to turn Miro into a specialized diagramming tool.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/diagramming-format",
+            "category": "academy",
+            "subjects": [
+                "diagram_design",
+                "starter"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "ac-016",
+            "title": "UML Diagrams in Miro",
+            "description": "How to use UML diagrams in Miro for clearer design and collaboration.",
+            "url": "https://academy.miro.com/path/miro-for-engineers/how-i-do-it-uml-diagramming",
+            "category": "academy",
+            "subjects": [
+                "uml",
+                "system"
+            ],
+            "type": "academy"
+        },
+        {
+            "id": "yt-001",
+            "title": "How to Build Diagrams in Miro - Easy Step-by-Step Tutorial",
+            "description": "Beginner-friendly walkthrough covering diagram basics, connected shapes, and clean layouts.",
+            "url": "https://www.youtube.com/watch?v=UtW8DycdMWQ",
+            "category": "youtube",
+            "subjects": [
+                "diagram_design",
+                "starter"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-002",
+            "title": "NEW Diagramming Format: Build Precise Diagrams in Miro",
+            "description": "Learn snap-to-grid, layers, alignment, and other features for building precise technical diagrams.",
+            "url": "https://www.youtube.com/watch?v=m6mFZSeIxU0",
+            "category": "youtube",
+            "subjects": [
+                "starter",
+                "diagram_design"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-003",
+            "title": "How to use Miro's Draw.io Integration",
+            "description": "Import and collaborate on Draw.io diagrams inside Miro, keeping teams aligned on one canvas.",
+            "url": "https://www.youtube.com/watch?v=a8cJ4I96FdM",
+            "category": "youtube",
+            "subjects": [
+                "diagram_design"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-004",
+            "title": "Miro Technical Design Demo: Discuss, Align & Build",
+            "description": "Demo of technical design in Miro: discuss, align, and document decisions using AI-assisted diagramming.",
+            "url": "https://www.youtube.com/watch?v=gxrl7tXRz4A",
+            "category": "youtube",
+            "subjects": [
+                "system",
+                "ai"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-005",
+            "title": "How I Do Network Diagramming in Miro — Andre Mocke",
+            "description": "Real-world example of network diagramming workflows in Miro and how to keep diagrams readable and up to date.",
+            "url": "https://www.youtube.com/watch?v=EZcSuj9YLuc",
+            "category": "youtube",
+            "subjects": [
+                "system",
+                "diagram_design"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-006",
+            "title": "How to Draw AWS Cloud Architecture Diagrams with Miro",
+            "description": "Create clear AWS architecture diagrams from scratch in Miro.",
+            "url": "https://www.youtube.com/watch?v=O05jq8fsixY",
+            "category": "youtube",
+            "subjects": [
+                "aws",
+                "system"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-007",
+            "title": "How to Create AWS Architecture Diagrams the Easy Way",
+            "description": "Advanced AWS diagramming with AI assistance, cost estimation, and automation features.",
+            "url": "https://www.youtube.com/watch?v=5lmKPYCbnoQ",
+            "category": "youtube",
+            "subjects": [
+                "aws",
+                "system",
+                "ai"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-008",
+            "title": "How to Auto-Generate System Architecture Diagrams from Code",
+            "description": "Automatically generate system architecture diagrams directly from your codebase using Miro AI.",
+            "url": "https://www.youtube.com/watch?v=8kHh-VdliNc",
+            "category": "youtube",
+            "subjects": [
+                "system",
+                "ai"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-009",
+            "title": "Miro for Engineers: Innovate and Collaborate Effectively",
+            "description": "How engineers use Miro for technical design, collaboration, and day-to-day engineering workflows.",
+            "url": "https://www.youtube.com/watch?v=Lvlyh01gKxo",
+            "category": "youtube",
+            "subjects": [
+                "system",
+                "starter"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-010",
+            "title": "How I build better software with UML diagrams in Miro",
+            "description": "Use UML diagrams in Miro to support feature implementation.",
+            "url": "https://www.youtube.com/watch?v=5ZP79MkcBlQ",
+            "category": "youtube",
+            "subjects": [
+                "uml",
+                "ai"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "yt-011",
+            "title": "Mastering Miro ✅ - Beginner and Advanced Miro Tutorials (Playlist)",
+            "description": "Complete video playlist covering beginner to advanced Miro techniques and workflows.",
+            "url": "https://www.youtube.com/playlist?list=PLmiHe0R4hbzQIFd8KxU5MSUATDkt5iXdf",
+            "category": "youtube",
+            "subjects": [
+                "starter"
+            ],
+            "type": "youtube"
+        },
+        {
+            "id": "off-001",
+            "title": "Technical Diagramming in Miro (Overview)",
+            "description": "Overview of Miro's technical diagramming capabilities: templates, integrations, collaboration, and AI-assisted diagram creation.",
+            "url": "https://miro.com/technical-diagramming/",
+            "category": "official",
+            "subjects": [
+                "system",
+                "diagram_design",
+                "ai"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-002",
+            "title": "Software Architecture Diagram Tool",
+            "description": "Product page for building software architecture diagrams in Miro with templates, shape packs, and collaboration features.",
+            "url": "https://miro.com/diagramming/software-architecture-diagram/",
+            "category": "official",
+            "subjects": [
+                "system",
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-003",
+            "title": "AI for Architecture Diagrams: Draft, Analyze & Document",
+            "description": "Use AI to draft, analyze, and document software and cloud architecture diagrams efficiently.",
+            "url": "https://miro.com/ai/diagram-ai/architecture-diagram/",
+            "category": "official",
+            "subjects": [
+                "system",
+                "ai"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-004",
+            "title": "Architecture Diagram Examples",
+            "description": "Examples and templates for common architecture patterns (AWS, Kubernetes, Azure, GCP) and system design documentation.",
+            "url": "https://miro.com/diagramming/architecture-diagram-examples/",
+            "category": "official",
+            "subjects": [
+                "system",
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-005",
+            "title": "Software Architecture Diagramming Guide",
+            "description": "Explains what software architecture diagramming is, why it matters, and how to create diagrams with best practices and templates.",
+            "url": "https://miro.com/diagramming/what-is-software-architecture-diagramming/",
+            "category": "official",
+            "subjects": [
+                "system",
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-006",
+            "title": "Flowchart Guide",
+            "description": "Flowchart overview: symbols, common patterns, and when to use flowcharts in processes and systems.",
+            "url": "https://miro.com/flowchart/",
+            "category": "official",
+            "subjects": [
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-007",
+            "title": "How to Make a Flowchart",
+            "description": "Step-by-step guide to creating flowcharts in Miro, including templates and practical best practices.",
+            "url": "https://miro.com/flowchart/how-to-make-a-flowchart/",
+            "category": "official",
+            "subjects": [
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-008",
+            "title": "UML Guide",
+            "description": "Overview of UML diagram types, use cases, and how UML supports software design and documentation.",
+            "url": "https://miro.com/diagramming/what-is-a-uml-diagram/",
+            "category": "official",
+            "subjects": [
+                "uml",
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-009",
+            "title": "ERD Guide",
+            "description": "Intro to ER diagrams: entities, relationships, notation, and how ERDs support data modeling and database design.",
+            "url": "https://miro.com/diagramming/what-is-an-er-diagram/",
+            "category": "official",
+            "subjects": [
+                "erd",
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-010",
+            "title": "How to Draw an ER Diagram",
+            "description": "Step-by-step ERD guide: components, common mistakes, best practices, and creating ERDs in Miro.",
+            "url": "https://miro.com/diagramming/how-to-draw-an-er-diagram/",
+            "category": "official",
+            "subjects": [
+                "erd",
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-011",
+            "title": "Miro AI (Overview)",
+            "description": "Overview of Miro AI, including generating diagrams from prompts and speeding up documentation.",
+            "url": "https://miro.com/ai/",
+            "category": "official",
+            "subjects": [
+                "ai",
+                "diagram_design",
+                "system"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "off-012",
+            "title": "Miro Templates (Miroverse / Community)",
+            "description": "Community and template discovery for diagramming and workflows; useful starting points for engineering and product teams.",
+            "url": "https://miro.com/miroverse/",
+            "category": "official",
+            "subjects": [
+                "diagram_design",
+                "starter"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "blog-001",
+            "title": "Diagram Design: Tips for Effective Visual Diagrams",
+            "description": "Practical diagramming guidelines: layout, hierarchy, consistency, and visual clarity for technical diagrams.",
+            "url": "https://miro.com/blog/diagram-design/",
+            "category": "blog",
+            "subjects": [
+                "diagram_design"
+            ],
+            "type": "blog"
+        },
+        {
+            "id": "blog-002",
+            "title": "The Intelligent Canvas for Diagramming",
+            "description": "How Miro's canvas and tools support diagramming workflows, from quick sketches to structured technical diagrams.",
+            "url": "https://miro.com/blog/intelligent-canvas-diagramming/",
+            "category": "blog",
+            "subjects": [
+                "diagram_design"
+            ],
+            "type": "blog"
+        },
+        {
+            "id": "blog-003",
+            "title": "How to Do Network Diagramming in Miro",
+            "description": "Network diagramming walkthrough with examples, collaboration tips, and ways teams keep technical diagrams maintainable.",
+            "url": "https://miro.com/blog/network-diagramming-video/",
+            "category": "blog",
+            "subjects": [
+                "system",
+                "diagram_design"
+            ],
+            "type": "blog"
+        },
+        {
+            "id": "blog-004",
+            "title": "8 Software Architecture Diagrams (+ Templates)",
+            "description": "An overview of common software architecture diagram types with template starting points and real-world use cases.",
+            "url": "https://miro.com/blog/mapping-architecture-diagrams/",
+            "category": "blog",
+            "subjects": [
+                "system",
+                "diagram_design"
+            ],
+            "type": "blog"
+        },
+        {
+            "id": "blog-005",
+            "title": "Database modeling made simple with ER diagrams",
+            "description": "ERD-based data modeling tips and templates, including faster workflows using AI-generated ER diagrams.",
+            "url": "https://miro.com/blog/database-modeling-erd-templates/",
+            "category": "blog",
+            "subjects": [
+                "erd",
+                "ai"
+            ],
+            "type": "blog"
+        },
+        {
+            "id": "blog-006",
+            "title": "Miro Blog - All Articles",
+            "description": "Latest news, tips, product updates, and collaborative work insights from Miro.",
+            "url": "https://miro.com/blog/",
+            "category": "blog",
+            "subjects": [
+                "starter"
+            ],
+            "type": "blog"
+        },
+        {
+            "id": "docs-001",
+            "title": "Miro Diagrams (Format Guide)",
+            "description": "Help Center guide for the Miro Diagrams format: layers, Focus Mode, and creating structured technical diagrams.",
+            "url": "https://help.miro.com/hc/en-us/articles/25275263961874-Miro-Diagrams",
+            "category": "docs",
+            "subjects": [
+                "diagram_design",
+                "system"
+            ],
+            "type": "docs"
+        },
+        {
+            "id": "docs-002",
+            "title": "Miro for Mapping & Diagramming (Help Center)",
+            "description": "Help Center overview of mapping & diagramming features, recommended workflows, and best practices.",
+            "url": "https://help.miro.com/hc/en-us/articles/4403634496402-Miro-for-mapping-diagramming",
+            "category": "docs",
+            "subjects": [
+                "diagram_design",
+                "system"
+            ],
+            "type": "docs"
+        },
+        {
+            "id": "docs-003",
+            "title": "Custom Shapes for Diagramming (Help Center)",
+            "description": "How to create, upload, and manage custom shape packs for consistent diagramming across teams.",
+            "url": "https://help.miro.com/hc/en-us/articles/20352896814866-Custom-Shapes-for-Diagramming",
+            "category": "docs",
+            "subjects": [
+                "diagram_design",
+                "starter"
+            ],
+            "type": "docs"
+        },
+        {
+            "id": "tmpl-001",
+            "title": "Technical Diagrams Templates & Examples",
+            "description": "Template collection for technical diagrams (architecture, systems, and engineering workflows).",
+            "url": "https://miro.com/templates/technical-diagrams/",
+            "category": "templates",
+            "subjects": [
+                "system",
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "tmpl-002",
+            "title": "UML Diagram Templates",
+            "description": "UML template gallery for visualizing software structure and design with consistent notation.",
+            "url": "https://miro.com/templates/uml-diagram/",
+            "category": "templates",
+            "subjects": [
+                "uml",
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "tmpl-003",
+            "title": "AWS Diagrams Templates & Examples",
+            "description": "AWS architecture templates and examples to document cloud systems and communicate designs clearly.",
+            "url": "https://miro.com/templates/aws-diagrams/",
+            "category": "templates",
+            "subjects": [
+                "aws",
+                "system",
+                "diagram_design"
+            ],
+            "type": "official"
+        },
+        {
+            "id": "tmpl-004",
+            "title": "Free Editable Flowchart Templates",
+            "description": "Flowchart template collection for processes, decision trees, and step-by-step documentation.",
+            "url": "https://miro.com/templates/flowcharts/",
+            "category": "templates",
+            "subjects": [
+                "diagram_design"
+            ],
+            "type": "official"
+        }
+    ],
+    "metadata": {
+        "total_resources": 51,
+        "note": "Curated list of Miro resources for technical diagramming."
+    }
+}

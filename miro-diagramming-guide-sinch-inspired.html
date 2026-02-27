@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miro Guides Hub | Sinch EIT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sinch-blue: #1860F0;
+            --sinch-blue-hover: #1450D0;
+            --sinch-blue-light: #E8F0FE;
+            --sinch-blue-outline: #2977FF;
+            --sinch-link: #5996FF;
+            --sinch-black: #000000;
+            --sinch-yellow: #F59E0B;
+            --sinch-yellow-light: #FEF3C7;
+            --sinch-mint: #D1FAE5;
+            --g50: #F7F9FA;
+            --g100: #F0F3F5;
+            --g200: #DCE2E5;
+            --g300: #D1D5DB;
+            --g400: #9CA3AF;
+            --g500: #4B575E;
+            --g600: #4B5563;
+            --g700: #374151;
+            --g800: #1F2937;
+            --g900: #14181C;
+        }
+
+        [data-theme="light"] {
+            --bg: #FFFFFF;
+            --bg-alt: #F7F9FA;
+            --card-bg: #F0F3F5;
+            --text: #000000;
+            --text-muted: #4B575E;
+            --border: #DCE2E5;
+            --shadow-card: none;
+            --shadow-card-hover: rgba(0, 0, 0, 0.16) 0px 2px 8px -2px;
+            --nav-bg: #FFFFFF;
+            --nav-border: #DCE2E5;
+        }
+
+        [data-theme="dark"] {
+            --bg: #14181C;
+            --bg-alt: #1A2128;
+            --card-bg: #1E262E;
+            --text: #F0F3F5;
+            --text-muted: #AEB7BD;
+            --border: #2E3840;
+            --shadow-card: none;
+            --shadow-card-hover: rgba(0, 0, 0, 0.4) 0px 2px 8px -2px;
+            --nav-bg: #14181C;
+            --nav-border: #2E3840;
+        }
+
+        body {
+            font-family: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 18px;
+            line-height: 28px;
+            background: var(--bg);
+            color: var(--text-muted);
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1264px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ===== SINCH NAVBAR (full-width, edge-to-edge) ===== */
+        .sinch-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--nav-border);
+            box-shadow: rgba(0, 0, 0, 0.16) 0px 2px 8px -2px;
+        }
+
+        .sinch-nav-inner {
+            max-width: 1264px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 53px;
+        }
+
+        .sinch-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .sinch-nav-logo {
+            height: 32px;
+            width: 124px;
+            display: block;
+        }
+
+        .sinch-nav-sep {
+            width: 1px;
+            height: 24px;
+            background: var(--border);
+        }
+
+        .sinch-nav-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .sinch-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sinch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            cursor: pointer;
+            line-height: 24px;
+        }
+
+        .sinch-btn.primary {
+            background: var(--sinch-blue);
+            color: #fff;
+            border-color: var(--sinch-blue);
+        }
+
+        .sinch-btn.primary:hover {
+            background: var(--sinch-blue-hover);
+            border-color: var(--sinch-blue-hover);
+        }
+
+        .sinch-btn.outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--sinch-blue-outline);
+        }
+
+        .sinch-btn.outline:hover {
+            background: rgba(24, 96, 240, 0.06);
+            color: var(--sinch-blue);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            background: var(--bg-alt);
+            padding: 40px 0;
+        }
+
+        .hero-card-master {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 64px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            align-items: center;
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--sinch-black);
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-highlight {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background: var(--sinch-yellow-light);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        [data-theme="dark"] .hero-highlight::after {
+            background: rgba(245, 158, 11, 0.25);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Hero visual — floating category cards */
+        .hero-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .hero-card-mini {
+            background: var(--bg);
+            border: 0;
+            border-radius: 24px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .hero-card-mini:hover {
+            transform: translateY(-4px);
+        }
+
+        .hero-card-mini .hc-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .hc-icon.arch {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .hc-icon.flow {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .hc-icon.uml {
+            background: #EDE9FE;
+            color: #5B21B6;
+        }
+
+        .hc-icon.erd {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        [data-theme="dark"] .hc-icon.arch {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6EE7B7;
+        }
+
+        [data-theme="dark"] .hc-icon.flow {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93C5FD;
+        }
+
+        [data-theme="dark"] .hc-icon.uml {
+            background: rgba(139, 92, 246, 0.2);
+            color: #C4B5FD;
+        }
+
+        [data-theme="dark"] .hc-icon.erd {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FCD34D;
+        }
+
+        .hero-card-mini h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .hero-card-mini p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== HUB SECTION ===== */
+        .hub-section {
+            background: var(--bg);
+            padding: 64px 0;
+        }
+
+        .hub-inner {
+            max-width: 1264px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .hub-header {
+            margin-bottom: 28px;
+        }
+
+        .hub-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .hub-header-sub {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Controls */
+        .content-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 20px;
+        }
+
+        .ctrl-btn:hover,
+        .ctrl-btn.active {
+            background: var(--sinch-blue);
+            color: #fff;
+            border-color: var(--sinch-blue);
+        }
+
+        /* Tags */
+        .tags-section {
+            margin-bottom: 24px;
+        }
+
+        .tags-group {
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .tags-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            width: 64px;
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-muted);
+            transition: all 0.2s;
+            text-transform: uppercase;
+            line-height: 20px;
+        }
+
+        .tag:hover {
+            border-color: var(--sinch-blue);
+            color: var(--sinch-blue);
+        }
+
+        .tag.active {
+            background: var(--sinch-blue);
+            color: #fff;
+            border-color: var(--sinch-blue);
+        }
+
+        /* ALL button: Yellow when NOT active to show reset option */
+        .tag[data-value="all"] {
+            background: #fff6b3;
+            color: #856404;
+            border-color: #ffeeba;
+        }
+
+        .tag[data-value="all"]:hover {
+            background: #ffecb3;
+            border-color: #ffd54f;
+        }
+
+        .tag.active[data-value="all"] {
+            background: var(--sinch-blue);
+            color: #fff;
+            border-color: var(--sinch-blue);
+        }
+
+        .tag-count {
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: 4px;
+            opacity: 0.8;
+        }
+
+        .clear-filters {
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 999px;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        .clear-filters:hover {
+            border-color: #EF4444;
+            color: #EF4444;
+        }
+
+        .results-count {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .results-count span {
+            color: var(--sinch-blue);
+            font-weight: 700;
+        }
+
+        /* ===== CARDS ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 0;
+            border-radius: 24px;
+            padding: 16px 16px 24px;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            gap: 4px;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .card.glow {
+            box-shadow: 0 0 0 2px rgba(24, 96, 240, 0.3);
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        /* Card media */
+        .card-media {
+            width: 100%;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+            padding-bottom: 56.25%;
+        }
+
+        .card-media iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .youtube-thumbnail {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            background: var(--sinch-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .play-button:hover {
+            background: var(--sinch-blue-hover);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .play-button i {
+            color: #fff;
+            font-size: 18px;
+            margin-left: 3px;
+        }
+
+        /* Card tags */
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .card-tag {
+            font-size: 0.68rem;
+            padding: 3px 10px;
+            border-radius: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+        }
+
+        /* Subject Tags & Active Filters */
+        .card-tag.starter,
+        .tag.starter.active {
+            background: #D1FAE5;
+            color: #065F46;
+            border-color: #A7F3D0;
+        }
+
+        .card-tag.diagram_design,
+        .tag.diagram_design.active {
+            background: #E0F2FE;
+            color: #075985;
+            border-color: #BAE6FD;
+        }
+
+        .card-tag.system,
+        .tag.system.active {
+            background: #DBEAFE;
+            color: #1E40AF;
+            border-color: #BFDBFE;
+        }
+
+        .card-tag.aws,
+        .tag.aws.active {
+            background: #FFEDD5;
+            color: #9A3412;
+            border-color: #FED7AA;
+        }
+
+        .card-tag.uml,
+        .tag.uml.active {
+            background: #E0E7FF;
+            color: #3730A3;
+            border-color: #C7D2FE;
+        }
+
+        .card-tag.erd,
+        .tag.erd.active {
+            background: #FCE7F3;
+            color: #9D174D;
+            border-color: #FBCFE8;
+        }
+
+        .card-tag.ai,
+        .tag.ai.active {
+            background: #F3E8FF;
+            color: #6B21A8;
+            border-color: #E9D5FF;
+        }
+
+        /* Category/Source Tags */
+        .card-tag.youtube {
+            background: #FEE2E2;
+            color: #991B1B;
+            border-color: #FECACA;
+        }
+
+        .card-tag.academy {
+            background: #ECFDF5;
+            color: #047857;
+            border-color: #D1FAE5;
+        }
+
+        .card-tag.blog {
+            background: #CCFBF1;
+            color: #0F766E;
+            border-color: #99F6E4;
+        }
+
+        .card-tag.docs {
+            background: #F5F3FF;
+            color: #5B21B6;
+            border-color: #DDD6FE;
+        }
+
+        .card-tag.official {
+            background: #FEF3C7;
+            color: #92400E;
+            border-color: #FDE68A;
+        }
+
+        .card-tag.templates {
+            background: #FFFBEB;
+            color: #B45309;
+            border-color: #FEF3C7;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.35;
+            color: var(--text);
+        }
+
+        .card-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            flex-grow: 1;
+            margin-bottom: 14px;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--sinch-blue);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-top: auto;
+        }
+
+        .card-link:hover {
+            color: var(--sinch-blue-hover);
+            gap: 8px;
+        }
+
+        [data-theme="dark"] .card-link:hover {
+            color: var(--sinch-link);
+        }
+
+        /* ===== LIST VIEW ===== */
+        .cards-grid.list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cards-grid.list-view .card {
+            flex-direction: row;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 14px;
+        }
+
+        .cards-grid.list-view .card-media {
+            display: none;
+        }
+
+        .cards-grid.list-view .card-tags {
+            margin-bottom: 0;
+            flex-shrink: 0;
+            width: 200px;
+        }
+
+        .cards-grid.list-view .card-title {
+            margin-bottom: 0;
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cards-grid.list-view .card-desc {
+            display: none;
+        }
+
+        .cards-grid.list-view .card-link {
+            flex-shrink: 0;
+        }
+
+        /* ===== TOUR ===== */
+        .tour-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+        }
+
+        .tour-tooltip {
+            position: fixed;
+            z-index: 9999;
+            max-width: 340px;
+            background: var(--card-bg);
+            border: 1px solid var(--sinch-blue);
+            border-radius: 16px;
+            padding: 16px;
+            color: var(--text);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .tour-tooltip:before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--card-bg);
+            border-left: 1px solid var(--sinch-blue);
+            border-top: 1px solid var(--sinch-blue);
+            transform: rotate(45deg);
+            left: 20px;
+            top: -6px;
+        }
+
+        .tour-tooltip .tour-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .tour-tooltip .tour-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .tour-tooltip .tour-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .tour-tooltip .tour-btn {
+            padding: 6px 16px;
+            border-radius: 16px;
+            border: none;
+            background: var(--sinch-blue);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .tour-tooltip .tour-btn:hover {
+            background: var(--sinch-blue-hover);
+        }
+
+        .tour-highlight {
+            position: relative;
+            z-index: 9999;
+            border-radius: 12px;
+            box-shadow: 0 0 0 3px rgba(24, 96, 240, 0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        .sinch-footer {
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+        }
+
+        .sinch-footer-inner {
+            max-width: 1264px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .sinch-footer-logo {
+            height: 24px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        [data-theme="dark"] .sinch-footer-logo {
+            filter: invert(1);
+        }
+
+        .sinch-footer p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .sinch-nav-inner {
+                padding: 0 16px;
+            }
+
+            .sinch-nav-title {
+                display: none;
+            }
+
+            .container,
+            .hub-inner,
+            .hero-inner,
+            .sinch-footer-inner {
+                padding: 0 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .sinch-nav-right .sinch-btn span {
+                display: none;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .tags-label {
+                width: 100%;
+                margin-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+
+    <!-- ===== SINCH NAVBAR ===== -->
+    <nav class="sinch-nav">
+        <div class="sinch-nav-inner">
+            <div class="sinch-nav-left">
+                <a href="https://sinch.com/about-us/" target="_blank" rel="noopener noreferrer" aria-label="Sinch">
+                    <img class="sinch-nav-logo"
+                        src="https://sinch.com/wp-content/themes/simpletexting-theme-blank/assets/images/logo-sinch.svg"
+                        alt="Sinch logo">
+                </a>
+                <span class="sinch-nav-sep"></span>
+                <span class="sinch-nav-title">EIT Collaboration Products – Miro</span>
+            </div>
+            <div class="sinch-nav-right">
+                <a class="sinch-btn primary" href="https://sinch.com/about-us/" target="_blank"
+                    rel="noopener noreferrer">
+                    <i class="fas fa-building"></i> <span>Sinch</span>
+                </a>
+                <a class="sinch-btn outline"
+                    href="https://clxgroup.sharepoint.com/sites/collaboration_platform/SitePages/Miro%20Whiteboards.aspx"
+                    target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-share-nodes"></i> <span>SharePoint Miro</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-card-master">
+                <div class="hero-content">
+                    <h1 class="hero-title">Miro Knowledge<br><span class="hero-highlight">Guides Hub</span></h1>
+                    <p class="hero-desc">Your go-to resource for mastering technical diagramming in Miro. Explore
+                        curated
+                        Academy courses, YouTube tutorials, official guides, and community templates — all in one place.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="sinch-btn primary" href="https://academy.miro.com/path/miro-for-engineers"
+                            target="_blank"><i class="fas fa-graduation-cap"></i> Miro Academy</a>
+                        <a class="sinch-btn outline" href="https://miro.com/templates/technical-diagrams/"
+                            target="_blank"><i class="fas fa-layer-group"></i> Miro Templates</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card-mini">
+                        <div class="hc-icon arch"><i class="fas fa-cubes"></i></div>
+                        <h3>Architecture</h3>
+                        <p>System Design</p>
+                    </div>
+                    <div class="hero-card-mini">
+                        <div class="hc-icon flow"><i class="fas fa-project-diagram"></i></div>
+                        <h3>Flowcharts</h3>
+                        <p>Process Mapping</p>
+                    </div>
+                    <div class="hero-card-mini">
+                        <div class="hc-icon uml"><i class="fas fa-sitemap"></i></div>
+                        <h3>UML</h3>
+                        <p>Software Modeling</p>
+                    </div>
+                    <div class="hero-card-mini">
+                        <div class="hc-icon erd"><i class="fas fa-database"></i></div>
+                        <h3>ERD</h3>
+                        <p>Data Modeling</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HUB SECTION ===== -->
+    <section class="hub-section">
+        <div class="hub-inner">
+            <div class="hub-header">
+                <h2>Resource Hub</h2>
+                <p class="hub-header-sub">Quick access to the most used resources</p>
+            </div>
+
+            <div class="content-controls">
+                <button class="ctrl-btn active" id="gridBtn" onclick="app.setView('grid')"><i class="fas fa-th"></i>
+                    Grid</button>
+                <button class="ctrl-btn" id="listBtn" onclick="app.setView('list')"><i class="fas fa-list"></i>
+                    List</button>
+                <button class="ctrl-btn" id="themeBtn" onclick="app.toggleTheme()"><i class="fas fa-moon"></i></button>
+            </div>
+
+            <div class="tags-section">
+                <div class="tags-group">
+                    <span class="tags-label">Source</span>
+                    <div id="categoryTags"></div>
+                </div>
+                <div class="tags-group">
+                    <span class="tags-label">Subject</span>
+                    <div id="subjectTags"></div>
+                    <button class="sinch-btn outline" onclick="app.clearFilters()"
+                        style="padding: 4px 12px; font-size: 14px; height: auto; border-radius: 16px;">
+                        <i class="fas fa-times"></i> Clear
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-count">Showing <span id="count">0</span> resources</div>
+            <div class="cards-grid" id="cardsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="sinch-footer">
+        <div class="sinch-footer-inner">
+            <img class="sinch-footer-logo"
+                src="https://sinch.com/wp-content/themes/simpletexting-theme-blank/assets/images/logo-sinch.svg"
+                alt="Sinch">
+            <p>&copy; 2026 Sinch. All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+
+        // ==================== UTILITIES ====================
+        const extractYTId = url => { const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/); return m?.[1] || null; };
+        const getYTEmbedUrl = id => `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&autoplay=0&iv_load_policy=3&showinfo=0`;
+        const getYTThumbnailUrl = id => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+        const isYT = url => url.includes('youtube.com') || url.includes('youtu.be');
+
+        // ==================== APP ====================
+        const app = {
+            filters: { category: null, subject: [] },
+
+            async init() {
+                try {
+                    const response = await fetch('./RESOURCES.json');
+                    if (!response.ok) throw new Error('Failed to load RESOURCES.json');
+                    window.RESOURCES = await response.json();
+
+                    this.renderTags();
+                    this.renderCards();
+                    this.maybeRunTour();
+                } catch (err) {
+                    console.error('Initialization error:', err);
+                    document.getElementById('cardsGrid').innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem; color: #ef4444;"></i>
+                            <p>Error loading resources. Please ensure RESOURCES.json is available.</p>
+                        </div>
+                    `;
+                }
+            },
+
+            renderTags() {
+                const counts = this.getFacetCounts();
+                const allBtn = `<button class="tag" data-type="category" data-value="all" onclick="app.toggleFilter('category','all')">ALL <span class="tag-count">${counts.totalByCategory}</span></button>`;
+                const catHtml = allBtn + Object.entries(RESOURCES.categories).map(([k, { name, icon }]) =>
+                    `<button class="tag" data-type="category" data-value="${k}" onclick="app.toggleFilter('category','${k}')"><i class="${icon}"></i> ${name} <span class="tag-count">${counts.byCategory[k] || 0}</span></button>`
+                ).join('');
+                document.getElementById('categoryTags').innerHTML = catHtml;
+
+                const subjAll = `<button class="tag" data-type="subject" data-value="all" onclick="app.toggleFilter('subject','all')">ALL <span class="tag-count">${counts.totalBySubject}</span></button>`;
+                const subjHtml = subjAll + Object.entries(RESOURCES.subjects).map(([k, { name }]) => {
+                    const count = counts.bySubject[k] || 0;
+                    if (count === 0 && !this.filters.subject.includes(k)) return '';
+                    return `<button class="tag" data-type="subject" data-value="${k}" onclick="app.toggleFilter('subject','${k}')">${name} <span class="tag-count">${count}</span></button>`;
+                }).join('');
+                document.getElementById('subjectTags').innerHTML = subjHtml;
+            },
+
+            renderCards() {
+                this.renderTags();
+                const visible = RESOURCES.items.filter(i => this.isVisible(i));
+                document.getElementById('count').textContent = visible.length;
+                const html = visible.map(item => {
+                    const { id, title, description, url, category, subjects } = item;
+                    const ytId = isYT(url) ? extractYTId(url) : null;
+                    const catName = RESOURCES.categories[category].name;
+                    const subjTags = subjects.map(s => `<span class="card-tag ${s}" onclick="app.toggleFilter('subject','${s}')" style="cursor:pointer">${RESOURCES.subjects[s].name}</span>`).join('');
+                    const cls = item.glow ? 'card glow' : 'card';
+                    let media = '';
+                    if (ytId) {
+                        const isLocal = location.protocol === 'file:';
+                        const action = isLocal ? `window.open('${url}','_blank')` : `app.loadYouTube('${id}','${ytId}')`;
+                        media = `<div class="card-media" id="media-${id}"><img class="youtube-thumbnail" src="${getYTThumbnailUrl(ytId)}" alt="${title}" onclick="${action}"><div class="play-button" onclick="${action}"><i class="fas fa-play"></i></div></div>`;
+                    }
+                    return `<div class="${cls}">${media}<div class="card-tags"><span class="card-tag ${category}">${catName}</span>${subjTags}</div><h3 class="card-title">${title}</h3><p class="card-desc">${description}</p><a href="${url}" target="_blank" class="card-link">${ytId ? 'Watch' : 'Visit'} <i class="fas fa-arrow-right"></i></a></div>`;
+                }).join('');
+                document.getElementById('cardsGrid').innerHTML = html;
+                this.updateTagStates();
+            },
+
+            maybeRunTour() {
+                const key = 'miro-hub-tour-v2';
+                if (localStorage.getItem(key) === '1') return;
+                const target = document.getElementById('categoryTags');
+                if (!target) return;
+                target.classList.add('tour-highlight');
+                const overlay = document.createElement('div'); overlay.className = 'tour-overlay';
+                const tooltip = document.createElement('div'); tooltip.className = 'tour-tooltip';
+                tooltip.innerHTML = `<div class="tour-title">Tip: Filter by Source</div><div class="tour-text">Use <b>Source</b> to switch between YouTube, Academy, Blog, Docs, MIRO.COM, and Templates. Click <b>ALL</b> to reset.</div><div class="tour-actions"><button class="tour-btn" type="button">Got it</button></div>`;
+                const close = () => { localStorage.setItem(key, '1'); target.classList.remove('tour-highlight'); overlay.remove(); tooltip.remove(); };
+                overlay.addEventListener('click', close);
+                tooltip.querySelector('.tour-btn')?.addEventListener('click', close);
+                document.body.appendChild(overlay); document.body.appendChild(tooltip);
+                const place = () => { const r = target.getBoundingClientRect(); tooltip.style.top = `${Math.min(window.innerHeight - 22, r.bottom + 12)}px`; tooltip.style.left = `${Math.min(window.innerWidth - 370, Math.max(12, r.left))}px`; };
+                place(); window.addEventListener('resize', place, { passive: true });
+            },
+
+            isVisible(item) {
+                const catMatch = !this.filters.category || this.filters.category === item.category;
+                const subjMatch = this.filters.subject.length === 0 || this.filters.subject.every(s => item.subjects.includes(s));
+                return catMatch && subjMatch;
+            },
+
+            getFacetCounts() {
+                const bySubject = {}, byCategory = {};
+
+                // 1. Calculate Category counts based on current subject filters
+                const itemsMatchingSubjects = RESOURCES.items.filter(item =>
+                    this.filters.subject.length === 0 || this.filters.subject.every(s => item.subjects.includes(s))
+                );
+                for (const i of itemsMatchingSubjects) {
+                    byCategory[i.category] = (byCategory[i.category] || 0) + 1;
+                }
+
+                // 2. Calculate Subject counts based on current category + current subject filters (Intersection)
+                const itemsMatchingCategory = RESOURCES.items.filter(item =>
+                    !this.filters.category || item.category === this.filters.category
+                );
+
+                // For each subject, we want to know how many items would be shown if this subject was part of the filter
+                Object.keys(RESOURCES.subjects).forEach(sKey => {
+                    const tempSubjects = this.filters.subject.includes(sKey)
+                        ? this.filters.subject
+                        : [...this.filters.subject, sKey];
+
+                    const count = itemsMatchingCategory.filter(item =>
+                        tempSubjects.every(s => item.subjects.includes(s))
+                    ).length;
+
+                    bySubject[sKey] = count;
+                });
+
+                const totalByCategory = itemsMatchingSubjects.length;
+                const totalBySubject = itemsMatchingCategory.filter(item =>
+                    this.filters.subject.length === 0 || this.filters.subject.every(s => item.subjects.includes(s))
+                ).length;
+
+                return { bySubject, byCategory, totalByCategory, totalBySubject };
+            },
+
+            toggleFilter(type, value) {
+                if (type === 'category') {
+                    this.filters.category = value === 'all' ? null : (this.filters.category === value ? null : value);
+                } else {
+                    if (value === 'all') {
+                        this.filters.subject = [];
+                    } else {
+                        const idx = this.filters.subject.indexOf(value);
+                        if (idx > -1) this.filters.subject.splice(idx, 1);
+                        else this.filters.subject.push(value);
+                    }
+                }
+                this.renderCards();
+            },
+
+            clearFilters() { this.filters = { category: null, subject: [] }; this.renderCards(); },
+
+            updateTagStates() {
+                document.querySelectorAll('.tag').forEach(t => {
+                    const type = t.dataset.type, val = t.dataset.value;
+                    const isActive = type === 'category' ?
+                        (val === 'all' ? !this.filters.category : this.filters.category === val) :
+                        (val === 'all' ? this.filters.subject.length === 0 : this.filters.subject.includes(val));
+
+                    t.classList.toggle('active', isActive);
+
+                    // Apply subject-specific color if active
+                    if (type === 'subject' && val !== 'all') {
+                        if (isActive) {
+                            t.classList.add(val);
+                            t.style.borderColor = 'transparent';
+                        } else {
+                            t.classList.remove(val);
+                            t.style.borderColor = '';
+                        }
+                    }
+                });
+            },
+
+            loadYouTube(cardId, videoId) {
+                const el = document.getElementById(`media-${cardId}`);
+                if (el) el.innerHTML = `<iframe src="${getYTEmbedUrl(videoId)}&autoplay=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            },
+
+            setView(mode) {
+                document.getElementById('cardsGrid').classList.toggle('list-view', mode === 'list');
+                document.getElementById('gridBtn').classList.toggle('active', mode === 'grid');
+                document.getElementById('listBtn').classList.toggle('active', mode === 'list');
+            },
+
+            toggleTheme() {
+                const isDark = document.body.dataset.theme === 'dark';
+                document.body.dataset.theme = isDark ? 'light' : 'dark';
+                document.getElementById('themeBtn').innerHTML = `<i class="fas fa-${isDark ? 'moon' : 'sun'}"></i>`;
+                const logo = document.querySelector('.sinch-nav-logo');
+                if (logo) logo.style.filter = isDark ? '' : 'none';
+            }
+        };
+
+        app.init();
+    </script>
+</body>
+
+</html>

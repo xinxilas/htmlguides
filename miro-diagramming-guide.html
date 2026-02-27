@@ -12,6 +12,7 @@
             --miro-yellow: #FFD02F;
             --miro-blue: #4262FF;
             --miro-purple: #7B68EE;
+            --miro-dark: #1a1a2e;
         }
 
         [data-theme="dark"] {
@@ -140,6 +141,13 @@
             background: var(--miro-yellow);
             color: var(--miro-dark);
             border-color: var(--miro-yellow);
+        }
+
+        .tag-count {
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: 6px;
+            opacity: 0.9;
         }
 
         .clear-filters {
@@ -344,6 +352,11 @@
         .card-tag.official {
             background: rgba(245, 158, 11, 0.2);
             color: #FCD34D;
+        }
+
+        .card-tag.templates {
+            background: rgba(255, 208, 47, 0.2);
+            color: #FFD02F;
         }
 
         .card-tag.system {
@@ -618,147 +631,98 @@
         <div class="cards-grid" id="cardsGrid"></div>
     </div>
 
-    <script src="https://unpkg.com/petite-vue@0.4.1/dist/petite-vue.iife.js"></script>
     <script>
-        // ==================== DATA ====================
-        const RESOURCES = {
-            categories: {
-                youtube: { name: 'YouTube', icon: 'fab fa-youtube', color: '#FF0000' },
-                academy: { name: 'Academy', icon: 'fas fa-graduation-cap', color: '#4262FF' },
-                blog: { name: 'Blog', icon: 'fas fa-rss', color: '#10B981' },
-                docs: { name: 'Docs', icon: 'fas fa-book', color: '#7B68EE' },
-                official: { name: 'MIRO.COM', icon: 'fas fa-globe', color: '#F59E0B' }
-            },
-            subjects: {
-                basics: { name: 'Miro Basics', color: '#22C55E' },
-                diagram_design: { name: 'Diagramming Practices', color: '#06B6D4' },
-                system: { name: 'Architecture & System Design', color: '#14B8A6' },
-                aws: { name: 'Cloud (AWS)', color: '#FF9900' },
-                network: { name: 'Network Diagrams', color: '#06B6D4' },
-                flowchart: { name: 'Flowcharts', color: '#3B82F6' },
-                uml: { name: 'UML', color: '#A855F7' },
-                erd: { name: 'ERD / Data Modeling', color: '#EC4899' },
-                drawio: { name: 'Import & Integrations (Draw.io)', color: '#F97316' },
-                ai: { name: 'AI Diagramming', color: '#8B5CF6' }
-            },
-            items: [
-                // ===== ACADEMY - COURSES & TRAINING (VERIFIED) =====
-                { id: 'ac-001', title: 'Miro Academy: Miro for Engineers (Path)', description: 'A curated learning path for engineers. Includes videos and articles on technical diagramming, collaboration, and workflows.', url: 'https://academy.miro.com/path/miro-for-engineers', category: 'academy', subjects: ['basics', 'system', 'diagram_design'], type: 'academy', glow: true },
-                { id: 'ac-002', title: 'Technical Diagramming in Miro (Training Hub)', description: 'Training hub for technical diagramming: Miro Diagrams, Focus Mode, custom shapes, AWS Cloud View, and AI-assisted diagram creation.', url: 'https://miro.com/training-tips/', category: 'academy', subjects: ['system', 'diagram_design', 'ai', 'aws'], type: 'academy' },
-                { id: 'ac-003', title: 'Miro Academy: Miro Essentials (Path)', description: 'Foundational Academy course that covers core Miro features and best practices for getting started.', url: 'https://academy.miro.com/path/miro-essentials', category: 'academy', subjects: ['basics'], type: 'academy', glow: true },
-
-                // ===== YOUTUBE - 11 Videos (ALL VERIFIED ✅) =====
-                { id: 'yt-001', title: 'How to Build Diagrams in Miro - Easy Step-by-Step Tutorial', description: 'Beginner-friendly walkthrough covering diagram basics, connected shapes, and clean layouts.', url: 'https://www.youtube.com/watch?v=UtW8DycdMWQ', category: 'youtube', subjects: ['flowchart', 'basics'], type: 'youtube' },
-                { id: 'yt-002', title: 'NEW Diagramming Format: Build Precise Diagrams in Miro', description: 'Learn snap-to-grid, layers, alignment, and other features for building precise technical diagrams.', url: 'https://www.youtube.com/watch?v=m6mFZSeIxU0', category: 'youtube', subjects: ['basics', 'diagram_design'], type: 'youtube' },
-                { id: 'yt-003', title: 'How to use Miro\'s Draw.io Integration', description: 'Collaborate on technical diagrams using Miro\'s Draw.io integration.', url: 'https://www.youtube.com/watch?v=a8cJ4I96FdM', category: 'youtube', subjects: ['drawio'], type: 'youtube' },
-                { id: 'yt-004', title: 'Miro Technical Design Demo: Discuss, Align & Build', description: 'Demo of technical design in Miro: discuss, align, and document decisions using AI-assisted diagramming.', url: 'https://www.youtube.com/watch?v=gxrl7tXRz4A', category: 'youtube', subjects: ['system', 'ai'], type: 'youtube' },
-                { id: 'yt-005', title: 'How I Do Network Diagramming in Miro — Andre Mocke', description: 'Real-world example of network diagramming workflows in Miro.', url: 'https://www.youtube.com/watch?v=EZcSuj9YLuc', category: 'youtube', subjects: ['network'], type: 'youtube' },
-                { id: 'yt-006', title: 'How to Draw AWS Cloud Architecture Diagrams with Miro', description: 'Create clear AWS architecture diagrams from scratch in Miro.', url: 'https://www.youtube.com/watch?v=O05jq8fsixY', category: 'youtube', subjects: ['aws', 'system'], type: 'youtube' },
-                { id: 'yt-007', title: 'How to Create AWS Architecture Diagrams the Easy Way', description: 'Advanced AWS diagramming with AI assistance, cost estimation, and automation features.', url: 'https://www.youtube.com/watch?v=5lmKPYCbnoQ', category: 'youtube', subjects: ['aws', 'system', 'ai'], type: 'youtube' },
-                { id: 'yt-008', title: 'How to Auto-Generate System Architecture Diagrams from Code', description: 'Automatically generate system architecture diagrams directly from your codebase using Miro AI.', url: 'https://www.youtube.com/watch?v=8kHh-VdliNc', category: 'youtube', subjects: ['system', 'ai'], type: 'youtube' },
-                { id: 'yt-009', title: 'Miro for Engineers: Innovate and Collaborate Effectively', description: 'How engineers use Miro for technical design, collaboration, and day-to-day engineering workflows.', url: 'https://www.youtube.com/watch?v=Lvlyh01gKxo', category: 'youtube', subjects: ['system', 'basics'], type: 'youtube' },
-                { id: 'yt-010', title: 'How I build better software with UML diagrams in Miro', description: 'Use UML diagrams in Miro to support feature implementation.', url: 'https://www.youtube.com/watch?v=5ZP79MkcBlQ', category: 'youtube', subjects: ['uml', 'ai'], type: 'youtube' },
-                { id: 'yt-011', title: 'Mastering Miro ✅ - Beginner and Advanced Miro Tutorials (Playlist)', description: 'Complete video playlist covering beginner to advanced Miro techniques and workflows.', url: 'https://www.youtube.com/playlist?list=PLmiHe0R4hbzQIFd8KxU5MSUATDkt5iXdf', category: 'youtube', subjects: ['basics'], type: 'youtube' },
-
-                // ===== OFFICIAL PAGES (12 - ALL VERIFIED ✅) =====
-                { id: 'off-001', title: 'Technical Diagramming in Miro (Overview)', description: 'Overview of Miro\'s technical diagramming capabilities: templates, integrations, collaboration, and AI-assisted diagram creation.', url: 'https://miro.com/technical-diagramming/', category: 'official', subjects: ['system', 'diagram_design', 'ai'], type: 'official' },
-                { id: 'off-002', title: 'Software Architecture Diagram Tool', description: 'Product page for building software architecture diagrams in Miro with templates, shape packs, and collaboration features.', url: 'https://miro.com/diagramming/software-architecture-diagram/', category: 'official', subjects: ['system', 'diagram_design'], type: 'official' },
-                { id: 'off-003', title: 'AI for Architecture Diagrams: Draft, Analyze & Document', description: 'Use AI to draft, analyze, and document software and cloud architecture diagrams efficiently.', url: 'https://miro.com/ai/diagram-ai/architecture-diagram/', category: 'official', subjects: ['system', 'ai'], type: 'official' },
-                { id: 'off-004', title: 'Architecture Diagram Examples', description: 'Examples and templates for common architecture patterns (AWS, Kubernetes, Azure, GCP) and system design documentation.', url: 'https://miro.com/diagramming/architecture-diagram-examples/', category: 'official', subjects: ['system', 'diagram_design'], type: 'official' },
-                { id: 'off-005', title: 'Software Architecture Diagramming Guide', description: 'Explains what software architecture diagramming is, why it matters, and how to create diagrams with best practices and templates.', url: 'https://miro.com/diagramming/what-is-software-architecture-diagramming/', category: 'official', subjects: ['system', 'diagram_design'], type: 'official' },
-                { id: 'off-006', title: 'Flowchart Guide', description: 'Flowchart overview: symbols, common patterns, and when to use flowcharts in processes and systems.', url: 'https://miro.com/flowchart/', category: 'official', subjects: ['flowchart', 'diagram_design'], type: 'official' },
-                { id: 'off-007', title: 'How to Make a Flowchart', description: 'Step-by-step guide to creating flowcharts in Miro, including templates and practical best practices.', url: 'https://miro.com/flowchart/how-to-make-a-flowchart/', category: 'official', subjects: ['flowchart', 'diagram_design'], type: 'official' },
-                { id: 'off-008', title: 'UML Guide', description: 'Overview of UML diagram types, use cases, and how UML supports software design and documentation.', url: 'https://miro.com/diagramming/what-is-a-uml-diagram/', category: 'official', subjects: ['uml', 'diagram_design'], type: 'official' },
-                { id: 'off-009', title: 'ERD Guide', description: 'Intro to ER diagrams: entities, relationships, notation, and how ERDs support data modeling and database design.', url: 'https://miro.com/diagramming/what-is-an-er-diagram/', category: 'official', subjects: ['erd', 'diagram_design'], type: 'official' },
-                { id: 'off-010', title: 'How to Draw an ER Diagram', description: 'Step-by-step ERD guide: components, common mistakes, best practices, and creating ERDs in Miro (including AI assistance).', url: 'https://miro.com/diagramming/how-to-draw-an-er-diagram/', category: 'official', subjects: ['erd', 'diagram_design'], type: 'official' },
-                { id: 'off-011', title: 'Miro AI (Overview)', description: 'Overview of Miro AI, including generating diagrams (flowcharts, ERDs, UML) from prompts and speeding up documentation.', url: 'https://miro.com/ai/', category: 'official', subjects: ['ai', 'flowchart', 'erd', 'uml', 'system'], type: 'official' },
-                { id: 'off-012', title: 'Miro Templates (Miroverse / Community)', description: 'Community and template discovery for diagramming and workflows; useful starting points for engineering and product teams.', url: 'https://miro.com/miroverse/', category: 'official', subjects: ['diagram_design', 'basics'], type: 'official' },
-
-                // ===== BLOG (5/6 VERIFIED - 1 REMOVED) =====
-                { id: 'blog-001', title: 'Diagram Design: Tips for Effective Visual Diagrams', description: 'Practical diagramming guidelines: layout, hierarchy, consistency, and visual clarity for technical diagrams.', url: 'https://miro.com/blog/diagram-design/', category: 'blog', subjects: ['diagram_design'], type: 'blog' },
-                { id: 'blog-002', title: 'The Intelligent Canvas for Diagramming', description: 'How Miro\'s canvas and tools support diagramming workflows, from quick sketches to structured technical diagrams.', url: 'https://miro.com/blog/intelligent-canvas-diagramming/', category: 'blog', subjects: ['diagram_design'], type: 'blog' },
-                { id: 'blog-003', title: 'How to Do Network Diagramming in Miro', description: 'Network diagramming walkthrough with examples, collaboration tips, and ways engineers keep diagrams maintainable.', url: 'https://miro.com/blog/network-diagramming-video/', category: 'blog', subjects: ['network', 'diagram_design'], type: 'blog' },
-                { id: 'blog-004', title: '8 Software Architecture Diagrams (+ Templates)', description: 'An overview of common software architecture diagram types with template starting points and real-world use cases.', url: 'https://miro.com/blog/mapping-architecture-diagrams/', category: 'blog', subjects: ['system', 'diagram_design'], type: 'blog' },
-                { id: 'blog-005', title: 'Database modeling made simple with ER diagrams', description: 'ERD-based data modeling tips and templates, including faster workflows using AI-generated ER diagrams.', url: 'https://miro.com/blog/database-modeling-erd-templates/', category: 'blog', subjects: ['erd', 'ai'], type: 'blog' },
-                { id: 'blog-006', title: 'Miro Blog - All Articles', description: 'Latest news, tips, product updates, and collaborative work insights from Miro.', url: 'https://miro.com/blog/', category: 'blog', subjects: ['basics'], type: 'blog' },
-
-                // ===== HELP CENTER / DOCUMENTATION (3 VERIFIED ✅) =====
-                { id: 'docs-001', title: 'Miro Diagrams (Format Guide)', description: 'Help Center guide for the Miro Diagrams format: layers, Focus Mode, and creating structured technical diagrams.', url: 'https://help.miro.com/hc/en-us/articles/25275263961874-Miro-Diagrams', category: 'docs', subjects: ['diagram_design', 'system'], type: 'docs' },
-                { id: 'docs-002', title: 'Miro for Mapping & Diagramming (Help Center)', description: 'Help Center overview of mapping & diagramming features, recommended workflows, and best practices.', url: 'https://help.miro.com/hc/en-us/articles/4403634496402-Miro-for-mapping-diagramming', category: 'docs', subjects: ['diagram_design', 'system'], type: 'docs' },
-                { id: 'docs-003', title: 'Custom Shapes for Diagramming (Help Center)', description: 'How to create, upload, and manage custom shape packs for consistent diagramming across teams.', url: 'https://help.miro.com/hc/en-us/articles/20352896814866-Custom-Shapes-for-Diagramming', category: 'docs', subjects: ['diagram_design', 'basics'], type: 'docs' },
-
-                // ===== TEMPLATES (4 - ALL VERIFIED ✅) =====
-                { id: 'tmpl-001', title: 'Technical Diagrams Templates & Examples', description: 'Template collection for technical diagrams (architecture, systems, and engineering workflows). Great for fast starts.', url: 'https://miro.com/templates/technical-diagrams/', category: 'official', subjects: ['system', 'diagram_design'], type: 'official' },
-                { id: 'tmpl-002', title: 'UML Diagram Templates', description: 'UML template gallery for visualizing software structure and design with consistent notation.', url: 'https://miro.com/templates/uml-diagram/', category: 'official', subjects: ['uml', 'diagram_design'], type: 'official' },
-                { id: 'tmpl-003', title: 'AWS Diagrams Templates & Examples', description: 'AWS architecture templates and examples to document cloud systems and communicate designs clearly.', url: 'https://miro.com/templates/aws-diagrams/', category: 'official', subjects: ['aws', 'system', 'diagram_design'], type: 'official' },
-                { id: 'tmpl-004', title: 'Free Editable Flowchart Templates', description: 'Flowchart template collection for processes, decision trees, and step-by-step documentation.', url: 'https://miro.com/templates/flowcharts/', category: 'official', subjects: ['flowchart', 'diagram_design'], type: 'official' }
-            ],
-            metadata: {
-                total_resources: 39,
-                note: 'Curated list of Miro resources for technical diagramming and engineering-adjacent workflows. Some sites may show cookie/consent screens depending on region and client (browser vs automation).'
-            }
-        };
         // ==================== UTILITIES ====================
-        const extractYTId = url => {
-            const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);
-            return match?.[1] || null;
-        };
-
+        const extractYTId = url => { const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/); return m?.[1] || null; };
         const getYTEmbedUrl = id => `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&autoplay=0&iv_load_policy=3&showinfo=0`;
-
         const getYTThumbnailUrl = id => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
-
         const isYT = url => url.includes('youtube.com') || url.includes('youtu.be');
+
+        const hexToRgba = (hex, alpha) => {
+            if (!hex) return `rgba(100,100,100,${alpha})`;
+            let r = 0, g = 0, b = 0;
+            if (hex.length === 4) {
+                r = parseInt(hex[1] + hex[1], 16);
+                g = parseInt(hex[2] + hex[2], 16);
+                b = parseInt(hex[3] + hex[3], 16);
+            } else if (hex.length === 7) {
+                r = parseInt(hex.substring(1, 3), 16);
+                g = parseInt(hex.substring(3, 5), 16);
+                b = parseInt(hex.substring(5, 7), 16);
+            }
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        };
 
         // ==================== APP ====================
         const app = {
             filters: { category: null, subject: [] },
 
-            init() {
-                this.renderTags();
-                this.renderCards();
-                this.maybeRunTour();
+            async init() {
+                try {
+                    const response = await fetch('./RESOURCES.json');
+                    if (!response.ok) throw new Error('Failed to load RESOURCES.json');
+                    window.RESOURCES = await response.json();
+
+                    this.renderTags();
+                    this.renderCards();
+                    this.maybeRunTour();
+                } catch (err) {
+                    console.error('Initialization error:', err);
+                    document.getElementById('cardsGrid').innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem; color: #ef4444;"></i>
+                            <p>Error loading resources. Please ensure RESOURCES.json is available.</p>
+                        </div>
+                    `;
+                }
             },
 
             renderTags() {
-                const allBtn = `
-                        <button class="tag" data-type="category" data-value="all" onclick="app.toggleFilter('category', 'all')">
-                            ALL
-                        </button>
-                    `;
-                const catHtml = allBtn + Object.entries(RESOURCES.categories)
-                    .map(([key, { name, icon }]) => `
-                        <button class="tag" data-type="category" data-value="${key}" onclick="app.toggleFilter('category', '${key}')">
-                            <i class="${icon}"></i> ${name}
-                        </button>
-                    `).join('');
+                if (!window.RESOURCES) return;
+                const counts = this.getFacetCounts();
+                const allBtn = `<button class="tag" data-type="category" data-value="all" onclick="app.toggleFilter('category','all')">ALL <span class="tag-count">${counts.totalByCategory}</span></button>`;
+                const catHtml = allBtn + Object.entries(RESOURCES.categories).map(([k, { name, icon, color }]) => {
+                    const isActive = this.filters.category === k;
+                    const style = `border-color:${color};background:${isActive ? color : 'transparent'};color:${isActive ? '#fff' : color};`;
+                    return `<button class="tag" style="${style}" data-type="category" data-value="${k}" onclick="app.toggleFilter('category','${k}')"><i class="${icon}"></i> ${name} <span class="tag-count">${counts.byCategory[k] || 0}</span></button>`
+                }).join('');
                 document.getElementById('categoryTags').innerHTML = catHtml;
 
-                const subjHtml = Object.entries(RESOURCES.subjects)
-                    .map(([key, { name }]) => `
-                        <button class="tag" data-type="subject" data-value="${key}" onclick="app.toggleFilter('subject', '${key}')">
-                            ${name}
-                        </button>
-                    `).join('');
+                const subjAll = `<button class="tag" data-type="subject" data-value="all" onclick="app.toggleFilter('subject','all')">ALL <span class="tag-count">${counts.totalBySubject}</span></button>`;
+                const subjHtml = subjAll + Object.entries(RESOURCES.subjects).map(([k, { name, color }]) => {
+                    const count = counts.bySubject[k] || 0;
+                    if (count === 0 && !this.filters.subject.includes(k)) return '';
+                    const isActive = this.filters.subject.includes(k);
+                    const style = `border-color:${color};background:${isActive ? color : 'transparent'};color:${isActive ? '#fff' : color};`;
+                    return `<button class="tag" style="${style}" data-type="subject" data-value="${k}" onclick="app.toggleFilter('subject','${k}')">${name} <span class="tag-count">${count}</span></button>`;
+                }).join('');
                 document.getElementById('subjectTags').innerHTML = subjHtml;
             },
 
             renderCards() {
-                const visible = RESOURCES.items.filter(item => this.isVisible(item));
+                if (!window.RESOURCES) return;
+                this.renderTags();
+                const visible = RESOURCES.items.filter(i => this.isVisible(i));
                 document.getElementById('count').textContent = visible.length;
-
                 const html = visible.map(item => {
-                    const { id, title, description, url, category, subjects, type } = item;
+                    const { id, title, description, url, category, subjects } = item;
                     const ytId = isYT(url) ? extractYTId(url) : null;
-                    const catName = RESOURCES.categories[category].name;
-                    const subjTags = subjects.map(s => `<span class="card-tag ${s}">${RESOURCES.subjects[s].name}</span>`).join('');
-                    const cardClass = item.glow ? 'card glow' : 'card';
+                    const catObj = RESOURCES.categories[category];
+                    const catName = catObj ? catObj.name : category;
+                    const catColor = catObj ? catObj.color : '#666';
 
-                    // YouTube thumbnail with play button
+                    const subjTags = subjects.map(s => {
+                        const sObj = RESOURCES.subjects[s];
+                        const sName = sObj ? sObj.name : s;
+                        const sColor = sObj ? sObj.color : '#999';
+                        return `<span class="card-tag" onclick="app.toggleFilter('subject','${s}')" style="cursor:pointer; background: ${hexToRgba(sColor, 0.15)}; color: ${sColor};">${sName}</span>`;
+                    }).join('');
+
+                    const cls = item.glow ? 'card glow' : 'card';
                     let media = '';
                     if (ytId) {
                         const isLocal = location.protocol === 'file:';
-                        const action = isLocal ? `window.open('${url}', '_blank')` : `app.loadYouTube('${id}', '${ytId}')`;
+                        const action = isLocal ? `window.open('${url}','_blank')` : `app.loadYouTube('${id}','${ytId}')`;
                         media = `
                             <div class="card-media" id="media-${id}">
                                 <img class="youtube-thumbnail" src="${getYTThumbnailUrl(ytId)}" alt="${title}" onclick="${action}">
@@ -768,12 +732,11 @@
                             </div>
                         `;
                     }
-
                     return `
-                        <div class="${cardClass}">
+                        <div class="${cls}">
                             ${media}
                             <div class="card-tags">
-                                <span class="card-tag ${category}">${catName}</span>
+                                <span class="card-tag" style="background: ${hexToRgba(catColor, 0.2)}; color: ${catColor};">${catName}</span>
                                 ${subjTags}
                             </div>
                             <h3 class="card-title">${title}</h3>
@@ -784,9 +747,7 @@
                         </div>
                     `;
                 }).join('');
-
                 document.getElementById('cardsGrid').innerHTML = html;
-                this.updateTagStates();
             },
 
             maybeRunTour() {
@@ -805,7 +766,7 @@
                 tooltip.className = 'tour-tooltip';
                 tooltip.innerHTML = `
                     <div class="tour-title">Tip: Filter by Source</div>
-                    <div class="tour-text">Use <b>Source</b> to switch between YouTube, Academy, Blog, Docs, and Miro.com resources. (Click <b>ALL</b> to reset.)</div>
+                    <div class="tour-text">Use <b>Source</b> to switch between YouTube, Academy, Blog, Docs, MIRO.COM, and Templates resources. (Click <b>ALL</b> to reset.)</div>
                     <div class="tour-actions"><button class="tour-btn" type="button">Got it</button></div>
                 `;
 
@@ -837,43 +798,65 @@
 
             isVisible(item) {
                 const catMatch = !this.filters.category || this.filters.category === item.category;
-                const subjMatch = !this.filters.subject.length || item.subjects.some(s => this.filters.subject.includes(s));
+                const subjMatch = this.filters.subject.length === 0 || this.filters.subject.every(s => item.subjects.includes(s));
                 return catMatch && subjMatch;
+            },
+
+            getFacetCounts() {
+                const bySubject = {}, byCategory = {};
+
+                // 1. Calculate Category counts based on current subject filters
+                const itemsMatchingSubjects = RESOURCES.items.filter(item =>
+                    this.filters.subject.length === 0 || this.filters.subject.every(s => item.subjects.includes(s))
+                );
+                for (const i of itemsMatchingSubjects) {
+                    byCategory[i.category] = (byCategory[i.category] || 0) + 1;
+                }
+
+                // 2. Calculate Subject counts based on current category + current subject filters (Intersection)
+                const itemsMatchingCategory = RESOURCES.items.filter(item =>
+                    !this.filters.category || item.category === this.filters.category
+                );
+
+                // For each subject, we want to know how many items would be shown if this subject was part of the filter
+                Object.keys(RESOURCES.subjects).forEach(sKey => {
+                    const tempSubjects = this.filters.subject.includes(sKey)
+                        ? this.filters.subject
+                        : [...this.filters.subject, sKey];
+
+                    const count = itemsMatchingCategory.filter(item =>
+                        tempSubjects.every(s => item.subjects.includes(s))
+                    ).length;
+
+                    bySubject[sKey] = count;
+                });
+
+                const totalByCategory = itemsMatchingSubjects.length;
+                const totalBySubject = itemsMatchingCategory.filter(item =>
+                    this.filters.subject.length === 0 || this.filters.subject.every(s => item.subjects.includes(s))
+                ).length;
+
+                return { bySubject, byCategory, totalByCategory, totalBySubject };
             },
 
             toggleFilter(type, value) {
                 if (type === 'category') {
+                    this.filters.category = value === 'all' ? null : (this.filters.category === value ? null : value);
+                } else {
                     if (value === 'all') {
-                        this.filters.category = null;
+                        this.filters.subject = [];
                     } else {
-                        this.filters.category = this.filters.category === value ? null : value;
+                        const idx = this.filters.subject.indexOf(value);
+                        if (idx > -1) this.filters.subject.splice(idx, 1);
+                        else this.filters.subject.push(value);
                     }
-                    this.renderCards();
-                    return;
                 }
-
-                const arr = this.filters[type];
-                const idx = arr.indexOf(value);
-                idx > -1 ? arr.splice(idx, 1) : arr.push(value);
                 this.renderCards();
             },
 
             clearFilters() {
                 this.filters = { category: null, subject: [] };
                 this.renderCards();
-            },
-
-            updateTagStates() {
-                document.querySelectorAll('.tag').forEach(tag => {
-                    const type = tag.dataset.type;
-                    const value = tag.dataset.value;
-                    if (type === 'category') {
-                        tag.classList.toggle('active', value === 'all' ? !this.filters.category : this.filters.category === value);
-                        return;
-                    }
-
-                    tag.classList.toggle('active', this.filters[type].includes(value));
-                });
             },
 
             // Load YouTube embed (only works on http(s)://)

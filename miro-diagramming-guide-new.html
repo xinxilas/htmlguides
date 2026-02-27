@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miro Technical Diagramming Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --miro-yellow: #FFF6B3;
+            --miro-blue: #1860F0;
+            --miro-purple: #2977FF;
+            --miro-dark: #0B1220;
+            --sinch-yellow-strong: #FFF194;
+            --sinch-yellow-soft: #FFFBD6;
+            --sinch-neutral-100: #F0F3F5;
+            --sinch-neutral-300: #C4CCD1;
+            --sinch-neutral-600: #4B575E;
+            --shadow-soft: 0 10px 30px rgba(8, 20, 44, 0.12);
+            --shadow-hover: 0 16px 36px rgba(10, 99, 255, 0.18);
+        }
+
+        [data-theme="dark"] {
+            --bg: #070D19;
+            --card-bg: #111A2C;
+            --text: #F4F8FF;
+            --text-muted: rgba(225, 235, 255, 0.72);
+            --border: rgba(148, 173, 220, 0.26);
+            --surface-alt: rgba(23, 36, 62, 0.7);
+        }
+
+        [data-theme="light"] {
+            --bg: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --text: #0E1B33;
+            --text-muted: #4B575E;
+            --border: #D9E1E8;
+            --surface-alt: #F7FAFD;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            max-width: 1360px;
+            margin: 0 auto;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .top-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 0;
+            padding: 10px 18px;
+            margin-bottom: 12px;
+            box-shadow: none;
+        }
+
+        [data-theme="dark"] .top-strip {
+            background: var(--card-bg);
+        }
+
+        .sinch-logo {
+            height: 24px;
+            width: auto;
+            display: block;
+        }
+
+        .top-strip-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .top-strip-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--border);
+            flex-shrink: 0;
+        }
+
+        .top-strip-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .top-strip-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-strip-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-size: 0.78rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .top-strip-btn.primary {
+            background: var(--miro-yellow);
+            color: #000;
+            border-color: var(--miro-yellow);
+        }
+
+        .top-strip-btn.primary:hover {
+            background: var(--sinch-yellow-strong);
+            border-color: var(--sinch-yellow-strong);
+        }
+
+        .top-strip-btn.secondary {
+            background: #fff;
+            color: var(--miro-blue);
+            border-color: var(--miro-blue);
+        }
+
+        .top-strip-btn.secondary:hover {
+            background: #eaf1ff;
+            color: #0848b0;
+        }
+
+        .content-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+            .top-strip {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .top-strip-actions {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+        }
+
+        .toggle-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .toggle-btn:hover,
+        .toggle-btn.active {
+            background: var(--miro-yellow);
+            color: #000;
+            border-color: var(--miro-yellow);
+            box-shadow: 0 8px 18px rgba(255, 241, 148, 0.55);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--miro-blue);
+        }
+
+        .tags-section {
+            margin-bottom: 20px;
+        }
+
+        .tags-group {
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .tags-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            width: 60px;
+            flex-shrink: 0;
+        }
+
+        .tag {
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .tag:hover {
+            border-color: var(--miro-blue);
+            color: var(--text);
+        }
+
+        .tag.active {
+            background: var(--miro-yellow);
+            color: #000;
+            border-color: var(--miro-yellow);
+        }
+
+        .tag-count {
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: 6px;
+            opacity: 0.9;
+        }
+
+        .clear-filters {
+            padding: 5px 11px;
+            font-size: 0.7rem;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 999px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .clear-filters:hover {
+            background: var(--card-bg);
+            border-color: var(--miro-blue);
+            color: var(--miro-blue);
+        }
+
+        .results-count {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .results-count span {
+            color: var(--miro-blue);
+            font-weight: 600;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .card.glow {
+            border-color: rgba(10, 99, 255, 0.65);
+            box-shadow: 0 0 0 1px rgba(10, 99, 255, 0.25), 0 0 18px rgba(10, 99, 255, 0.2);
+        }
+
+        /* LIST VIEW */
+        .cards-grid.list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cards-grid.list-view .card {
+            flex-direction: row;
+            align-items: center;
+            padding: 10px 14px;
+            gap: 12px;
+        }
+
+        .cards-grid.list-view .card-media {
+            display: none;
+        }
+
+        .cards-grid.list-view .card-tags {
+            margin-bottom: 0;
+            flex-shrink: 0;
+            width: 180px;
+        }
+
+        .cards-grid.list-view .card-title {
+            margin-bottom: 0;
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cards-grid.list-view .card-desc {
+            display: none;
+        }
+
+        .cards-grid.list-view .card-link {
+            flex-shrink: 0;
+        }
+
+        .card:hover {
+            border-color: var(--miro-blue);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .card-media {
+            width: 100%;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 Aspect Ratio */
+        }
+
+        .card-media iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .youtube-thumbnail {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(10, 99, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .play-button:hover {
+            background-color: rgba(110, 66, 255, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .play-button i {
+            color: white;
+            font-size: 20px;
+            margin-left: 5px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .card-tag {
+            font-size: 0.66rem;
+            padding: 3px 8px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .card-tag.youtube,
+        .tag.youtube.active,
+        .tag.youtube:hover {
+            background: #FFE4E4;
+            color: #9F1D1D;
+            border-color: #F9B6B6;
+        }
+
+        .tag.youtube {
+            color: #9F1D1D;
+            border-color: #F9B6B6;
+            background: transparent;
+        }
+
+        .card-tag.academy,
+        .tag.academy.active,
+        .tag.academy:hover {
+            background: #E9F0FF;
+            color: #1048B8;
+            border-color: #BFD2FF;
+        }
+
+        .tag.academy {
+            color: #1048B8;
+            border-color: #BFD2FF;
+            background: transparent;
+        }
+
+        .card-tag.blog,
+        .tag.blog.active,
+        .tag.blog:hover {
+            background: #E7F7FF;
+            color: #0B5EA8;
+            border-color: #B8E6FF;
+        }
+
+        .tag.blog {
+            color: #0B5EA8;
+            border-color: #B8E6FF;
+            background: transparent;
+        }
+
+        .card-tag.docs,
+        .tag.docs.active,
+        .tag.docs:hover {
+            background: #F0EAFF;
+            color: #4E2AB8;
+            border-color: #CFBEFF;
+        }
+
+        .tag.docs {
+            color: #4E2AB8;
+            border-color: #CFBEFF;
+            background: transparent;
+        }
+
+        .card-tag.official,
+        .tag.official.active,
+        .tag.official:hover {
+            background: #FFF6B3;
+            color: #5B4A00;
+            border-color: #F5E26A;
+        }
+
+        .tag.official {
+            color: #5B4A00;
+            border-color: #F5E26A;
+            background: transparent;
+        }
+
+        .card-tag.templates,
+        .tag.templates.active,
+        .tag.templates:hover {
+            background: #FFFBD6;
+            color: #5B4A00;
+            border-color: #F5E26A;
+        }
+
+        .tag.templates {
+            color: #5B4A00;
+            border-color: #F5E26A;
+            background: transparent;
+        }
+
+        .card-tag.system,
+        .tag.system.active,
+        .tag.system:hover {
+            background: #E7F3FF;
+            color: #1C4BA1;
+            border-color: #C7DCFF;
+        }
+
+        .tag.system {
+            color: #1C4BA1;
+            border-color: #C7DCFF;
+            background: transparent;
+        }
+
+        .card-tag.aws,
+        .tag.aws.active,
+        .tag.aws:hover {
+            background: #FFECD1;
+            color: #8C4C00;
+            border-color: #FFD7A3;
+        }
+
+        .tag.aws {
+            color: #8C4C00;
+            border-color: #FFD7A3;
+            background: transparent;
+        }
+
+        .card-tag.network,
+        .tag.network.active,
+        .tag.network:hover {
+            background: #E5FAFF;
+            color: #035D82;
+            border-color: #B6ECFA;
+        }
+
+        .tag.network {
+            color: #035D82;
+            border-color: #B6ECFA;
+            background: transparent;
+        }
+
+        .card-tag.uml,
+        .tag.uml.active,
+        .tag.uml:hover {
+            background: #EFE8FF;
+            color: #5530B0;
+            border-color: #CEBCFF;
+        }
+
+        .tag.uml {
+            color: #5530B0;
+            border-color: #CEBCFF;
+            background: transparent;
+        }
+
+        .card-tag.flowchart,
+        .tag.flowchart.active,
+        .tag.flowchart:hover {
+            background: #E8F1FF;
+            color: #144CA6;
+            border-color: #BFD2FF;
+        }
+
+        .tag.flowchart {
+            color: #144CA6;
+            border-color: #BFD2FF;
+            background: transparent;
+        }
+
+        .card-tag.erd,
+        .tag.erd.active,
+        .tag.erd:hover {
+            background: #FFEAF4;
+            color: #9A235F;
+            border-color: #F8BEDA;
+        }
+
+        .tag.erd {
+            color: #9A235F;
+            border-color: #F8BEDA;
+            background: transparent;
+        }
+
+        .card-tag.drawio,
+        .tag.drawio.active,
+        .tag.drawio:hover {
+            background: #FFEADB;
+            color: #954500;
+            border-color: #FFCDA8;
+        }
+
+        .tag.drawio {
+            color: #954500;
+            border-color: #FFCDA8;
+            background: transparent;
+        }
+
+        .card-tag.ai,
+        .tag.ai.active,
+        .tag.ai:hover {
+            background: #F1EBFF;
+            color: #4C2B9C;
+            border-color: #D8C7FF;
+        }
+
+        .tag.ai {
+            color: #4C2B9C;
+            border-color: #D8C7FF;
+            background: transparent;
+        }
+
+        .card-tag.basics,
+        .tag.basics.active,
+        .tag.basics:hover {
+            background: #E9F9EE;
+            color: #12683A;
+            border-color: #BEEACB;
+        }
+
+        .tag.basics {
+            color: #12683A;
+            border-color: #BEEACB;
+            background: transparent;
+        }
+
+        .card-tag.meeting,
+        .tag.meeting.active,
+        .tag.meeting:hover {
+            background: #EDEFFF;
+            color: #353FA3;
+            border-color: #C8CCFF;
+        }
+
+        .tag.meeting {
+            color: #353FA3;
+            border-color: #C8CCFF;
+            background: transparent;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            flex-grow: 1;
+            margin-bottom: 10px;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--miro-blue);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card-link:hover {
+            color: var(--miro-purple);
+            gap: 8px;
+        }
+
+        /* SIMPLE ONBOARDING TOUR (1 STEP) */
+        .tour-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 9998;
+        }
+
+        .tour-tooltip {
+            position: fixed;
+            z-index: 9999;
+            max-width: 360px;
+            background: var(--card-bg);
+            border: 1px solid rgba(10, 99, 255, 0.45);
+            border-radius: 12px;
+            padding: 12px;
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .tour-tooltip:before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--card-bg);
+            border-left: 1px solid rgba(10, 99, 255, 0.45);
+            border-top: 1px solid rgba(10, 99, 255, 0.45);
+            transform: rotate(45deg);
+            left: 18px;
+            top: -6px;
+        }
+
+        .tour-tooltip .tour-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+
+        .tour-tooltip .tour-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .tour-tooltip .tour-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .tour-tooltip .tour-btn {
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(10, 99, 255, 0.55);
+            background: linear-gradient(135deg, var(--miro-blue), var(--miro-purple));
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .tour-highlight {
+            position: relative;
+            z-index: 9999;
+            border-radius: 12px;
+            box-shadow: 0 0 0 2px rgba(10, 99, 255, 0.65), 0 0 18px rgba(10, 99, 255, 0.22);
+        }
+
+        .beginner-section {
+            background: linear-gradient(135deg, rgba(10, 99, 255, 0.12), rgba(110, 66, 255, 0.08));
+            border: 1px solid rgba(10, 99, 255, 0.35);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        [data-theme="light"] .beginner-section {
+            background: linear-gradient(135deg, rgba(10, 99, 255, 0.12), rgba(110, 66, 255, 0.07));
+        }
+
+        [data-theme="light"] .beginner-card {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .beginner-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .beginner-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #22C55E, #16A34A);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .beginner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .beginner-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .beginner-card:hover {
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+
+        .beginner-card h3 {
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+
+        .beginner-card p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .beginner-card a {
+            color: #86EFAC;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .beginner-card a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 600px) {
+            .tags-label {
+                width: 100%;
+                margin-bottom: 4px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+    <div id="app">
+        <div class="top-strip">
+            <div class="top-strip-left">
+                <a href="https://sinch.com/about-us/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Sinch About Us">
+                    <img class="sinch-logo"
+                        src="https://sinch.com/wp-content/themes/simpletexting-theme-blank/assets/images/logo-sinch.svg"
+                        alt="Sinch logo">
+                </a>
+                <span class="top-strip-divider" aria-hidden="true"></span>
+                <span class="top-strip-title">EIT Collaboration Products - Miro</span>
+            </div>
+            <div class="top-strip-actions">
+                <a class="top-strip-btn primary" href="https://sinch.com/about-us/" target="_blank"
+                    rel="noopener noreferrer">
+                    <i class="fas fa-building"></i> Sinch
+                </a>
+                <a class="top-strip-btn secondary"
+                    href="https://clxgroup.sharepoint.com/sites/collaboration_platform/SitePages/Miro%20Whiteboards.aspx"
+                    target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-share-nodes"></i> SharePoint Miro
+                </a>
+            </div>
+        </div>
+
+        <div class="tags-section">
+            <div class="content-controls">
+                <button class="toggle-btn active" id="gridBtn" onclick="app.setView('grid')">
+                    <i class="fas fa-th"></i> Grid
+                </button>
+                <button class="toggle-btn" id="listBtn" onclick="app.setView('list')">
+                    <i class="fas fa-list"></i> List
+                </button>
+                <button class="toggle-btn" id="themeBtn" onclick="app.toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <div class="tags-group">
+                <span class="tags-label">Source</span>
+                <div id="categoryTags"></div>
+            </div>
+            <div class="tags-group">
+                <span class="tags-label">Subject</span>
+                <div id="subjectTags"></div>
+                <button class="clear-filters" onclick="app.clearFilters()">
+                    <i class="fas fa-times"></i> Clear
+                </button>
+            </div>
+        </div>
+
+        <div class="results-count">Showing <span id="count">0</span> resources</div>
+
+        <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+
+    <script src="https://unpkg.com/petite-vue@0.4.1/dist/petite-vue.iife.js"></script>
+    <script>
+        // ==================== UTILITIES ====================
+        const extractYTId = url => {
+            const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);
+            return match?.[1] || null;
+        };
+
+        const getYTEmbedUrl = id => `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&autoplay=0&iv_load_policy=3&showinfo=0`;
+
+        const getYTThumbnailUrl = id => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+
+        const isYT = url => url.includes('youtube.com') || url.includes('youtu.be');
+
+
+        // ==================== APP ====================
+        const app = {
+            filters: { category: null, subject: [] },
+
+            async init() {
+                try {
+                    const response = await fetch('./RESOURCES.json');
+                    if (!response.ok) throw new Error('Failed to load RESOURCES.json');
+                    window.RESOURCES = await response.json();
+
+                    this.renderTags();
+                    this.renderCards();
+                    this.maybeRunTour();
+                } catch (err) {
+                    console.error('Initialization error:', err);
+                    document.getElementById('cardsGrid').innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem; color: #ef4444;"></i>
+                            <p>Error loading resources. Please ensure RESOURCES.json is available.</p>
+                        </div>
+                    `;
+                }
+            },
+
+            renderTags() {
+                if (!window.RESOURCES) return;
+                const counts = this.getFacetCounts();
+                const allBtn = `
+                        <button class="tag" data-type="category" data-value="all" onclick="app.toggleFilter('category', 'all')">
+                            ALL <span class="tag-count">${counts.totalByCategory}</span>
+                        </button>
+                    `;
+                const catHtml = allBtn + Object.entries(RESOURCES.categories)
+                    .map(([key, { name, icon }]) => `
+                        <button class="tag ${key}" data-type="category" data-value="${key}" onclick="app.toggleFilter('category', '${key}')">
+                            <i class="${icon}"></i> ${name} <span class="tag-count">${counts.byCategory[key] || 0}</span>
+                        </button>
+                    `).join('');
+                document.getElementById('categoryTags').innerHTML = catHtml;
+
+                const subjAllBtn = `
+                        <button class="tag" data-type="subject" data-value="all" onclick="app.toggleFilter('subject', 'all')">
+                            ALL <span class="tag-count">${counts.totalBySubject}</span>
+                        </button>
+                    `;
+                const subjHtml = subjAllBtn + Object.entries(RESOURCES.subjects)
+                    .map(([key, { name }]) => {
+                        const count = counts.bySubject[key] || 0;
+                        if (count === 0 && !this.filters.subject.includes(key)) return '';
+                        return `
+                        <button class="tag ${key}" data-type="subject" data-value="${key}" onclick="app.toggleFilter('subject', '${key}')">
+                            ${name} <span class="tag-count">${count}</span>
+                        </button>
+                    `;
+                    }).join('');
+                document.getElementById('subjectTags').innerHTML = subjHtml;
+                this.updateTagStates();
+            },
+
+            renderCards() {
+                if (!window.RESOURCES) return;
+                this.renderTags();
+                const visible = RESOURCES.items.filter(item => this.isVisible(item));
+                document.getElementById('count').textContent = visible.length;
+
+                const html = visible.map(item => {
+                    const { id, title, description, url, category, subjects, type } = item;
+                    const ytId = isYT(url) ? extractYTId(url) : null;
+                    const catObj = RESOURCES.categories[category];
+                    const catName = catObj ? catObj.name : category;
+                    const subjTags = subjects.map(s => {
+                        const sObj = RESOURCES.subjects[s];
+                        const sName = sObj ? sObj.name : s;
+                        return `<span class="card-tag ${s}" onclick="app.toggleFilter('subject', '${s}')" style="cursor: pointer;">${sName}</span>`;
+                    }).join('');
+                    const cardClass = item.glow ? 'card glow' : 'card';
+
+                    // YouTube thumbnail with play button
+                    let media = '';
+                    if (ytId) {
+                        const isLocal = location.protocol === 'file:';
+                        const action = isLocal ? `window.open('${url}', '_blank')` : `app.loadYouTube('${id}', '${ytId}')`;
+                        media = `
+                            <div class="card-media" id="media-${id}">
+                                <img class="youtube-thumbnail" src="${getYTThumbnailUrl(ytId)}" alt="${title}" onclick="${action}">
+                                <div class="play-button" onclick="${action}">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="${cardClass}">
+                            ${media}
+                            <div class="card-tags">
+                                <span class="card-tag ${category}" onclick="app.toggleFilter('category', '${category}')" style="cursor: pointer;">${catName}</span>
+                                ${subjTags}
+                            </div>
+                            <h3 class="card-title">${title}</h3>
+                            <p class="card-desc">${description}</p>
+                            <a href="${url}" target="_blank" class="card-link">
+                                ${ytId ? 'Watch' : 'Visit'} <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('cardsGrid').innerHTML = html;
+                this.updateTagStates();
+            },
+
+            maybeRunTour() {
+                const key = 'miro-diagramming-tour-seen-v1';
+                if (localStorage.getItem(key) === '1') return;
+
+                const target = document.getElementById('categoryTags');
+                if (!target) return;
+
+                target.classList.add('tour-highlight');
+
+                const overlay = document.createElement('div');
+                overlay.className = 'tour-overlay';
+
+                const tooltip = document.createElement('div');
+                tooltip.className = 'tour-tooltip';
+                tooltip.innerHTML = `
+                    <div class="tour-title">Tip: Filter by Source</div>
+                    <div class="tour-text">Use <b>Source</b> to switch between YouTube, Academy, Blog, Docs, MIRO.COM, and Templates resources. (Click <b>ALL</b> to reset.)</div>
+                    <div class="tour-actions"><button class="tour-btn" type="button">Got it</button></div>
+                `;
+
+                const close = () => {
+                    localStorage.setItem(key, '1');
+                    target.classList.remove('tour-highlight');
+                    overlay.remove();
+                    tooltip.remove();
+                };
+
+                overlay.addEventListener('click', close);
+                tooltip.querySelector('.tour-btn')?.addEventListener('click', close);
+
+                document.body.appendChild(overlay);
+                document.body.appendChild(tooltip);
+
+                const place = () => {
+                    const rect = target.getBoundingClientRect();
+                    const margin = 12;
+                    const top = Math.min(window.innerHeight - margin - 10, rect.bottom + 10);
+                    const left = Math.min(window.innerWidth - margin - 360, Math.max(margin, rect.left));
+                    tooltip.style.top = `${top}px`;
+                    tooltip.style.left = `${left}px`;
+                };
+
+                place();
+                window.addEventListener('resize', place, { passive: true });
+            },
+
+            isVisible(item) {
+                const catMatch = !this.filters.category || this.filters.category === item.category;
+                const subjMatch = this.filters.subject.length === 0 || this.filters.subject.every(s => item.subjects.includes(s));
+                return catMatch && subjMatch;
+            },
+
+            getFacetCounts() {
+                const bySubject = {}, byCategory = {};
+
+                // 1. Calculate Category counts based on current subject filters
+                const itemsMatchingSubjects = RESOURCES.items.filter(item =>
+                    this.filters.subject.length === 0 || this.filters.subject.every(s => item.subjects.includes(s))
+                );
+                for (const i of itemsMatchingSubjects) {
+                    byCategory[i.category] = (byCategory[i.category] || 0) + 1;
+                }
+
+                // 2. Calculate Subject counts based on current category + current subject filters (Intersection)
+                const itemsMatchingCategory = RESOURCES.items.filter(item =>
+                    !this.filters.category || item.category === this.filters.category
+                );
+
+                // For each subject, we want to know how many items would be shown if this subject was part of the filter
+                Object.keys(RESOURCES.subjects).forEach(sKey => {
+                    const tempSubjects = this.filters.subject.includes(sKey)
+                        ? this.filters.subject
+                        : [...this.filters.subject, sKey];
+
+                    const count = itemsMatchingCategory.filter(item =>
+                        tempSubjects.every(s => item.subjects.includes(s))
+                    ).length;
+
+                    bySubject[sKey] = count;
+                });
+
+                const totalByCategory = itemsMatchingSubjects.length;
+                const totalBySubject = itemsMatchingCategory.filter(item =>
+                    this.filters.subject.length === 0 || this.filters.subject.every(s => item.subjects.includes(s))
+                ).length;
+
+                return { bySubject, byCategory, totalByCategory, totalBySubject };
+            },
+
+            toggleFilter(type, value) {
+                if (type === 'category') {
+                    this.filters.category = value === 'all' ? null : (this.filters.category === value ? null : value);
+                } else {
+                    if (value === 'all') {
+                        this.filters.subject = [];
+                    } else {
+                        const idx = this.filters.subject.indexOf(value);
+                        if (idx > -1) this.filters.subject.splice(idx, 1);
+                        else this.filters.subject.push(value);
+                    }
+                }
+                this.renderCards();
+            },
+
+            clearFilters() {
+                this.filters = { category: null, subject: [] };
+                this.renderCards();
+            },
+
+            updateTagStates() {
+                document.querySelectorAll('.tag').forEach(tag => {
+                    const type = tag.dataset.type;
+                    const value = tag.dataset.value;
+                    if (type === 'category') {
+                        tag.classList.toggle('active', value === 'all' ? !this.filters.category : this.filters.category === value);
+                        return;
+                    }
+
+                    tag.classList.toggle('active', value === 'all' ? this.filters.subject.length === 0 : this.filters.subject.includes(value));
+                });
+            },
+
+            // Load YouTube embed (only works on http(s)://)
+            loadYouTube(cardId, videoId) {
+                const el = document.getElementById(`media-${cardId}`);
+                if (el) el.innerHTML = `<iframe src="${getYTEmbedUrl(videoId)}&autoplay=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            },
+
+            // View toggle (grid/list)
+            setView(mode) {
+                const grid = document.getElementById('cardsGrid');
+                grid.classList.toggle('list-view', mode === 'list');
+                document.getElementById('gridBtn').classList.toggle('active', mode === 'grid');
+                document.getElementById('listBtn').classList.toggle('active', mode === 'list');
+            },
+
+            // Theme toggle (dark/light)
+            toggleTheme() {
+                const body = document.body;
+                const isDark = body.dataset.theme === 'dark';
+                body.dataset.theme = isDark ? 'light' : 'dark';
+                document.getElementById('themeBtn').innerHTML = `<i class="fas fa-${isDark ? 'sun' : 'moon'}"></i>`;
+            }
+        };
+
+        app.init();
+    </script>
+</body>
+
+</html>
